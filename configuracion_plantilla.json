@@ -1,0 +1,191 @@
+{
+  "version_contrato": 3,
+  "version_framework": "0.2.0-alpha.34",
+  "sintaxis_placeholder": "{{CLAVE}}",
+  "rutas_excluidas": [
+    ".agents/skills"
+  ],
+  "archivos_incluidos": [
+    ".env.ejemplo",
+    "contrato_validacion.ejemplo.json",
+    ".github/workflows/validacion-proyecto.yml",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "PROJECT_STATE.md",
+    ".agents/rules/00-contexto-framework.md",
+    ".agents/rules/claude.md",
+    ".agents/rules/excepciones_nominales.md",
+    "documentacion/INDICE_LECTURA_AGENTES.md",
+    "documentacion/PLAN_DESARROLLO.md",
+    "documentacion/DOCUMENTACION_TECNICA.md",
+    "documentacion/GUIA_OPERACION.md",
+    "documentacion/REGISTRO_CAMBIOS.md",
+    "documentacion/prompts/*.md"
+  ],
+  "archivos_gestionados": [
+    "configuracion_plantilla.json",
+    "contrato_validacion.ejemplo.json",
+    ".github/workflows/validacion-proyecto.yml",
+    "CLAUDE.md",
+    ".agents/rules/00-contexto-framework.md",
+    "scripts/contrato_validacion.py",
+    "scripts/diagnosticar_tarea.py",
+    "scripts/generar_indice_contexto.py",
+    "scripts/inicializar_proyecto.py",
+    "scripts/inicializar_proyecto.sh",
+    "scripts/sincronizar_adaptadores_agentes.py",
+    "scripts/validar_cierre_tarea.py",
+    "scripts/validar_integridad_proyecto.py",
+    "scripts/verificar_memoria_proyecto.py",
+    "scripts/politica_validacion.py",
+    "documentacion/MATRIZ_RIESGOS.md",
+    "documentacion/REGISTRO_INCIDENCIAS.md",
+    "scripts/verificar_publicacion.py"
+  ],
+  "paquetes_opcionales": {
+    "comercial": {
+      "skills_activadoras": [
+        "construir-tienda-web",
+        "implementar-tienda-nextjs",
+        "operar-tienda-nextjs"
+      ],
+      "archivos": [
+        "configuracion_comercial.ejemplo.json",
+        "configuracion_entorno_comercial.json",
+        ".env.comercial.ejemplo",
+        "contrato_tienda.ejemplo.json",
+        "documentacion/BASE_COMERCIAL.md",
+        "documentacion/CONFIGURACION_ENTORNO_COMERCIAL.md",
+        "scripts/validar_entorno_comercial.mjs"
+      ]
+    },
+    "cuentas_clientes": {
+      "skills_activadoras": [
+        "autenticar-usuarios-nextjs",
+        "construir-tienda-web",
+        "implementar-tienda-nextjs",
+        "operar-tienda-nextjs"
+      ],
+      "archivos": [
+        "documentacion/CUENTAS_CLIENTES.md"
+      ]
+    }
+  },
+  "placeholders": {
+    "NOMBRE_PROYECTO": {
+      "obligatorio": true,
+      "origen": "usuario",
+      "descripcion": "Identifica el proyecto generado."
+    },
+    "NOMBRE_PROYECTO_ENV": {
+      "obligatorio": true,
+      "origen": "derivado",
+      "descripcion": "Representa el nombre visible escapado para archivos dotenv."
+    },
+    "IDIOMA_NOMBRES": {
+      "obligatorio": true,
+      "origen": "usuario",
+      "descripcion": "Define el idioma de nombres, comentarios y documentacion."
+    },
+    "PREFIJO_VARIABLES": {
+      "obligatorio": true,
+      "origen": "derivado",
+      "descripcion": "Representa el nombre normalizado para variables de entorno."
+    },
+    "IDENTIFICADOR_PROYECTO": {
+      "obligatorio": true,
+      "origen": "derivado",
+      "descripcion": "Representa el nombre portable para identificadores tecnicos."
+    },
+    "FECHA": {
+      "obligatorio": true,
+      "origen": "derivado",
+      "descripcion": "Registra la fecha de inicializacion."
+    },
+    "VERSION_FRAMEWORK": {
+      "obligatorio": true,
+      "origen": "derivado",
+      "descripcion": "Registra la version exacta del framework de origen."
+    },
+    "LISTA_SKILLS_INSTALADAS": {
+      "obligatorio": true,
+      "origen": "derivado",
+      "descripcion": "Enumera las Skills presentes en la instancia inicial."
+    },
+    "ZONA_HORARIA": {
+      "obligatorio": true,
+      "origen": "usuario",
+      "descripcion": "Define la zona horaria operativa del proyecto."
+    },
+    "ESTADO_BREVE": {
+      "obligatorio": true,
+      "origen": "predeterminado",
+      "descripcion": "Resume el estado inicial del proyecto."
+    },
+    "FASE_ACTIVA": {
+      "obligatorio": true,
+      "origen": "predeterminado",
+      "descripcion": "Identifica la fase inicial de desarrollo."
+    },
+    "DESCRIPCION_OBJETIVO": {
+      "obligatorio": true,
+      "origen": "usuario",
+      "descripcion": "Describe el producto, sus destinatarios y el objetivo vigente."
+    },
+    "LISTA_OBLIGATORIOS": {
+      "obligatorio": true,
+      "origen": "usuario",
+      "descripcion": "Enumera el alcance obligatorio del MVP."
+    },
+    "LISTA_DESEABLES": {
+      "obligatorio": false,
+      "origen": "usuario",
+      "descripcion": "Enumera el alcance deseable si el plazo lo permite."
+    },
+    "LISTA_EXCLUIDOS": {
+      "obligatorio": true,
+      "origen": "usuario",
+      "descripcion": "Enumera el alcance excluido del MVP inmediato."
+    },
+    "HARDWARE_O_INFRA": {
+      "obligatorio": false,
+      "origen": "usuario",
+      "descripcion": "Registra hardware o infraestructura confirmada."
+    },
+    "LISTA_DECISIONES_NUMERADA": {
+      "obligatorio": false,
+      "origen": "usuario",
+      "descripcion": "Registra decisiones tecnicas iniciales."
+    },
+    "HISTORIAL_IMPLEMENTACION": {
+      "obligatorio": true,
+      "origen": "predeterminado",
+      "descripcion": "Describe la implementacion existente al iniciar el proyecto."
+    },
+    "LISTA_TECNOLOGIAS": {
+      "obligatorio": false,
+      "origen": "usuario",
+      "descripcion": "Enumera tecnologias y versiones decididas."
+    },
+    "SIGUIENTE_PASO": {
+      "obligatorio": true,
+      "origen": "usuario",
+      "descripcion": "Define la siguiente accion logica."
+    },
+    "BLOQUEOS": {
+      "obligatorio": true,
+      "origen": "predeterminado",
+      "descripcion": "Registra bloqueos conocidos o confirma su ausencia."
+    },
+    "REGLAS_ARQUITECTURA": {
+      "obligatorio": true,
+      "origen": "usuario",
+      "descripcion": "Define restricciones y decisiones obligatorias de arquitectura."
+    },
+    "EXCEPCIONES_ADICIONALES": {
+      "obligatorio": false,
+      "origen": "usuario",
+      "descripcion": "Registra excepciones nominales propias del proyecto."
+    }
+  }
+}
