@@ -1,27 +1,50 @@
 # Guia de operacion — Proyecto Derivaciones
 
-## Estado inicial
+## Estado operativo
 
-Inicializando
+En desarrollo (Bloque Base de configuracion externa y privacidad cerrado; clasificador, capa de seguridad y evaluador pendientes).
 
 ## Infraestructura confirmada
 
-- Entorno local Windows proporcional a un desafio individual de 4 a 6 horas.
-- Proveedor de IA pendiente de definir en la revision inicial (se acepta servicio externo con respaldo a regla simple, modelo local o simulado).
-- Archivos oficiales de UC CHRISTUS disponibles en D:\PROYECTOS\Challenge UC\Datos (derivaciones.csv, etiquetas.csv, guia_urgencia.md, formato_salida.md, LEEME.txt).
+- Entorno local Windows con Python `3.13.7` y `uv 0.13.1` (`pyproject.toml` + `uv.lock`).
+- Proveedor de IA configurado en `configuracion/llm.yaml` con `gemini` (`gemini-2.5-flash`) activo por defecto vía protocolo OpenAI-compatible; credenciales en `.env` fuera de Git.
+- Archivos oficiales de UC CHRISTUS incorporados en `documentos UC/` (`derivaciones.csv`, `etiquetas.csv`, `guia_urgencia.md`, `formato_salida.md`, `LEEME.txt`).
 
 ## Ejecucion local
 
-<!-- TODO: Documenta el comando de ejecucion cuando exista el primer componente ejecutable. -->
+1. Instalar o sincronizar dependencias del entorno reproducible:
+
+```powershell
+uv sync
+```
+
+2. Verificar configuracion YAML, modelos y anonimizacion en la terminal e inspeccionar visualmente el antes y despues de las 10 derivaciones con PII real de `documentos UC/derivaciones.csv` (sin guardar archivos ni enviar datos fuera):
+
+```powershell
+uv run python -c "import csv; from pathlib import Path; from derivaciones.validador_configuracion import cargar_configuracion; from derivaciones.anonimizador import AnonimizadorPrivacidad; a = AnonimizadorPrivacidad(cargar_configuracion(Path('configuracion')).privacidad); filas = list(csv.DictReader(open('documentos UC/derivaciones.csv', encoding='utf-8'))); [print(r['derivacion_id'], a.anonimizar(r['texto']).tipos_detectados, '\n  ANTES  :', r['texto'], '\n  DESPUES:', a.anonimizar(r['texto']).texto_anonimizado, '\n') for r in filas if a.anonimizar(r['texto']).tipos_detectados]"
+```
+
+*(El comando CLI completo para clasificar las 120 derivaciones y generar `salidas/salida.csv` se documentara al cerrar el Paso 7.)*
 
 ## Verificacion
 
-<!-- TODO: Documenta las pruebas y comprobaciones operativas del primer modulo. -->
+- Ejecutar la suite de pruebas automatizadas (26 casos en Pasos 1–3):
+
+```powershell
+uv run pytest -v
+```
+
+- Ejecutar comprobacion de estilo y tipado estricto:
+
+```powershell
+uv run ruff check src pruebas
+uv run mypy src pruebas
+```
 
 Se crea `contrato_validacion.json` desde `contrato_validacion.ejemplo.json` y se ajustan sus modulos, directorios, comandos, timeouts y documentos. La prevalidacion reproducible se ejecuta con:
 
 ```powershell
-python scripts/validar_cierre_tarea.py . --solo-verificaciones --salida-evidencia documentacion/EVIDENCIA_CIERRE.json
+uv run python scripts/validar_cierre_tarea.py . --solo-verificaciones --salida-evidencia documentacion/EVIDENCIA_CIERRE.json
 ```
 
 Solo un codigo cero habilita declarar el modulo terminado.
@@ -48,7 +71,7 @@ Una puerta de pruebas requiere un resumen reconocido con casos ejecutados. Si el
 
 ## Bloqueos conocidos
 
-- Sin bloqueos conocidos.
+- Sin bloqueos conocidos para desarrollo y pruebas locales (`GEMINI_API_KEY` pendiente solo para corridas contra el proveedor externo en pasos posteriores).
 
 ## Credenciales independientes del alojamiento
 

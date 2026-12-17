@@ -1,0 +1,46 @@
+[project]
+name = "derivaciones"
+version = "0.1.0"
+description = "Clasificador y priorizador de derivaciones medicas ficticias (Challenge UC CHRISTUS)"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.10.0",
+    "httpx>=0.28.0",
+    "pyyaml>=6.0.2",
+    "python-dotenv>=1.0.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.9.0",
+    "mypy>=1.14.0",
+    "types-PyYAML>=6.0.12",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/derivaciones"]
+
+[tool.pytest.ini_options]
+testpaths = ["pruebas"]
+pythonpath = ["src"]
+addopts = "-v"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "pruebas"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+mypy_path = "src"
+warn_return_any = true
+warn_unused_configs = true

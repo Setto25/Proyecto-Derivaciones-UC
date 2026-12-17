@@ -1,0 +1,77 @@
+version: 1
+
+politica_entrada:
+  longitud_minima_util: 15
+  bloquear_si_identificador_residual: true
+
+politica_salida:
+  verificar_fila_antes_exportar: true
+  registrar_valores_originales: false
+
+reglas:
+  - id: correo_electronico
+    tipo: correo
+    reemplazo: "[CORREO]"
+    patron: '\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b'
+    banderas:
+      - IGNORECASE
+
+  - id: rut_con_etiqueta
+    tipo: rut
+    reemplazo: "[RUT]"
+    patron: '\bRUT\s*:?\s*\d{1,2}\.?\d{3}\.?\d{3}-[\dkK]\b'
+    banderas:
+      - IGNORECASE
+
+  - id: rut_sin_etiqueta
+    tipo: rut
+    reemplazo: "[RUT]"
+    patron: '(?<!\w)(?:\d{1,2}\.\d{3}\.\d{3}-[\dkK]|\d{7,8}-[\dkK])(?!\w)'
+    banderas: []
+
+  - id: telefono_internacional_cl
+    tipo: telefono
+    reemplazo: "[TELEFONO]"
+    patron: '(?<!\w)\+?56\s*(?:9\s*\d{4}[\s-]?\d{4}|[2-7]\s*\d{4}[\s-]?\d{4})(?!\w)'
+    banderas: []
+
+  - id: telefono_movil_local_cl
+    tipo: telefono
+    reemplazo: "[TELEFONO]"
+    patron: '(?<!\d)9[\s-]\d{4}[\s-]\d{4}(?!\d)'
+    banderas: []
+
+  - id: nombre_tras_paciente
+    tipo: nombre
+    reemplazo: "Paciente [NOMBRE]"
+    patron: '\bPaciente\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?:\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+){1,3}\b'
+    banderas: []
+
+  - id: nombre_tras_tratamiento
+    tipo: nombre
+    reemplazo: "[NOMBRE]"
+    patron: '\b(?:Sr\.?|Sra\.?|Srta\.?|Don|Doña|Nombre\s*:)\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?:\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+){1,3}\b'
+    banderas: []
+
+patrones_auditoria_residual:
+  - id: correo_residual
+    tipo: correo
+    patron: '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
+    banderas:
+      - IGNORECASE
+
+  - id: rut_residual
+    tipo: rut
+    patron: '(?:(?<!\[)\bRUT\b(?!\])|\d{1,2}\.\d{3}\.\d{3}-[\dkK]|\b\d{7,8}-[\dkK]\b)'
+    banderas:
+      - IGNORECASE
+
+  - id: telefono_residual
+    tipo: telefono
+    patron: '(?:\+?56\s*(?:9|[2-7])\s*\d{4}[\s-]?\d{4}|(?<!\d)9[\s-]\d{4}[\s-]\d{4}(?!\d))'
+    banderas: []
+
+  - id: nombre_paciente_residual
+    tipo: nombre
+    patron: '\bPaciente\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?:\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)+\b'
+    banderas: []

@@ -1,18 +1,20 @@
-# Matriz de riesgos por capacidad
+# Matriz de riesgos — Proyecto Derivaciones
 
-## Contrato del entorno comercial — controles previstos, 2026-10-14
+**Última actualización:** 2026-12-16
 
-El estándar distribuye función, clasificación, valores admitidos y perfiles de las variables. El validador informa nombres y motivos, sin valores, conexiones o escrituras del archivo privado. La generación produce ejemplos desde el contrato, nunca desde secretos existentes. Comprueba cuatro perfiles, correo, migraciones y cobertura del consumidor; las CLI conservan .env y rechazan conflictos de archivos gestionados sin cambios parciales. Validar formato no acredita credenciales, DNS, entrega de correo ni cobros reales.
+Cada capacidad sensible y cada riesgo clínico-operativo del sistema registra sus amenazas, invariantes, controles y pruebas reproducibles antes de implementarse. Una capacidad sin controles y pruebas reproducibles queda pendiente; la matriz no acredita una certificación clínica ni de producción.
 
-Registra el riesgo antes de implementar cuentas, operadores, tienda, correo, pagos o datos persistentes. Una capacidad sin controles y pruebas reproducibles queda pendiente. La matriz no acredita una certificación.
+## Riesgos vigentes de Proyecto Derivaciones
 
 | ID | Activo y actor | Amenaza y límite de confianza | Invariante y control | Prueba y puerta | Ámbito y estado |
 |---|---|---|---|---|---|
-| R01 | Cuenta del comprador | Enlace reenviado, consumo por escáner, sesión fijada | Token aleatorio almacenado como hash, vencimiento, consumo único por POST e intención ligada al navegador y correo | Uso ajeno/repetido/caducado y revocación; seguridad/e2e | Sin ejecutar |
-| R02 | Panel del operador | POST directo o escalada desde comprador | Sesión revocable, política de rol en cada lectura y mutación | Acción HTTP sin sesión y rol ajeno; seguridad/e2e | Sin ejecutar |
-| R03 | Inventario y pedido | Carreras, repetición, reserva abusiva | Transacción, stock no negativo, cuotas persistentes, idempotencia por propietario y contenido | Última unidad simultánea, clave robada y vencimiento repetido; integración | Sin ejecutar |
-| R04 | Pago | Retorno falso, firma falsa, cuenta/importe alterado | Firma y API autoritativa, transición válida, conciliación | Casos negativos controlados; sandbox real separado | Sin ejecutar |
-| R05 | Privacidad | Correo o token en log, URL, caché o Referer | Minimización, redacción, no-store, no-referrer, enlace privado con caducidad/rotación | Lectura ajena, headers y limpieza; seguridad | Sin ejecutar |
-| R06 | Correo y operación | Caída, doble envío, cambio obsoleto | Outbox durable con lease y clave estable, versión del catálogo, auditoría y restauración | Fallo/reinicio, workers concurrentes, respaldo restaurado | Sin ejecutar |
+| PD-01 | Datos de derivación y salidas (`documentos UC/derivaciones.csv`, `salidas/salida.csv`) | Fuga de correo, teléfono, RUT (con dígito verificador inválido) o nombre hacia el LLM externo o hacia el CSV final | `src/derivaciones/anonimizador.py` + `configuracion/privacidad.yaml`: reemplazo previo, compuerta por longitud mínima/identificador residual antes del LLM y `verificar_fila_salida` antes de exportar | `uv run pytest pruebas/test_anonimizador.py -v` (`9 passed` sobre las 120 filas reales) + inspección visual en terminal | Local — Aprobado (2026-12-16) |
+| PD-02 | Credenciales y configuración (`configuracion/llm.yaml`, `.env`) | Secreto literal guardado en YAML o expresión regular/catálogo malformado al iniciar | `src/derivaciones/modelos.py` (`PATRON_VARIABLE_ENTORNO`) + `src/derivaciones/validador_configuracion.py`: carga *fail-fast* y bloqueo de claves literales en `variable_api_key` | `uv run pytest pruebas/test_validador_configuracion.py -v` (`9 passed`) | Local — Aprobado (2026-12-16) |
+| PD-03 | Priorización clínica y paciente ficticio | Clasificar una derivación `Urgente` como `Regular` o aceptar salidas malformadas del LLM sin evidencia ni límite de 30 palabras | Capa de seguridad determinista + validación de formato, categorías vigentes y cita textual (`configuracion/urgencias.yaml`) | Pruebas TDD de Pasos 5 y 6 | Local — Pendiente |
+| PD-04 | Disponibilidad del proveedor de IA (`gemini`, `openai`, `deepseek`, `ollama`) | Fallo HTTP, timeout, cuota agotada o ausencia de API key | Conmutación automática al clasificador baseline por reglas marcado explícitamente con `[Respaldo]` | Pruebas TDD de Pasos 4 y 6 | Local — Pendiente |
 
-Para cada fila registra ruta del control, comando, fecha, resultado y evidencia sin secretos. Distingue local, integracion-controlada, sandbox-real y publicacion. Ajusta amenazas al producto; conserva decisiones descartadas y su motivo. La selección de una Skill no reemplaza la implementación ni sus pruebas.
+## Capacidades descartadas de la plantilla
+
+Las filas genéricas del entorno comercial distribuidas originalmente por la plantilla (`R01` cuenta del comprador, `R02` panel del operador, `R03` inventario y pedidos, `R04` pagos, `R05` enlaces/sesiones comerciales y `R06` outbox de correo comercial) fueron retiradas por estar fuera del alcance del desafío individual UC CHRISTUS (sin cuentas, pagos, tienda ni base de datos). Si en el futuro se incorporara alguna de esas capacidades, deberá volver a registrarse su fila de riesgo antes de implementarla.
+
+Para cada fila se registra ruta del control, comando, fecha, resultado y evidencia sin secretos, distinguiendo entre ámbito local, integración controlada, sandbox real y publicación.

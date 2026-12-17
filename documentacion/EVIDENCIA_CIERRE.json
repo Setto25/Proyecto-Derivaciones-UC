@@ -1,0 +1,179 @@
+{
+  "valido": true,
+  "solo_verificaciones": false,
+  "cobertura": "DECLARADA",
+  "contrato": "D:\\PROYECTOS\\Challenge UC\\Proyecto-Derivaciones\\contrato_validacion.json",
+  "memoria": {
+    "valido": true,
+    "raiz": "D:\\PROYECTOS\\Challenge UC\\Proyecto-Derivaciones",
+    "archivos": [
+      {
+        "ruta": "AGENTS.md",
+        "existe": true,
+        "no_vacio": true
+      },
+      {
+        "ruta": "PROJECT_STATE.md",
+        "existe": true,
+        "no_vacio": true
+      },
+      {
+        "ruta": "documentacion/INDICE_LECTURA_AGENTES.md",
+        "existe": true,
+        "no_vacio": true
+      },
+      {
+        "ruta": "documentacion/PLAN_DESARROLLO.md",
+        "existe": true,
+        "no_vacio": true
+      },
+      {
+        "ruta": "documentacion/DOCUMENTACION_TECNICA.md",
+        "existe": true,
+        "no_vacio": true
+      },
+      {
+        "ruta": "documentacion/GUIA_OPERACION.md",
+        "existe": true,
+        "no_vacio": true
+      },
+      {
+        "ruta": "documentacion/REGISTRO_CAMBIOS.md",
+        "existe": true,
+        "no_vacio": true
+      }
+    ],
+    "placeholders_configurables": {},
+    "pendientes_inicializacion": {}
+  },
+  "archivos_modificados": [
+    "pyproject.toml",
+    "contrato_validacion.json",
+    ".env.ejemplo",
+    "configuracion/privacidad.yaml",
+    "configuracion/especialidades.yaml",
+    "configuracion/urgencias.yaml",
+    "configuracion/llm.yaml",
+    "src/derivaciones/__init__.py",
+    "src/derivaciones/modelos.py",
+    "src/derivaciones/validador_configuracion.py",
+    "src/derivaciones/anonimizador.py",
+    "pruebas/__init__.py",
+    "pruebas/test_modelos.py",
+    "pruebas/test_validador_configuracion.py",
+    "pruebas/test_anonimizador.py"
+  ],
+  "documentos_declarados": [
+    "PROJECT_STATE.md",
+    "documentacion/PLAN_DESARROLLO.md",
+    "documentacion/DOCUMENTACION_TECNICA.md",
+    "documentacion/REGISTRO_CAMBIOS.md",
+    "documentacion/GUIA_OPERACION.md",
+    "documentacion/MATRIZ_RIESGOS.md"
+  ],
+  "guia_operacion_revisada": true,
+  "verificaciones": [
+    {
+      "identificador": "pruebas-derivaciones",
+      "tipo": "unitarias",
+      "modulo": "derivaciones",
+      "directorio": ".",
+      "comando": [
+        "uv",
+        "run",
+        "pytest",
+        "-v"
+      ],
+      "obligatoria": true,
+      "bloquea_cierre": true,
+      "timeout_segundos": 300,
+      "origen": "DECLARADO",
+      "comando_texto": "uv run pytest -v",
+      "estado": "APROBADO",
+      "codigo_salida": 0,
+      "duracion_segundos": 1.136,
+      "evidencia": "============================= test session starts =============================\nplatform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- D:\\PROYECTOS\\Challenge UC\\Proyecto-Derivaciones\\.venv\\Scripts\\python.exe\ncachedir: .pytest_cache\nrootdir: D:\\PROYECTOS\\Challenge UC\\Proyecto-Derivaciones\nconfigfile: pyproject.toml\ntestpaths: pruebas\nplugins: anyio-4.16.0\ncollecting ... collected 26 items\n\npruebas/test_anonimizador.py::test_oculta_correo_rut_telefono_y_nombre_desde_yaml PASSED [  3%]\npruebas/test_anonimizador.py::test_preserva_texto_y_cifras_clinicas PASSED [  7%]\npruebas/test_anonimizador.py::test_extensibilidad_regla_nueva_en_privacidad_yaml PASSED [ 11%]\npruebas/test_anonimizador.py::test_compuerta_bloquea_texto_insuficiente_tras_anonimizar PASSED [ 15%]\npruebas/test_anonimizador.py::test_compuerta_bloquea_si_persiste_identificador_residual PASSED [ 19%]\npruebas/test_anonimizador.py::test_auditoria_cero_fugas_en_120_derivaciones_reales PASSED [ 23%]\npruebas/test_anonimizador.py::test_control_privacidad_de_salida_detecta_fuga_en_fila_csv[Contactar al correo isidora.93@correo-ficticio.cl para control.-correo] PASSED [ 26%]\npruebas/test_anonimizador.py::test_control_privacidad_de_salida_detecta_fuga_en_fila_csv[Paciente con RUT 11.056.776-7 presenta fractura expuesta.-rut] PASSED [ 30%]\npruebas/test_anonimizador.py::test_control_privacidad_de_salida_detecta_fuga_en_fila_csv[Llamar al +56 9 5550 1506 por palpitaciones frecuentes.-telefono] PASSED [ 34%]\npruebas/test_modelos.py::test_registro_salida_csv_valido_y_exportacion PASSED [ 38%]\npruebas/test_modelos.py::test_registro_salida_csv_rechaza_explicacion_mayor_a_30_palabras PASSED [ 42%]\npruebas/test_modelos.py::test_registro_salida_csv_rechaza_explicacion_vacia_y_confianza_fuera_de_rango[-0.8] PASSED [ 46%]\npruebas/test_modelos.py::test_registro_salida_csv_rechaza_explicacion_vacia_y_confianza_fuera_de_rango[   -0.8] PASSED [ 50%]\npruebas/test_modelos.py::test_registro_salida_csv_rechaza_explicacion_vacia_y_confianza_fuera_de_rango[Control anual estable.--0.01] PASSED [ 53%]\npruebas/test_modelos.py::test_registro_salida_csv_rechaza_explicacion_vacia_y_confianza_fuera_de_rango[Control anual estable.-1.01] PASSED [ 57%]\npruebas/test_modelos.py::test_validar_categorias_contra_catalogo_dinamico PASSED [ 61%]\npruebas/test_modelos.py::test_derivacion_entrada_y_propuesta_clasificacion PASSED [ 65%]\npruebas/test_validador_configuracion.py::test_cargar_configuracion_real_del_proyecto PASSED [ 69%]\npruebas/test_validador_configuracion.py::test_rechaza_regex_invalida_en_privacidad PASSED [ 73%]\npruebas/test_validador_configuracion.py::test_rechaza_especialidad_por_defecto_inexistente PASSED [ 76%]\npruebas/test_validador_configuracion.py::test_rechaza_urgencia_revision_inexistente_o_duplicada PASSED [ 80%]\npruebas/test_validador_configuracion.py::test_rechaza_proveedor_activo_inexistente PASSED [ 84%]\npruebas/test_validador_configuracion.py::test_rechaza_posible_secreto_literal_en_variable_api_key[AIzaSyEjemploLiteral123456] PASSED [ 88%]\npruebas/test_validador_configuracion.py::test_rechaza_posible_secreto_literal_en_variable_api_key[sk-proj-1234567890] PASSED [ 92%]\npruebas/test_validador_configuracion.py::test_rechaza_posible_secreto_literal_en_variable_api_key[gemini_api_key] PASSED [ 96%]\npruebas/test_validador_configuracion.py::test_rechaza_archivo_yaml_faltante PASSED [100%]\n\n============================= 26 passed in 0.51s ==============================",
+      "resumen_pruebas": {
+        "formato": "pytest",
+        "ejecutadas": 26,
+        "fallidas": 0,
+        "omitidas": 0
+      }
+    },
+    {
+      "identificador": "lint-derivaciones",
+      "tipo": "lint",
+      "modulo": "derivaciones",
+      "directorio": ".",
+      "comando": [
+        "uv",
+        "run",
+        "ruff",
+        "check",
+        "src",
+        "pruebas"
+      ],
+      "obligatoria": true,
+      "bloquea_cierre": true,
+      "timeout_segundos": 300,
+      "origen": "DECLARADO",
+      "comando_texto": "uv run ruff check src pruebas",
+      "estado": "APROBADO",
+      "codigo_salida": 0,
+      "duracion_segundos": 0.057,
+      "evidencia": "All checks passed!",
+      "resumen_pruebas": null
+    },
+    {
+      "identificador": "tipos-derivaciones",
+      "tipo": "tipos",
+      "modulo": "derivaciones",
+      "directorio": ".",
+      "comando": [
+        "uv",
+        "run",
+        "mypy",
+        "src",
+        "pruebas"
+      ],
+      "obligatoria": true,
+      "bloquea_cierre": true,
+      "timeout_segundos": 300,
+      "origen": "DECLARADO",
+      "comando_texto": "uv run mypy src pruebas",
+      "estado": "APROBADO",
+      "codigo_salida": 0,
+      "duracion_segundos": 0.45,
+      "evidencia": "Success: no issues found in 8 source files",
+      "resumen_pruebas": null
+    }
+  ],
+  "pruebas": [
+    {
+      "comando": "uv run pytest -v",
+      "directorio": ".",
+      "codigo": 0,
+      "estado": "APROBADO",
+      "duracion_segundos": 1.136,
+      "salida": "============================= test session starts =============================\nplatform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- D:\\PROYECTOS\\Challenge UC\\Proyecto-Derivaciones\\.venv\\Scripts\\python.exe\ncachedir: .pytest_cache\nrootdir: D:\\PROYECTOS\\Challenge UC\\Proyecto-Derivaciones\nconfigfile: pyproject.toml\ntestpaths: pruebas\nplugins: anyio-4.16.0\ncollecting ... collected 26 items\n\npruebas/test_anonimizador.py::test_oculta_correo_rut_telefono_y_nombre_desde_yaml PASSED [  3%]\npruebas/test_anonimizador.py::test_preserva_texto_y_cifras_clinicas PASSED [  7%]\npruebas/test_anonimizador.py::test_extensibilidad_regla_nueva_en_privacidad_yaml PASSED [ 11%]\npruebas/test_anonimizador.py::test_compuerta_bloquea_texto_insuficiente_tras_anonimizar PASSED [ 15%]\npruebas/test_anonimizador.py::test_compuerta_bloquea_si_persiste_identificador_residual PASSED [ 19%]\npruebas/test_anonimizador.py::test_auditoria_cero_fugas_en_120_derivaciones_reales PASSED [ 23%]\npruebas/test_anonimizador.py::test_control_privacidad_de_salida_detecta_fuga_en_fila_csv[Contactar al correo isidora.93@correo-ficticio.cl para control.-correo] PASSED [ 26%]\npruebas/test_anonimizador.py::test_control_privacidad_de_salida_detecta_fuga_en_fila_csv[Paciente con RUT 11.056.776-7 presenta fractura expuesta.-rut] PASSED [ 30%]\npruebas/test_anonimizador.py::test_control_privacidad_de_salida_detecta_fuga_en_fila_csv[Llamar al +56 9 5550 1506 por palpitaciones frecuentes.-telefono] PASSED [ 34%]\npruebas/test_modelos.py::test_registro_salida_csv_valido_y_exportacion PASSED [ 38%]\npruebas/test_modelos.py::test_registro_salida_csv_rechaza_explicacion_mayor_a_30_palabras PASSED [ 42%]\npruebas/test_modelos.py::test_registro_salida_csv_rechaza_explicacion_vacia_y_confianza_fuera_de_rango[-0.8] PASSED [ 46%]\npruebas/test_modelos.py::test_registro_salida_csv_rechaza_explicacion_vacia_y_confianza_fuera_de_rango[   -0.8] PASSED [ 50%]\npruebas/test_modelos.py::test_registro_salida_csv_rechaza_explicacion_vacia_y_confianza_fuera_de_rango[Control anual estable.--0.01] PASSED [ 53%]\npruebas/test_modelos.py::test_registro_salida_csv_rechaza_explicacion_vacia_y_confianza_fuera_de_rango[Control anual estable.-1.01] PASSED [ 57%]\npruebas/test_modelos.py::test_validar_categorias_contra_catalogo_dinamico PASSED [ 61%]\npruebas/test_modelos.py::test_derivacion_entrada_y_propuesta_clasificacion PASSED [ 65%]\npruebas/test_validador_configuracion.py::test_cargar_configuracion_real_del_proyecto PASSED [ 69%]\npruebas/test_validador_configuracion.py::test_rechaza_regex_invalida_en_privacidad PASSED [ 73%]\npruebas/test_validador_configuracion.py::test_rechaza_especialidad_por_defecto_inexistente PASSED [ 76%]\npruebas/test_validador_configuracion.py::test_rechaza_urgencia_revision_inexistente_o_duplicada PASSED [ 80%]\npruebas/test_validador_configuracion.py::test_rechaza_proveedor_activo_inexistente PASSED [ 84%]\npruebas/test_validador_configuracion.py::test_rechaza_posible_secreto_literal_en_variable_api_key[AIzaSyEjemploLiteral123456] PASSED [ 88%]\npruebas/test_validador_configuracion.py::test_rechaza_posible_secreto_literal_en_variable_api_key[sk-proj-1234567890] PASSED [ 92%]\npruebas/test_validador_configuracion.py::test_rechaza_posible_secreto_literal_en_variable_api_key[gemini_api_key] PASSED [ 96%]\npruebas/test_validador_configuracion.py::test_rechaza_archivo_yaml_faltante PASSED [100%]\n\n============================= 26 passed in 0.51s =============================="
+    },
+    {
+      "comando": "uv run ruff check src pruebas",
+      "directorio": ".",
+      "codigo": 0,
+      "estado": "APROBADO",
+      "duracion_segundos": 0.057,
+      "salida": "All checks passed!"
+    },
+    {
+      "comando": "uv run mypy src pruebas",
+      "directorio": ".",
+      "codigo": 0,
+      "estado": "APROBADO",
+      "duracion_segundos": 0.45,
+      "salida": "Success: no issues found in 8 source files"
+    }
+  ],
+  "documentacion_habilitada": true,
+  "errores": []
+}

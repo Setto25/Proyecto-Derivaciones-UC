@@ -1,0 +1,103 @@
+version: 1
+
+especialidad_por_defecto: "Otra"
+
+especialidades:
+  - nombre: "Cardiología"
+    descripcion: "Patología cardiovascular, dolor torácico, palpitaciones, soplo cardíaco, hipertensión arterial refractaria o de control, desmayos de causa cardíaca y certificados de aptitud física."
+    prioridad_baseline: 2
+    senales_explicitas_baseline:
+      - "derivar a cardiología"
+      - "certificado de aptitud para actividad física"
+    palabras_clave_baseline:
+      - "dolor de pecho"
+      - "dolor torácico"
+      - "palpitaciones"
+      - "infarto"
+      - "soplo cardíaco"
+      - "ecocardiograma"
+      - "electrocardiograma"
+      - "extrasístoles"
+      - "hipertensión"
+      - "170/100"
+      - "falta de aire"
+
+  - nombre: "Traumatología"
+    descripcion: "Lesiones musculoesqueléticas, fracturas, esguinces, dolor articular o lumbar, lesiones meniscales, control posoperatorio ortopédico y compresión radicular o medular."
+    prioridad_baseline: 3
+    senales_explicitas_baseline:
+      - "derivar a traumatología"
+    palabras_clave_baseline:
+      - "fractura"
+      - "tibia"
+      - "rodilla"
+      - "menisco"
+      - "hombro"
+      - "esguince"
+      - "tobillo"
+      - "dolor lumbar"
+      - "codo"
+      - "talón"
+      - "plantillas"
+      - "kinesiología"
+      - "posoperatorio"
+
+  - nombre: "Dermatología"
+    descripcion: "Enfermedades de la piel, mucosas cutáneas y anexos: erupciones extensas, psoriasis, dermatitis, lunares sospechosos, acné y verrugas."
+    prioridad_baseline: 4
+    senales_explicitas_baseline:
+      - "derivar a dermatología"
+    palabras_clave_baseline:
+      - "erupción"
+      - "ampollas"
+      - "psoriasis"
+      - "dermatitis"
+      - "lunar"
+      - "acné"
+      - "verrugas"
+
+  - nombre: "Gastroenterología"
+    descripcion: "Patología digestiva: hemorragia digestiva alta o baja, vómitos con sangre, deposiciones negras, disfagia esofágica, dolor abdominal, reflujo, colon irritable y tamizaje con colonoscopía."
+    prioridad_baseline: 5
+    senales_explicitas_baseline:
+      - "derivar a gastroenterología"
+    palabras_clave_baseline:
+      - "vómitos con sangre"
+      - "deposiciones negras"
+      - "dolor abdominal"
+      - "tragar alimentos sólidos"
+      - "reflujo"
+      - "colon irritable"
+      - "colonoscopía"
+
+  - nombre: "Salud mental"
+    descripcion: "Trastornos del ánimo, depresión, crisis de angustia o pánico, estrés laboral, alteraciones del sueño e ideación o riesgo suicida."
+    prioridad_baseline: 6
+    senales_explicitas_baseline:
+      - "derivar a psiquiatría"
+      - "derivar a salud mental"
+    palabras_clave_baseline:
+      - "quitarse la vida"
+      - "suicidio"
+      - "hacerse daño"
+      - "depresión"
+      - "crisis de angustia"
+      - "ánimo bajo"
+      - "estrés laboral"
+
+  - nombre: "Otra"
+    descripcion: "Especialidades distintas a las cinco anteriores o derivaciones explícitas a inmunología, otorrinolaringología, endocrinología, oftalmología o medicina interna (incluyendo bocio, rinitis, miopía, hipoacusia o dislipidemia)."
+    prioridad_baseline: 1
+    senales_explicitas_baseline:
+      - "derivar a inmunología"
+      - "derivar a otorrinolaringología"
+      - "derivar a endocrinología"
+      - "derivar a oftalmología"
+      - "derivar a medicina interna"
+    palabras_clave_baseline:
+      - "rinitis alérgica"
+      - "zumbido en el oído"
+      - "audición"
+      - "bocio"
+      - "miopía"
+      - "colesterol elevado"

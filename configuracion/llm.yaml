@@ -1,0 +1,64 @@
+version: 1
+
+proveedor_activo: "gemini"
+
+perfiles:
+  gemini:
+    tipo: "openai_compatible"
+    base_url: "https://generativelanguage.googleapis.com/v1beta/openai"
+    modelo: "gemini-2.5-flash"
+    variable_api_key: "GEMINI_API_KEY"
+    formato_respuesta: "json_object"
+    temperatura: 0.0
+    timeout_segundos: 30
+    max_reintentos: 1
+    costo_entrada_por_millon_usd: 0.15
+    costo_salida_por_millon_usd: 0.60
+
+  openai:
+    tipo: "openai_compatible"
+    base_url: "https://api.openai.com/v1"
+    modelo: "gpt-4o-mini"
+    variable_api_key: "OPENAI_API_KEY"
+    formato_respuesta: "json_object"
+    temperatura: 0.0
+    timeout_segundos: 30
+    max_reintentos: 1
+    costo_entrada_por_millon_usd: 0.15
+    costo_salida_por_millon_usd: 0.60
+
+  deepseek:
+    tipo: "openai_compatible"
+    base_url: "https://api.deepseek.com/v1"
+    modelo: "deepseek-chat"
+    variable_api_key: "DEEPSEEK_API_KEY"
+    formato_respuesta: "json_object"
+    temperatura: 0.0
+    timeout_segundos: 30
+    max_reintentos: 1
+    costo_entrada_por_millon_usd: 0.27
+    costo_salida_por_millon_usd: 1.10
+
+  ollama:
+    tipo: "openai_compatible"
+    base_url: "http://localhost:11434/v1"
+    modelo: "qwen2.5:7b"
+    variable_api_key: null
+    formato_respuesta: "json_object"
+    temperatura: 0.0
+    timeout_segundos: 60
+    max_reintentos: 0
+    costo_entrada_por_millon_usd: 0.0
+    costo_salida_por_millon_usd: 0.0
+
+  simulado:
+    tipo: "simulado"
+    base_url: null
+    modelo: "simulador-local-v1"
+    variable_api_key: null
+    formato_respuesta: "json_object"
+    temperatura: 0.0
+    timeout_segundos: 5
+    max_reintentos: 0
+    costo_entrada_por_millon_usd: 0.0
+    costo_salida_por_millon_usd: 0.0

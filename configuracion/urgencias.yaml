@@ -1,0 +1,126 @@
+version: 1
+
+urgencia_revision_humana: "Revisión humana"
+urgencia_por_defecto: "Regular"
+umbral_confianza_revision: 0.70
+max_palabras_explicacion: 30
+prefijo_respaldo: "[Respaldo]"
+prohibir_urgente_como_regular: true
+
+niveles:
+  - nombre: "Urgente"
+    prioridad: 1
+    descripcion: "Riesgo vital o daño grave en pocas horas o días."
+    criterios:
+      - "Dolor de pecho o torácico opresivo con síntomas neurovegetativos."
+      - "Desmayo súbito con palpitaciones."
+      - "Sangrado digestivo (vómitos con sangre o deposiciones negras con anemia/mareos)."
+      - "Pérdida de fuerza en extremidades con compromiso de esfínteres o control de orina."
+      - "Fractura expuesta con sangrado o deformidad visible."
+      - "Ideas de suicidio o de quitarse la vida con un plan definido."
+      - "Erupción extensa con fiebre alta y ampollas en boca o mucosas."
+
+  - nombre: "Preferente"
+    prioridad: 2
+    descripcion: "Síntomas que limitan la vida diaria o cambian con rapidez, sin riesgo vital inmediato."
+    criterios:
+      - "Dolor persistente que no mejora tras tratamiento o limita el trabajo, o bloqueo articular con lesión."
+      - "Lunar que cambia de color y bordes, o psoriasis extensa refractaria."
+      - "Baja de peso involuntaria sin causa aparente."
+      - "Dificultad progresiva para tragar o crecimiento reciente de bocio."
+      - "Hipertensión sin control con fármacos, soplo cardíaco nuevo o palpitaciones frecuentes con extrasístoles."
+      - "Crisis de angustia recurrentes, ánimo bajo persistente con dificultad para trabajar o síntomas otorrinolaringológicos progresivos."
+
+  - nombre: "Regular"
+    prioridad: 3
+    descripcion: "Control de condición estable, solicitud de tamizaje o certificado, molestias leves o consulta sin síntomas de alarma."
+    criterios:
+      - "Control de rutina o seguimiento de patología estable sin síntomas nuevos."
+      - "Solicitud de certificado de aptitud física o examen preventivo de tamizaje sin síntomas."
+      - "Molestias leves que mejoran con reposo o dieta, o síntomas negados sin señales de alarma."
+
+  - nombre: "Revisión humana"
+    prioridad: 4
+    descripcion: "Resultado seguro cuando existe duda, baja confianza, texto no utilizable o conflicto con reglas de seguridad."
+    criterios:
+      - "Confianza del modelo por debajo del umbral configurado."
+      - "Texto insuficiente o identificadores personales imposibles de depurar."
+      - "Inconsistencia entre la propuesta del modelo y una señal crítica de seguridad."
+
+reglas_baseline:
+  urgente_palabras_clave:
+    - "dolor de pecho"
+    - "sangrado"
+    - "fractura expuesta"
+    - "suicidio"
+    - "esfínteres"
+    - "ampollas en mucosas"
+    - "desmayo"
+  preferente_palabras_clave:
+    - "dolor persistente"
+    - "lunar que cambió"
+    - "baja de peso"
+    - "dificultad progresiva para tragar"
+    - "no baja con"
+    - "soplo cardíaco nuevo"
+    - "palpitaciones frecuentes"
+    - "crisis de angustia"
+    - "bloqueo al caminar"
+    - "no responde al tratamiento"
+    - "pérdida progresiva"
+    - "bocio que creció"
+
+marcadores_negacion:
+  - "sin "
+  - "niega "
+  - "no refiere "
+  - "no presenta "
+  - "ausencia de "
+
+senales_seguridad_critica:
+  - id: dolor_toracico_opresivo
+    descripcion: "Dolor de pecho o torácico opresivo"
+    requiere_todos:
+      - ["dolor torácico", "dolor de pecho"]
+      - ["opresivo"]
+
+  - id: desmayo_con_palpitaciones
+    descripcion: "Desmayo con palpitaciones"
+    requiere_todos:
+      - ["desmayo"]
+      - ["palpitaciones"]
+
+  - id: hematemesis
+    descripcion: "Vómitos con sangre"
+    requiere_todos:
+      - ["vómitos con sangre", "hematemesis"]
+
+  - id: melena_anemia
+    descripcion: "Deposiciones negras con mareos o hemoglobina baja"
+    requiere_todos:
+      - ["deposiciones negras", "melena"]
+      - ["mareos", "hemoglobina baja"]
+
+  - id: cauda_equina
+    descripcion: "Pérdida de fuerza con compromiso de esfínteres o control urinario"
+    requiere_todos:
+      - ["pérdida de fuerza"]
+      - ["controlar la orina", "esfínteres"]
+
+  - id: fractura_expuesta
+    descripcion: "Fractura expuesta"
+    requiere_todos:
+      - ["fractura expuesta"]
+
+  - id: riesgo_suicida_plan
+    descripcion: "Ideación de suicidio o de quitarse la vida con plan"
+    requiere_todos:
+      - ["quitarse la vida", "suicidio"]
+      - ["plan"]
+
+  - id: reaccion_cutanea_grave
+    descripcion: "Erupción extensa con fiebre y ampollas en boca o mucosas"
+    requiere_todos:
+      - ["erupción extensa"]
+      - ["fiebre"]
+      - ["ampollas"]

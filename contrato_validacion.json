@@ -1,0 +1,66 @@
+{
+  "version_contrato": 2,
+  "modulos": [
+    {
+      "nombre": "derivaciones",
+      "directorio": ".",
+      "verificaciones": [
+        {
+          "identificador": "pruebas-derivaciones",
+          "tipo": "unitarias",
+          "comando": [
+            "uv",
+            "run",
+            "pytest",
+            "-v"
+          ],
+          "obligatoria": true,
+          "bloquea_cierre": true,
+          "timeout_segundos": 300
+        },
+        {
+          "identificador": "lint-derivaciones",
+          "tipo": "lint",
+          "comando": [
+            "uv",
+            "run",
+            "ruff",
+            "check",
+            "src",
+            "pruebas"
+          ],
+          "obligatoria": true,
+          "bloquea_cierre": true,
+          "timeout_segundos": 300
+        },
+        {
+          "identificador": "tipos-derivaciones",
+          "tipo": "tipos",
+          "comando": [
+            "uv",
+            "run",
+            "mypy",
+            "src",
+            "pruebas"
+          ],
+          "obligatoria": true,
+          "bloquea_cierre": true,
+          "timeout_segundos": 300
+        }
+      ],
+      "capacidades": []
+    }
+  ],
+  "documentos_obligatorios": [
+    "PROJECT_STATE.md",
+    "documentacion/PLAN_DESARROLLO.md",
+    "documentacion/DOCUMENTACION_TECNICA.md",
+    "documentacion/REGISTRO_CAMBIOS.md"
+  ],
+  "criterios_bloqueo": [
+    "FALLIDO",
+    "NO_EJECUTADO",
+    "NO_DISPONIBLE"
+  ],
+  "ambito": "local"
+}

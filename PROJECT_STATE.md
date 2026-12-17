@@ -2,12 +2,12 @@
 
 **Última actualización:** 2026-12-16
 **Zona horaria:** America/Santiago
-**Estado general:** Inicializando
-**Fase activa:** Fase 0 — Setup
+**Estado general:** En desarrollo
+**Fase activa:** Fase 1 — Bloque base de configuración y privacidad cerrado
 
 ## 1. Objetivo vigente
 
-Componente del desafio tecnico individual AI Build Day de UC CHRISTUS (Problema 6: Derivaciones, clasificar y priorizar con IA). Lee derivaciones medicas ficticias en texto libre desde atencion primaria, oculta datos personales inventados antes de procesar, propone especialidad (lista cerrada de 6), urgencia (Urgente, Preferente, Regular o Revision humana), explicacion de hasta 30 palabras citando al menos un dato del texto y marca de confianza, sin clasificar nunca una derivacion Urgente como Regular, con respaldo automatico a regla simple y evaluacion reproducible contra 40 casos etiquetados. Usuarios: gestora de derivaciones, medico revisor, responsable de privacidad y jefatura.
+Componente del desafio tecnico individual AI Build Day de UC CHRISTUS (Problema 6: Derivaciones, clasificar y priorizar con IA). Lee derivaciones medicas ficticias en texto libre desde atencion primaria, oculta datos personales inventados antes de procesar, propone especialidad (lista cerrada de 6), urgencia (Urgente, Preferente, Regular o Revision humana), explicacion de hasta 30 palabras citando al menos un dato del texto y marca de confianza, sin clasificar nunca una derivacion Urgente como Regular, con respaldo automatico a regla simple y evaluacion reproducible contra 40 casos etiquetados (y salida completa para las 120 derivaciones). Usuarios: gestora de derivaciones, medico revisor, responsable de privacidad y jefatura.
 
 ## 2. Alcance priorizado
 
@@ -29,20 +29,22 @@ Componente del desafio tecnico individual AI Build Day de UC CHRISTUS (Problema 
 
 - Uso clinico real o toma de decisiones automatizada sin intervencion humana (datos 100 % ficticios; el componente solo propone, R7).
 - Sobreingenieria: APIs web, frontend, bases de datos, RAG, fine-tuning, sistemas multiagente o dependencias no justificadas para un desafio de 4 a 6 horas.
-- Comenzar la implementacion del componente de clasificacion antes de revisar los archivos oficiales (y el documento de contexto previo) y acordar estructura, tecnologias, arquitectura y plan de trabajo.
 
 ## 3. Infraestructura confirmada
 
-- Entorno local Windows proporcional a un desafio individual de 4 a 6 horas.
-- Proveedor de IA pendiente de definir en la revision inicial (se acepta servicio externo con respaldo a regla simple, modelo local o simulado).
-- Archivos oficiales de UC CHRISTUS disponibles en D:\PROYECTOS\Challenge UC\Datos (derivaciones.csv, etiquetas.csv, guia_urgencia.md, formato_salida.md, LEEME.txt).
+- Entorno local Windows con Python 3.13.7 y gestor de paquetes `uv` 0.13.1 (`pyproject.toml` + `uv.lock`).
+- Archivos oficiales de UC CHRISTUS incorporados en `documentos UC/` (`derivaciones.csv`, `etiquetas.csv`, `guia_urgencia.md`, `formato_salida.md`, `LEEME.txt`).
+- Proveedor de IA activo por defecto en `configuracion/llm.yaml`: `gemini` (`gemini-2.5-flash`) mediante protocolo OpenAI-compatible, junto a perfiles `openai`, `deepseek`, `ollama` y `simulado` (credenciales referenciadas por nombre de variable de `.env`).
 
 ## 4. Decisiones vigentes
 
-1. Tomar el enunciado oficial y los 5 archivos entregados por UC CHRISTUS como fuente primaria de requerimientos; cualquier documento de contexto previo se trata como insumo preliminar no vinculante.
+1. Tomar el enunciado oficial y los 5 archivos entregados por UC CHRISTUS en `documentos UC/` como fuente primaria de requerimientos.
 2. Mantener el producto entregable ejecutable y evaluable de forma independiente de agent-framework.
-3. Diferenciar explicitamente requerimientos oficiales, decisiones arquitectonicas, propuestas pendientes de evaluacion, instrucciones operativas para agentes y estado del desarrollo.
-4. Diferir la eleccion de stack/proveedor de IA y el inicio de la implementacion hasta revisar restricciones y ambiguedades de los datos oficiales y acordar la propuesta inicial.
+3. Usar 4 archivos YAML externos (`configuracion/privacidad.yaml`, `configuracion/especialidades.yaml`, `configuracion/urgencias.yaml`, `configuracion/llm.yaml`) como única fuente de la verdad compartida para anonimización, línea base, LLM (inyectando catálogos dinámicamente sin fijarlos en el `system_prompt` y sin exponer `privacidad.yaml`), validación y capa de seguridad.
+4. Centralizar el adaptador de IA en un único protocolo OpenAI-compatible con `gemini` activo por defecto y respaldo automático marcado hacia reglas simples; `llm.yaml` solo referencia nombres de variable de entorno, nunca secretos literales.
+5. Exportar `salidas/salida.csv` para las **120 derivaciones** y ejecutar la evaluación comparativa contra `documentos UC/etiquetas.csv` (40 casos).
+6. Seguir TDD paso a paso con paradas explícitas Rojo/Verde ejecutadas manualmente por el usuario, complementado con **evaluación visual directa del antes y después de la anonimización sobre las 10 derivaciones con PII real de `documentos UC/derivaciones.csv`**, y mantener docstrings y comentarios inline (`# ...`) en español y en tercera persona del singular.
+7. Cambiar `addopts` de `-q` a `-v` en `pyproject.toml` y `contrato_validacion.json` para que `pytest` emita el resumen estándar requerido por `scripts/validar_cierre_tarea.py`.
 
 ## 5. Artefactos de documentación
 
@@ -55,22 +57,38 @@ Componente del desafio tecnico individual AI Build Day de UC CHRISTUS (Problema 
 - `documentacion/DOCUMENTACION_TECNICA.md`: arquitectura, flujos, ubicación y contratos.
 - `documentacion/REGISTRO_CAMBIOS.md`: historial cronológico inmutable.
 - `documentacion/GUIA_OPERACION.md`: referencia integral de operación y diagnóstico.
-- `contrato_validacion.json`: manifiesto opcional y versionado de modulos, comandos y puertas obligatorias; se crea desde `contrato_validacion.ejemplo.json`.
-- `documentacion/EVIDENCIA_CIERRE.json`: ultima evidencia objetiva de cierre cuando se solicita su persistencia.
+- `documentacion/MATRIZ_RIESGOS.md`: matriz de riesgos, invariantes y pruebas por capacidad.
+- `contrato_validacion.json`: manifiesto versionado de módulos, comandos y puertas obligatorias.
+- `documentacion/EVIDENCIA_CIERRE.json`: última evidencia objetiva de cierre generada por `validar_cierre_tarea.py`.
 - `scripts/validar_integridad_proyecto.py`: puerta estatica para memoria, gestor, contrato y documentos del cambio.
 - `.github/workflows/validacion-proyecto.yml`: ejecuta la puerta estatica en push y pull request cuando el proyecto usa GitHub.
 
 ## 6. Implementado hasta ahora
 
-- Sin modulos implementados todavia.
+- **Ingesta oficial (`documentos UC/`):** 5 archivos oficiales incorporados y verificados en UTF-8 (`derivaciones.csv` con 120 filas, `etiquetas.csv` con 40 filas y 10 casos con PII dentro de las etiquetadas).
+- **Configuración externa (`configuracion/`):** `privacidad.yaml` (7 reglas + 4 patrones de auditoría residual), `especialidades.yaml` (6 categorías oficiales), `urgencias.yaml` (4 niveles, umbral `0.70`, límite 30 palabras, señales críticas de seguridad) y `llm.yaml` (`gemini` activo).
+- **Modelos y contratos (`src/derivaciones/modelos.py`):** modelos Pydantic estrictos e inmutables para configuración, derivaciones, anonimización, propuestas y `RegistroSalidaCSV` con validación dinámica contra YAML.
+- **Validador *fail-fast* (`src/derivaciones/validador_configuracion.py`):** carga y valida los 4 YAML antes de iniciar el pipeline, rechazando regex inválidas, categorías incoherentes y posibles secretos literales en `llm.yaml`.
+- **Anonimizador y compuertas de privacidad (`src/derivaciones/anonimizador.py`):** `AnonimizadorPrivacidad` con reemplazo PII configurable, compuerta de entrada (`longitud_minima_util` + `patrones_auditoria_residual`) y `verificar_fila_salida` previo a exportar CSV.
+- **Suite TDD (`pruebas/`):**
+  - `pruebas/test_modelos.py` (8 casos: contratos de entrada, propuestas, salida CSV ≤ 30 palabras, confianza `[0, 1]` y catálogo extensible).
+  - `pruebas/test_validador_configuracion.py` (9 casos: carga real, regex rota, defaults inválidos, proveedor inexistente, secretos literales en YAML y archivo faltante).
+  - `pruebas/test_anonimizador.py` (9 casos: PII chileno, preservación de cifras clínicas, extensibilidad YAML, compuertas por longitud/residual, auditoría cero fugas en las 120 filas reales y control de privacidad de salida).
+- **Verificación comprobada (en `D:\PROYECTOS\Challenge UC\Proyecto-Derivaciones`):**
+  - `uv run pytest -v` → código `0` (**26 passed**, 0 failed, 0 skipped).
+  - `uv run ruff check src pruebas` → código `0` (`All checks passed!`).
+  - `uv run mypy src pruebas` → código `0` (`Success: no issues found in 8 source files`).
+  - `uv run python scripts/validar_cierre_tarea.py . --solo-verificaciones --salida-evidencia documentacion/EVIDENCIA_CIERRE.json` → código `0` (`Prevalidacion aprobada.`).
 
 ## 7. Tecnologías decididas
 
-- Por confirmar tras la revision inicial de archivos oficiales y restricciones (entregable como script o notebook reproducible).
+- Python `3.13.7` (`requires-python >= 3.11`) administrado con `uv 0.13.1`.
+- Dependencias de ejecución: `pydantic==2.14.4`, `httpx==0.29.0`, `pyyaml==6.0.5`, `python-dotenv==1.2.4`.
+- Dependencias de desarrollo y verificación: `pytest==9.2.0`, `ruff==0.17.7`, `mypy==2.5.0`, `types-pyyaml==6.0.12.20261216`.
 
 ## 8. Siguiente paso lógico
 
-Revisar los archivos oficiales de UC CHRISTUS (y el documento de contexto previo si se incorpora), identificar restricciones y ambiguedades reales en los datos y presentar una propuesta de estructura, tecnologias, arquitectura y plan de trabajo para aprobacion antes de implementar el clasificador.
+Avanzar al **Paso 4 (TDD `clasificador_reglas.py`)**: explicar e implementar en Parada Rojo las pruebas de `pruebas/test_clasificador_reglas.py` (clasificador baseline desde `especialidades.yaml`/`urgencias.yaml` y modo respaldo marcado `[Respaldo]`) para que el usuario las ejecute antes de escribir el código de producción.
 
 ## 9. Protocolo obligatorio de actualización
 
@@ -88,4 +106,4 @@ El detalle histórico se agrega, sin reescribir entradas anteriores, en `documen
 
 ## 10. Bloqueos y datos pendientes
 
-- Sin bloqueos conocidos.
+- Pendiente completar API key real (`GEMINI_API_KEY` en `.env`) cuando se ejecuten pruebas contra el proveedor externo en pasos posteriores; sin bloqueo para los módulos locales ni para el modo simulado/respaldo.
