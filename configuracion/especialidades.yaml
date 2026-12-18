@@ -4,7 +4,15 @@ especialidad_por_defecto: "Otra"
 
 especialidades:
   - nombre: "Cardiología"
-    descripcion: "Patología cardiovascular, dolor torácico, palpitaciones, soplo cardíaco, hipertensión arterial refractaria o de control, desmayos de causa cardíaca y certificados de aptitud física."
+    descripcion: "Enfermedades del corazón y sistema cardiovascular: cardiopatía isquémica, dolor torácico de origen cardíaco, arritmias, palpitaciones, síncope cardiogénico, valvulopatías, soplos, insuficiencia cardíaca e hipertensión arterial."
+    examenes_asociados:
+      - "electrocardiograma"
+      - "ecocardiograma"
+      - "holter de ritmo o presión"
+      - "test de esfuerzo"
+    reglas_red_asistencial:
+      - "Certificados de aptitud para actividad física o evaluación deportiva preventiva."
+      - "Controles preventivos por antecedente familiar cuando se evalúan o descartan síntomas cardiovasculares (dolor de pecho, falta de aire, palpitaciones) sin otro destino explícito."
     prioridad_baseline: 2
     senales_explicitas_baseline:
       - "derivar a cardiología"
@@ -19,11 +27,17 @@ especialidades:
       - "electrocardiograma"
       - "extrasístoles"
       - "hipertensión"
-      - "170/100"
       - "falta de aire"
 
   - nombre: "Traumatología"
-    descripcion: "Lesiones musculoesqueléticas, fracturas, esguinces, dolor articular o lumbar, lesiones meniscales, control posoperatorio ortopédico y compresión radicular o medular."
+    descripcion: "Patología del aparato locomotor y musculoesquelético: fracturas, luxaciones, esguinces, lesiones ligamentosas o meniscales, dolor articular u óseo, tendinopatías, patología de columna y seguimiento posoperatorio ortopédico."
+    examenes_asociados:
+      - "radiografía osteoarticular"
+      - "resonancia musculoesquelética o de columna"
+      - "kinesiología motora"
+      - "indicación de plantillas u órtesis"
+    reglas_red_asistencial:
+      - "Dolor lumbar con irradiación a extremidades inferiores o sospecha de compresión radicular/medular (pérdida de fuerza, compromiso de esfínteres)."
     prioridad_baseline: 3
     senales_explicitas_baseline:
       - "derivar a traumatología"
@@ -40,10 +54,16 @@ especialidades:
       - "talón"
       - "plantillas"
       - "kinesiología"
-      - "posoperatorio"
+      - "posoperatorio de rodilla"
+      - "resonancia"
 
   - nombre: "Dermatología"
-    descripcion: "Enfermedades de la piel, mucosas cutáneas y anexos: erupciones extensas, psoriasis, dermatitis, lunares sospechosos, acné y verrugas."
+    descripcion: "Enfermedades de la piel, mucosas cutáneas, pelo y uñas: erupciones cutáneas, reacciones mucocutáneas graves, dermatitis, psoriasis, lesiones pigmentadas o lunares sospechosos, acné, infecciones cutáneas y verrugas."
+    examenes_asociados:
+      - "dermatoscopía"
+      - "biopsia cutánea"
+      - "tratamiento tópico dermatológico"
+    reglas_red_asistencial: []
     prioridad_baseline: 4
     senales_explicitas_baseline:
       - "derivar a dermatología"
@@ -55,9 +75,15 @@ especialidades:
       - "lunar"
       - "acné"
       - "verrugas"
+      - "tratamiento tópico"
 
   - nombre: "Gastroenterología"
-    descripcion: "Patología digestiva: hemorragia digestiva alta o baja, vómitos con sangre, deposiciones negras, disfagia esofágica, dolor abdominal, reflujo, colon irritable y tamizaje con colonoscopía."
+    descripcion: "Patología del tubo digestivo, hígado y vías biliares: hemorragia digestiva alta o baja, disfagia esofágica, reflujo gastroesofágico, dolor abdominal, trastornos funcionales intestinales, baja de peso de causa digestiva y tamizaje colorrectal."
+    examenes_asociados:
+      - "colonoscopía"
+      - "endoscopía digestiva alta"
+      - "hemoglobina baja o anemia asociada a sangrado digestivo"
+    reglas_red_asistencial: []
     prioridad_baseline: 5
     senales_explicitas_baseline:
       - "derivar a gastroenterología"
@@ -69,9 +95,14 @@ especialidades:
       - "reflujo"
       - "colon irritable"
       - "colonoscopía"
+      - "hemoglobina baja"
 
   - nombre: "Salud mental"
-    descripcion: "Trastornos del ánimo, depresión, crisis de angustia o pánico, estrés laboral, alteraciones del sueño e ideación o riesgo suicida."
+    descripcion: "Trastornos psiquiátricos y psicológicos: trastornos del ánimo, depresión, trastornos de ansiedad, crisis de pánico o angustia, estrés agudo o laboral, trastornos del sueño de origen emocional e ideación o conducta suicida."
+    examenes_asociados:
+      - "evaluación psiquiátrica o psicológica"
+      - "seguimiento farmacológico de salud mental"
+    reglas_red_asistencial: []
     prioridad_baseline: 6
     senales_explicitas_baseline:
       - "derivar a psiquiatría"
@@ -84,9 +115,15 @@ especialidades:
       - "crisis de angustia"
       - "ánimo bajo"
       - "estrés laboral"
+      - "poco sueño"
+      - "temor a salir de casa"
 
   - nombre: "Otra"
-    descripcion: "Especialidades distintas a las cinco anteriores o derivaciones explícitas a inmunología, otorrinolaringología, endocrinología, oftalmología o medicina interna (incluyendo bocio, rinitis, miopía, hipoacusia o dislipidemia)."
+    descripcion: "Especialidades médicas distintas a las cinco anteriores: medicina interna, endocrinología, otorrinolaringología, oftalmología, inmunología, neurología, urología, ginecología, broncopulmonar, nefrología u otras no listadas."
+    examenes_asociados:
+      - "exámenes o controles propios de especialidades fuera del catálogo principal"
+    reglas_red_asistencial:
+      - "Si la derivación solicita explícitamente una especialidad que no está entre las cinco principales, prevalece esta categoría aunque existan síntomas inespecíficos."
     prioridad_baseline: 1
     senales_explicitas_baseline:
       - "derivar a inmunología"
@@ -94,6 +131,10 @@ especialidades:
       - "derivar a endocrinología"
       - "derivar a oftalmología"
       - "derivar a medicina interna"
+      - "derivar a neurología"
+      - "derivar a urología"
+      - "derivar a ginecología"
+      - "derivar a broncopulmonar"
     palabras_clave_baseline:
       - "rinitis alérgica"
       - "zumbido en el oído"

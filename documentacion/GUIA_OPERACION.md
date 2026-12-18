@@ -2,12 +2,12 @@
 
 ## Estado operativo
 
-En desarrollo (Bloque Base de configuracion externa y privacidad cerrado; clasificador, capa de seguridad y evaluador pendientes).
+En desarrollo (Pipeline completo implementado y verificado; mejora de generalización en `especialidades.yaml` aplicada; pendiente cierre final del MVP con `README.md`).
 
 ## Infraestructura confirmada
 
 - Entorno local Windows con Python `3.13.7` y `uv 0.13.1` (`pyproject.toml` + `uv.lock`).
-- Proveedor de IA configurado en `configuracion/llm.yaml` con `gemini` (`gemini-2.5-flash`) activo por defecto vía protocolo OpenAI-compatible; credenciales en `.env` fuera de Git.
+- Proveedor de IA configurado en `configuracion/llm.yaml` con `gemini` (`gemini-3.1-flash-lite`) activo por defecto vía protocolo OpenAI-compatible, junto a perfiles `openai`, `deepseek`, `ollama` y `simulado`; credenciales en `.env` fuera de Git.
 - Archivos oficiales de UC CHRISTUS incorporados en `documentos UC/` (`derivaciones.csv`, `etiquetas.csv`, `guia_urgencia.md`, `formato_salida.md`, `LEEME.txt`).
 
 ## Ejecucion local
@@ -18,17 +18,31 @@ En desarrollo (Bloque Base de configuracion externa y privacidad cerrado; clasif
 uv sync
 ```
 
-2. Verificar configuracion YAML, modelos y anonimizacion en la terminal e inspeccionar visualmente el antes y despues de las 10 derivaciones con PII real de `documentos UC/derivaciones.csv` (sin guardar archivos ni enviar datos fuera):
+2. Ejecutar el pipeline completo sobre las 120 derivaciones (con indicador de avance en vivo sin PII), generando `salidas/salida.csv` y `salidas/reporte_evaluacion.json`:
+
+```powershell
+# Proveedor activo en configuracion/llm.yaml (requiere API key en .env)
+uv run python -m derivaciones.cli
+
+# Modo offline simulado (sin API key ni conexión externa)
+uv run python -m derivaciones.cli --proveedor simulado
+
+# Proveedor alternativo guardando en rutas separadas para comparar resultados
+uv run python -m derivaciones.cli --proveedor deepseek --salida-csv salidas/salida_deepseek.csv --reporte-json salidas/reporte_deepseek.json
+
+# Modo silencioso sin indicador de avance por fila
+uv run python -m derivaciones.cli --sin-progreso
+```
+
+3. Inspeccionar visualmente el antes y después de la anonimización sobre las 10 derivaciones con PII real de `documentos UC/derivaciones.csv` (sin guardar archivos ni enviar datos fuera):
 
 ```powershell
 uv run python -c "import csv; from pathlib import Path; from derivaciones.validador_configuracion import cargar_configuracion; from derivaciones.anonimizador import AnonimizadorPrivacidad; a = AnonimizadorPrivacidad(cargar_configuracion(Path('configuracion')).privacidad); filas = list(csv.DictReader(open('documentos UC/derivaciones.csv', encoding='utf-8'))); [print(r['derivacion_id'], a.anonimizar(r['texto']).tipos_detectados, '\n  ANTES  :', r['texto'], '\n  DESPUES:', a.anonimizar(r['texto']).texto_anonimizado, '\n') for r in filas if a.anonimizar(r['texto']).tipos_detectados]"
 ```
 
-*(El comando CLI completo para clasificar las 120 derivaciones y generar `salidas/salida.csv` se documentara al cerrar el Paso 7.)*
-
 ## Verificacion
 
-- Ejecutar la suite de pruebas automatizadas (26 casos en Pasos 1–3):
+- Ejecutar la suite completa de pruebas automatizadas (74 casos):
 
 ```powershell
 uv run pytest -v
@@ -71,7 +85,7 @@ Una puerta de pruebas requiere un resumen reconocido con casos ejecutados. Si el
 
 ## Bloqueos conocidos
 
-- Sin bloqueos conocidos para desarrollo y pruebas locales (`GEMINI_API_KEY` pendiente solo para corridas contra el proveedor externo en pasos posteriores).
+- Sin bloqueos conocidos para pruebas ni operación local o con Gemini (`DEEPSEEK_API_KEY` opcional si se desea ejecutar prueba comparativa con DeepSeek).
 
 ## Credenciales independientes del alojamiento
 

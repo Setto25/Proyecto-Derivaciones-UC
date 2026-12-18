@@ -28,8 +28,11 @@ def test_cargar_configuracion_real_del_proyecto() -> None:
     """Verifica que los cuatro YAML del proyecto carguen completos y coherentes."""
     config = cargar_configuracion(Path("configuracion"))
 
-    assert config.llm.proveedor_activo == "gemini"
-    assert config.llm.perfil_activo.modelo == "gemini-2.5-flash"
+    # Comprueba que el proveedor activo declarado pertenezca al mapa de perfiles disponibles.
+    assert config.llm.proveedor_activo in config.llm.perfiles
+    # Comprueba propiedades dinámicas para no acoplar la prueba a un nombre de modelo fijo.
+    assert config.llm.perfil_activo.tipo == "openai_compatible"
+    assert config.llm.perfil_activo.modelo.strip()
     assert config.especialidades.nombres_validos == (
         "Cardiología",
         "Traumatología",
@@ -129,3 +132,17 @@ def test_rechaza_archivo_yaml_faltante(tmp_path: Path) -> None:
 
     with pytest.raises(ErrorConfiguracion, match="urgencias.yaml"):
         cargar_configuracion(dir_cfg)
+
+
+def test_especialidades_yaml_carga_examenes_y_reglas_de_red() -> None:
+    """Verifica que especialidades.yaml exponga exámenes asociados y reglas de red vigentes."""
+    config = cargar_configuracion(Path("configuracion"))
+    por_nombre = {item.nombre: item for item in config.especialidades.especialidades}
+
+    # Comprueba que todas las especialidades declaren exámenes orientadores generales.
+    for nombre in config.especialidades.nombres_validos:
+        assert por_nombre[nombre].examenes_asociados
+
+    # Verifica presencia de reglas explícitas de red en especialidades con casos frontera.
+    for nombre in ("Cardiología", "Traumatología", "Otra"):
+        assert por_nombre[nombre].reglas_red_asistencial

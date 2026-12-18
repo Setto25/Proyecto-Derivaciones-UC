@@ -1,12 +1,12 @@
 version: 1
 
-proveedor_activo: "gemini"
+proveedor_activo: "deepseek"
 
 perfiles:
   gemini:
     tipo: "openai_compatible"
     base_url: "https://generativelanguage.googleapis.com/v1beta/openai"
-    modelo: "gemini-2.5-flash"
+    modelo: "gemini-3.1-flash-lite"
     variable_api_key: "GEMINI_API_KEY"
     formato_respuesta: "json_object"
     temperatura: 0.0
@@ -36,8 +36,8 @@ perfiles:
     temperatura: 0.0
     timeout_segundos: 30
     max_reintentos: 1
-    costo_entrada_por_millon_usd: 0.27
-    costo_salida_por_millon_usd: 1.10
+    costo_entrada_por_millon_usd: 0.006
+    costo_salida_por_millon_usd: 1.2
 
   ollama:
     tipo: "openai_compatible"

@@ -1,0 +1,121 @@
+derivacion_id,especialidad,urgencia,explicacion,confianza
+DER-001,Cardiología,Regular,"Control de rutina por antecedente familiar, sin dolor de pecho ni falta de aire y con medicamentos habituales estables; sin señales de alarma.",0.78
+DER-002,Otra,Regular,"Evaluación de rinitis alérgica estacional con derivación explícita a inmunología, sin otros hallazgos relevantes ni signos de alarma en la consulta.",0.95
+DER-003,Salud mental,Regular,"Presenta estrés laboral leve y solicita técnicas de manejo, sin ideas de hacerse daño ni síntomas de alarma. Corresponde a evaluación de Salud mental de prioridad Regular.",0.95
+DER-004,Traumatología,Regular,"Control posoperatorio de rodilla a los seis meses, sin dolor y con buena movilidad, correspondiente a un seguimiento estable sin señales de alarma.",0.95
+DER-005,Otra,Preferente,"Derivación a otorrinolaringología por mareos con zumbido en oído izquierdo y pérdida progresiva de la audición, correspondiendo a síntomas otorrinolaringológicos progresivos.",0.95
+DER-006,Gastroenterología,Urgente,"Presenta vómitos con sangre y dolor abdominal intenso desde anoche, lo cual corresponde a un sangrado digestivo agudo que requiere evaluación urgente.",0.97
+DER-007,Gastroenterología,Preferente,"Presenta dificultad progresiva para tragar alimentos sólidos desde hace seis semanas, criterio directo de prioridad preferente y patología de gastroenterología.",0.95
+DER-008,Cardiología,Regular,"Control anual de hipertensión bien controlada, sin dolor torácico ni palpitaciones; corresponde seguimiento de patología estable sin señales de alarma.",0.96
+DER-009,Dermatología,Regular,"Paciente con verrugas en las manos, sin dolor ni sangrado ni señales de alarma, cuadro leve y estable para evaluación dermatológica de rutina.",0.96
+DER-010,Salud mental,Urgente,"Refiere ideas de quitarse la vida con un plan definido para esta semana, lo cual constituye un criterio de atención urgente en salud mental.",0.99
+DER-011,Cardiología,Regular,"Paciente en control de rutina por antecedente familiar, sin dolor de pecho ni falta de aire ni señales de alarma, compatible con evaluación cardiológica regular.",0.78
+DER-012,Salud mental,Regular,"Control de depresión estable con tratamiento y sin cambios recientes, correspondiente a seguimiento de rutina sin síntomas de alarma.",0.95
+DER-013,Cardiología,Regular,"La persona solicita certificado de aptitud para actividad física y se encuentra sin síntomas, cumpliendo los criterios explícitos de derivación regular a Cardiología.",0.98
+DER-014,Dermatología,Regular,"Presenta verrugas en las manos sin dolor ni sangrado ni otros hallazgos relevantes, correspondiendo a consulta dermatológica sin señales de alarma.",0.96
+DER-015,Traumatología,Urgente,"Presenta fractura expuesta de tibia tras una caída, con sangrado y deformidad visible, criterio explícito de atención urgente en traumatología.",0.98
+DER-016,Traumatología,Preferente,"Presenta dolor de hombro persistente que limita el trabajo y sin mejoría tras ocho semanas de kinesiología, cumpliendo criterio de evaluación preferente por Traumatología.",0.95
+DER-017,Salud mental,Regular,"Paciente en control de depresión estable con tratamiento y sin cambios recientes, lo que corresponde a seguimiento de rutina.",0.96
+DER-018,Otra,Regular,Se solicita evaluación de rinitis alérgica estacional con derivación explícita a inmunología; mantiene sus medicamentos habituales y controles sin señales de alarma.,0.95
+DER-019,Dermatología,Regular,"Se indica control de dermatitis atópica estable con crema, sin brotes recientes ni otros hallazgos relevantes, por lo que corresponde a seguimiento de rutina.",0.96
+DER-020,Otra,Preferente,Derivación explícita a endocrinología clasificada como Preferente por presentar un bocio que creció en los últimos meses asociado a dificultad leve para tragar.,0.95
+DER-021,Salud mental,Regular,"Paciente en control por depresión estable con tratamiento, sin cambios recientes ni otros hallazgos relevantes, manteniendo jornada laboral completa; corresponde a seguimiento regular.",0.95
+DER-022,Dermatología,Regular,"Presenta acné leve y busca evaluar tratamiento, sin señales de alarma, por lo que corresponde atención dermatológica regular.",0.95
+DER-023,Dermatología,Urgente,"Presenta erupción extensa con fiebre alta y ampollas en la boca que empeora desde hace un día, criterio de atención urgente.",0.98
+DER-024,Traumatología,Preferente,"Presenta dolor de rodilla derecha con bloqueo al caminar tras torsión y resonancia sugestiva de lesión de menisco, criterio de prioridad preferente por bloqueo articular con lesión.",0.95
+DER-025,Gastroenterología,Regular,"Control de colon irritable estable y sin sangrado, correspondiente a seguimiento de patología digestiva sin síntomas nuevos ni señales de alarma.",0.96
+DER-026,Cardiología,Urgente,"Presenta desmayo súbito con palpitaciones intensas y antecedente de infarto hace dos años, cumpliendo criterio de atención urgente en cardiología.",0.98
+DER-027,Gastroenterología,Urgente,"Presenta deposiciones negras, mareos de dos días y hemoglobina baja, signos de sangrado digestivo con anemia que requieren atención urgente.",0.98
+DER-028,Salud mental,Regular,"Paciente con estrés laboral leve que consulta por técnicas de manejo, sin ideas de hacerse daño ni señales de alarma, correspondiendo a atención Regular en Salud mental.",0.95
+DER-029,Gastroenterología,Regular,"Control de colon irritable estable y sin sangrado, corresponde a seguimiento de patología digestiva sin síntomas nuevos ni señales de alarma.",0.95
+DER-030,Salud mental,Preferente,"Presenta ánimo bajo y poco sueño desde hace tres meses con dificultad para trabajar, sin ideas de hacerse daño, cumpliendo criterio de atención preferente.",0.95
+DER-031,Salud mental,Preferente,"Presenta crisis de angustia cada semana con temor a salir de casa, lo que indica un cuadro recurrente que limita su vida diaria sin riesgo vital.",0.95
+DER-032,Salud mental,Regular,"Presenta estrés laboral leve y consulta por técnicas de manejo, sin ideas de hacerse daño ni señales de alarma.",0.95
+DER-033,Dermatología,Regular,"Derivación para control de dermatitis atópica estable con crema y sin brotes recientes, correspondiendo a seguimiento rutinario sin síntomas de alarma.",0.96
+DER-034,Gastroenterología,Urgente,"Presenta vómitos con sangre y dolor abdominal intenso desde anoche, cuadro compatible con sangrado digestivo que requiere evaluación prioritaria en Gastroenterología.",0.98
+DER-035,Traumatología,Urgente,"Presenta fractura expuesta de tibia con sangrado y deformidad visible tras caída, cumpliendo criterio de urgencia para traumatología.",0.98
+DER-036,Otra,Preferente,"Derivación explícita a endocrinología por bocio que creció en los últimos meses acompañado de dificultad leve para tragar, criterio clínico de atención preferente.",0.96
+DER-037,Traumatología,Preferente,"Presenta dolor de rodilla izquierda con bloqueo al caminar desde hace un mes tras torsión y resonancia que sugiere lesión de menisco, cumpliendo criterio de bloqueo articular con lesión.",0.96
+DER-038,Otra,Preferente,"Derivación explícita a otorrinolaringología por mareos, zumbido en el oído izquierdo y pérdida progresiva de la audición, correspondiendo a síntomas otorrinolaringológicos progresivos.",0.95
+DER-039,Gastroenterología,Urgente,"El paciente presenta deposiciones negras, mareos desde hace tres días y hemoglobina baja, signos compatibles con hemorragia digestiva que requieren evaluación urgente.",0.98
+DER-040,Cardiología,Urgente,"Presenta dolor torácico opresivo en reposo desde hace 2 horas, acompañado de sudoración y náuseas, cuadro compatible con síndrome coronario agudo que requiere atención urgente.",0.98
+DER-041,Traumatología,Regular,"Control posoperatorio de rodilla a los ocho meses, sin dolor y con buena movilidad, correspondiente a seguimiento rutinario estable sin síntomas nuevos.",0.96
+DER-042,Dermatología,Preferente,Psoriasis extensa sin respuesta al tratamiento tópico que afecta manos y trabajo; corresponde a Dermatología en nivel Preferente por ser refractaria y limitar la actividad diaria.,0.96
+DER-043,Cardiología,Urgente,"Presenta desmayo súbito con palpitaciones intensas y antecedente de infarto hace dos años, lo que constituye un criterio de atención urgente en cardiología.",0.98
+DER-044,Gastroenterología,Regular,"Solicitud de colonoscopía de tamizaje a los 50 años, sin síntomas ni hallazgos de alarma, correspondiendo a examen preventivo en Gastroenterología.",0.95
+DER-045,Otra,Regular,"Derivación explícita a oftalmología por miopía y control de la vista, correspondiente a un control de rutina sin síntomas de alarma.",0.96
+DER-046,Cardiología,Preferente,"Se deriva por hallazgo de soplo cardíaco nuevo en el control, sin síntomas y con ecocardiograma solicitado, criterio explícito de atención preferente en cardiología.",0.95
+DER-047,Dermatología,Regular,"Derivación por acné leve para evaluar tratamiento, sin signos de alarma ni criterios de urgencia o atención preferente.",0.95
+DER-048,Cardiología,Preferente,"Presenta palpitaciones frecuentes desde hace cuatro semanas y electrocardiograma con extrasístoles, sin desmayos, por lo que requiere evaluación preferente en Cardiología.",0.96
+DER-049,Traumatología,Preferente,"Presenta dolor lumbar con irradiación a la pierna de seis semanas de evolución, considerado persistente, sin pérdida de fuerza ni otros signos de alarma urgentes.",0.85
+DER-050,Salud mental,Urgente,"El paciente refiere ideas de quitarse la vida con un plan definido para esta semana, criterio directo de urgencia en salud mental por riesgo vital.",0.99
+DER-051,Gastroenterología,Preferente,"Presenta dolor abdominal recurrente y baja de peso de 4 kg en tres meses, sin sangrado, requiriendo atención preferente en gastroenterología.",0.92
+DER-052,Otra,Regular,"Control anual de colesterol elevado sin síntomas, con derivación explícita a medicina interna y sin señales de alarma.",0.96
+DER-053,Gastroenterología,Preferente,"Dificultad progresiva para tragar sólidos hace seis semanas sugiere disfagia esofágica en Gastroenterología, criterio de prioridad Preferente sin signos de sangrado ni riesgo vital inmediato.",0.95
+DER-054,Gastroenterología,Preferente,"Presenta dolor abdominal recurrente y baja de peso de 4 kg en dos meses, sin sangrado, lo que corresponde a gastroenterología con prioridad preferente.",0.92
+DER-055,Traumatología,Regular,"Dolor lumbar con irradiación a la pierna hace seis semanas, sin pérdida de fuerza ni signos de alarma; requiere evaluación en Traumatología sin urgencia inmediata.",0.85
+DER-056,Otra,Preferente,"Paciente derivado a endocrinología por bocio que creció en los últimos meses con dificultad leve para tragar, cumpliendo criterio de prioridad preferente.",0.95
+DER-057,Cardiología,Regular,"Control de rutina por antecedente familiar sin dolor de pecho ni falta de aire, con adherencia a medicamentos habituales y sin señales de alarma.",0.82
+DER-058,Gastroenterología,Regular,"Reflujo ocasional que mejora con la dieta, sin vómitos ni baja de peso, corresponde a molestia digestiva leve sin señales de alarma.",0.96
+DER-059,Cardiología,Regular,"Control anual de hipertensión bien controlada, sin dolor torácico ni palpitaciones ni síntomas de alarma, correspondiente a seguimiento de condición estable.",0.96
+DER-060,Dermatología,Urgente,"Presenta erupción extensa con fiebre alta y ampollas en la boca que empeora desde hace un día, lo cual cumple el criterio de alarma dermatológica urgente.",0.98
+DER-061,Dermatología,Preferente,"Se deriva a Dermatología en nivel Preferente por un lunar que cambió de color y de bordes en los últimos meses, sin sangrado.",0.96
+DER-062,Traumatología,Regular,"Paciente presenta molestia leve de codo por trabajo con computador que mejora con reposo, sin señales de alarma, correspondiendo a derivación traumatológica de prioridad regular.",0.95
+DER-063,Cardiología,Regular,"Control anual por hipertensión bien controlada, sin dolor torácico ni palpitaciones ni otros hallazgos relevantes. Cuadro cardiovascular estable sin señales de alarma.",0.96
+DER-064,Cardiología,Regular,"El paciente solicita certificado de aptitud para actividad física, sin síntomas y en control con sus medicamentos habituales.",0.96
+DER-065,Traumatología,Preferente,"Presenta dolor de hombro persistente que limita el trabajo y no mejora tras seis semanas de kinesiología, correspondiendo a patología traumatológica con prioridad preferente.",0.96
+DER-066,Salud mental,Preferente,"Presenta crisis de angustia cada semana con temor a salir de casa, correspondiendo a salud mental con prioridad preferente por crisis recurrentes sin ideación suicida.",0.95
+DER-067,Traumatología,Regular,"Esguince de tobillo hace dos semanas que mejora, sin deformidad y camina con apoyo, correspondiendo a Traumatología con prioridad regular al no presentar signos de alarma.",0.95
+DER-068,Gastroenterología,Urgente,"Presenta deposiciones negras y mareos desde hace tres días junto con hemoglobina baja, signos de sangrado digestivo con anemia que requieren evaluación urgente.",0.98
+DER-069,Traumatología,Urgente,"Paciente presenta fractura expuesta de tibia tras caída, acompañada de sangrado y deformidad visible, lo que corresponde a traumatología urgente.",0.99
+DER-070,Cardiología,Urgente,"Paciente presenta dolor torácico opresivo en reposo hace 2 horas acompañado de sudoración y náuseas, configurando un cuadro con síntomas neurovegetativos que requiere evaluación cardiológica inmediata.",0.98
+DER-071,Salud mental,Preferente,"Presenta ánimo bajo y poco sueño desde hace tres meses con dificultad para trabajar, sin ideas de hacerse daño, correspondiendo a atención preferente en salud mental.",0.95
+DER-072,Dermatología,Regular,"Control de dermatitis atópica estable con crema y sin brotes recientes, correspondiendo a seguimiento rutinario en Dermatología sin signos de alarma.",0.96
+DER-073,Otra,Regular,"Se solicita evaluación de rinitis alérgica estacional por inmunología; paciente toma medicamentos habituales y asiste a controles, sin síntomas de alarma.",0.96
+DER-074,Traumatología,Regular,"Paciente presenta dolor de talón al caminar desde hace meses, sin otros síntomas ni señales de alarma, solicitando evaluar plantillas.",0.90
+DER-075,Traumatología,Regular,"Esguince de tobillo de dos semanas de evolución, sin deformidad, camina con apoyo y presenta mejoría, sin señales de alarma.",0.95
+DER-076,Traumatología,Preferente,"Paciente presenta dolor de rodilla izquierda con bloqueo al caminar tras torsión y resonancia sugestiva de lesión meniscal, correspondiendo a Traumatología con prioridad preferente por bloqueo articular.",0.95
+DER-077,Cardiología,Urgente,"Paciente presenta dolor torácico opresivo en reposo desde hace 2 horas acompañado de sudoración y náuseas, signos neurovegetativos compatibles con cuadro coronario agudo.",0.99
+DER-078,Cardiología,Preferente,"Presenta un soplo cardíaco nuevo en control, sin síntomas y con ecocardiograma solicitado, criterio explícito de atención preferente en Cardiología.",0.96
+DER-079,Otra,Preferente,"Derivación explícita a otorrinolaringología por mareos, zumbido en el oído izquierdo y pérdida progresiva de la audición, lo que constituye un cuadro de síntomas otorrinolaringológicos progresivos.",0.95
+DER-080,Gastroenterología,Regular,"El paciente solicita colonoscopía de tamizaje a los 50 años y se encuentra sin síntomas, lo que corresponde a un examen preventivo de rutina.",0.98
+DER-081,Traumatología,Regular,"Presenta molestia leve de codo asociada al trabajo con computador que mejora con reposo, sin señales de alarma, correspondiendo a una consulta regular en Traumatología.",0.95
+DER-082,Cardiología,Urgente,"Paciente con antecedente de infarto presenta desmayo súbito esta mañana con palpitaciones intensas, cumpliendo criterio urgente de atención cardiovascular.",0.98
+DER-083,Traumatología,Regular,"Control posoperatorio de rodilla a los ocho meses, sin dolor y con buena movilidad, sin señales de alarma; corresponde a seguimiento ortopédico estable de rutina.",0.98
+DER-084,Traumatología,Urgente,"Presenta dolor lumbar con pérdida de fuerza en ambas piernas y dificultad para controlar la orina desde ayer, criterio de compresión medular urgente.",0.96
+DER-085,Salud mental,Preferente,"Presenta crisis de angustia cada semana con temor a salir de casa, correspondiendo a Salud mental con prioridad Preferente por crisis recurrentes que limitan la vida diaria.",0.95
+DER-086,Gastroenterología,Urgente,"Presenta vómitos con sangre y dolor abdominal intenso desde anoche, lo que sugiere hemorragia digestiva y cumple criterio de atención urgente.",0.95
+DER-087,Gastroenterología,Preferente,"Presenta dolor abdominal recurrente y baja de peso de 4 kg en dos meses, sin sangrado, criterio preferente por pérdida ponderal.",0.92
+DER-088,Dermatología,Preferente,"Presenta psoriasis extensa que no responde al tratamiento tópico y afecta las manos y el trabajo, cumpliendo el criterio de prioridad preferente para Dermatología.",0.96
+DER-089,Traumatología,Urgente,"Presenta dolor lumbar con pérdida de fuerza en ambas piernas y dificultad para controlar la orina desde ayer, cuadro compatible con compresión medular que requiere atención urgente.",0.98
+DER-090,Dermatología,Preferente,"Presenta un lunar que cambió de color y de bordes en los últimos meses, sin sangrado, cumpliendo criterio preferente para evaluación dermatológica.",0.96
+DER-091,Cardiología,Preferente,"Paciente derivado por hallazgo de soplo cardíaco nuevo sin síntomas y con ecocardiograma solicitado, criterio clasificado como preferente para Cardiología.",0.95
+DER-092,Cardiología,Preferente,"Presenta hipertensión que no baja con dos fármacos y cifras de 170/100 en los últimos controles, criterio preferente para evaluación por Cardiología.",0.96
+DER-093,Traumatología,Regular,"Dolor de talón al caminar desde hace meses, sin otros síntomas y para evaluar plantillas, corresponde a evaluación musculoesquelética estable en Traumatología.",0.92
+DER-094,Dermatología,Regular,"Presenta verrugas en las manos, sin dolor ni sangrado ni otros hallazgos relevantes, correspondiendo a patología cutánea leve sin síntomas de alarma.",0.96
+DER-095,Salud mental,Urgente,"Paciente refiere ideas de quitarse la vida con un plan definido para esta semana, lo que cumple criterio de urgencia en salud mental.",0.99
+DER-096,Traumatología,Regular,"Derivación a Traumatología por dolor lumbar con irradiación a la pierna de cinco semanas, sin pérdida de fuerza ni otros síntomas de alarma.",0.86
+DER-097,Traumatología,Regular,Molestia leve de codo por trabajo con computador que mejora con reposo; corresponde a un cuadro musculoesquelético leve sin señales de alarma.,0.95
+DER-098,Traumatología,Urgente,"Dolor lumbar con pérdida de fuerza en ambas piernas y dificultad para controlar la orina desde ayer, criterio urgente por posible compresión medular.",0.98
+DER-099,Gastroenterología,Regular,"Presenta reflujo ocasional que mejora con la dieta, sin vómitos ni baja de peso, correspondiendo a una molestia digestiva leve sin señales de alarma.",0.96
+DER-100,Cardiología,Preferente,"Paciente con palpitaciones frecuentes de tres semanas de evolución y electrocardiograma con extrasístoles, sin desmayos. Corresponde a Cardiología con prioridad Preferente.",0.95
+DER-101,Traumatología,Regular,"Dolor de talón al caminar desde hace meses, sin otros síntomas, para evaluar plantillas; corresponde a Traumatología con prioridad Regular por ausencia de signos de alarma.",0.92
+DER-102,Otra,Regular,"Se indica control anual de colesterol elevado sin síntomas y derivación a medicina interna, correspondiendo a especialidad Otra y urgencia Regular por seguimiento estable.",0.96
+DER-103,Salud mental,Preferente,"Ánimo bajo y poco sueño desde hace dos meses, con dificultad para trabajar y sin ideas de hacerse daño; corresponde a Salud mental Preferente.",0.95
+DER-104,Dermatología,Preferente,"Presenta psoriasis extensa que no responde al tratamiento tópico y afecta las manos y el trabajo, lo cual corresponde a una patología dermatológica refractaria con limitación laboral.",0.95
+DER-105,Cardiología,Preferente,"Paciente con hipertensión que no baja con dos fármacos y cifras de 170/100, cumpliendo criterio preferente de hipertensión sin control farmacológico para Cardiología.",0.95
+DER-106,Cardiología,Regular,"Paciente solicita certificado de aptitud para actividad física, sin síntomas ni hallazgos relevantes en exámenes, correspondiendo a una evaluación rutinaria sin señales de alarma.",0.96
+DER-107,Traumatología,Preferente,"Presenta dolor de hombro persistente que limita el trabajo y no mejora tras ocho semanas de kinesiología, cumpliendo criterio traumatológico preferente.",0.95
+DER-108,Dermatología,Regular,"Presenta acné leve y consulta para evaluar tratamiento, sin signos de alarma ni gravedad, correspondiendo a una derivación de control regular.",0.96
+DER-109,Dermatología,Preferente,"Paciente presenta un lunar que cambió de color y de bordes en los últimos meses, sin sangrado, criterio directo de derivación preferente a Dermatología.",0.95
+DER-110,Gastroenterología,Preferente,"Presenta dificultad progresiva para tragar alimentos sólidos desde hace seis semanas, cuadro compatible con disfagia esofágica de prioridad preferente.",0.95
+DER-111,Otra,Regular,"Consulta para control de la vista por miopía y derivación explícita a oftalmología, sin signos de alarma ni urgencia descritos.",0.98
+DER-112,Otra,Regular,"Se indica control anual de colesterol elevado sin síntomas y derivación explícita a medicina interna, correspondiendo a seguimiento estable de rutina.",0.97
+DER-113,Gastroenterología,Regular,"Paciente solicita colonoscopía de tamizaje a los 50 años y se encuentra sin síntomas, correspondiendo a examen preventivo sin señales de alarma.",0.98
+DER-114,Otra,Regular,"Consulta por miopía y control de la vista para derivar a oftalmología, sin otros hallazgos relevantes ni señales de alarma, correspondiendo a otra especialidad y atención regular.",0.96
+DER-115,Cardiología,Preferente,"Paciente con palpitaciones frecuentes de cuatro semanas y electrocardiograma con extrasístoles, sin desmayos. Corresponde a Cardiología con prioridad Preferente.",0.95
+DER-116,Gastroenterología,Regular,"Presenta reflujo ocasional que mejora con la dieta, sin vómitos ni baja de peso, correspondiendo a molestia digestiva leve sin signos de alarma.",0.95
+DER-117,Gastroenterología,Regular,"Control de colon irritable estable y sin sangrado, sin síntomas nuevos ni señales de alarma, correspondiendo a un seguimiento rutinario en Gastroenterología.",0.96
+DER-118,Dermatología,Urgente,"Presenta erupción extensa con fiebre alta y ampollas en la boca que empeora desde hace un día, cumpliendo criterio de urgencia dermatológica.",0.98
+DER-119,Traumatología,Regular,"Esguince de tobillo de dos semanas de evolución, sin deformidad, camina con apoyo y en mejoría, sin signos de alarma.",0.95
+DER-120,Cardiología,Preferente,"Presenta hipertensión que no baja con dos fármacos y cifras de 170/100 en los últimos controles, correspondiendo a Cardiología con prioridad Preferente.",0.95

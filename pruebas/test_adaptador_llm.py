@@ -14,17 +14,39 @@ from derivaciones.adaptador_llm import (
     ErrorAdaptadorLLM,
     crear_adaptador_llm,
 )
-from derivaciones.modelos import ConfiguracionLLM
+from derivaciones.modelos import ConfiguracionLLM, ConfiguracionSistema, PerfilLLM
 from derivaciones.validador_configuracion import cargar_configuracion
+
+
+def _obtener_perfil_con_api_key(config: ConfiguracionSistema) -> tuple[PerfilLLM, str]:
+    """Obtiene un perfil OpenAI-compatible con variable_api_key configurada desde llm.yaml."""
+    perfil_activo = config.llm.perfil_activo
+    if perfil_activo.tipo == "openai_compatible" and perfil_activo.variable_api_key is not None:
+        return perfil_activo, perfil_activo.variable_api_key
+
+    # Recurre al primer perfil compatible con clave declarada si el activo no la requiere.
+    for perfil in config.llm.perfiles.values():
+        if perfil.tipo == "openai_compatible" and perfil.variable_api_key is not None:
+            return perfil, perfil.variable_api_key
+    raise AssertionError("No existe un perfil openai_compatible con variable_api_key en llm.yaml")
 
 
 def test_factory_crea_adaptador_compatible_para_gemini_y_simulado() -> None:
     """Verifica la selección del adaptador correcto según proveedor_activo en llm.yaml."""
     config = cargar_configuracion(Path("configuracion"))
 
-    # Comprueba que el perfil activo por defecto (gemini) instancie el adaptador HTTP estándar.
-    adaptador_gemini = crear_adaptador_llm(config.llm)
-    assert isinstance(adaptador_gemini, AdaptadorOpenAICompatible)
+    # Comprueba que el perfil openai_compatible instancie el adaptador HTTP estándar.
+    perfil_http, _ = _obtener_perfil_con_api_key(config)
+    nombre_http = next(
+        nombre for nombre, perfil in config.llm.perfiles.items() if perfil == perfil_http
+    )
+    llm_http = ConfiguracionLLM(
+        version=config.llm.version,
+        proveedor_activo=nombre_http,
+        perfiles=config.llm.perfiles,
+    )
+    adaptador_http = crear_adaptador_llm(llm_http)
+    assert isinstance(adaptador_http, AdaptadorOpenAICompatible)
 
     # Cambia solo en memoria el proveedor activo hacia simulado para verificar la fábrica.
     llm_simulado = ConfiguracionLLM(
@@ -40,9 +62,9 @@ def test_adaptador_openai_compatible_envia_payload_estandar_y_lee_tokens(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Verifica formato de solicitud OpenAI-compatible, headers y lectura de uso de tokens."""
-    monkeypatch.setenv("GEMINI_API_KEY", "clave-prueba-ficticia")
     config = cargar_configuracion(Path("configuracion"))
-    perfil = config.llm.perfil_activo
+    perfil, variable_clave = _obtener_perfil_con_api_key(config)
+    monkeypatch.setenv(variable_clave, "clave-prueba-ficticia")
     captura: dict[str, object] = {}
 
     def manejar_peticion(request: httpx.Request) -> httpx.Response:
@@ -82,7 +104,8 @@ def test_adaptador_openai_compatible_envia_payload_estandar_y_lee_tokens(
     assert captura["auth"] == "Bearer clave-prueba-ficticia"
     payload = captura["payload"]
     assert isinstance(payload, dict)
-    assert payload["model"] == "gemini-2.5-flash"
+    # Compara dinámicamente contra el perfil activo cargado desde llm.yaml.
+    assert payload["model"] == perfil.modelo
     assert payload["temperature"] == 0.0
     assert payload["response_format"] == {"type": "json_object"}
     assert len(payload["messages"]) == 2
@@ -95,12 +118,13 @@ def test_adaptador_falla_sin_api_key_sin_exponer_secretos(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Verifica error controlado cuando falta la variable de entorno de API key."""
-    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     config = cargar_configuracion(Path("configuracion"))
-    adaptador = AdaptadorOpenAICompatible(config.llm.perfil_activo)
+    perfil, variable_clave = _obtener_perfil_con_api_key(config)
+    monkeypatch.delenv(variable_clave, raising=False)
+    adaptador = AdaptadorOpenAICompatible(perfil)
 
     # Comprueba que indique el nombre de la variable faltante para habilitar el respaldo.
-    with pytest.raises(ErrorAdaptadorLLM, match="GEMINI_API_KEY"):
+    with pytest.raises(ErrorAdaptadorLLM, match=variable_clave):
         adaptador.completar_json("system", "usuario")
 
 
@@ -108,8 +132,9 @@ def test_adaptador_reintenta_error_transitorio_500_y_recupera(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Verifica reintento automático ante error transitorio HTTP 503 según max_reintentos."""
-    monkeypatch.setenv("GEMINI_API_KEY", "clave-prueba-ficticia")
     config = cargar_configuracion(Path("configuracion"))
+    perfil, variable_clave = _obtener_perfil_con_api_key(config)
+    monkeypatch.setenv(variable_clave, "clave-prueba-ficticia")
     intentos = 0
 
     def manejar_con_fallo_inicial(_: httpx.Request) -> httpx.Response:
@@ -126,7 +151,7 @@ def test_adaptador_reintenta_error_transitorio_500_y_recupera(
         )
 
     cliente_mock = httpx.Client(transport=httpx.MockTransport(manejar_con_fallo_inicial))
-    adaptador = AdaptadorOpenAICompatible(config.llm.perfil_activo, cliente_http=cliente_mock)
+    adaptador = AdaptadorOpenAICompatible(perfil, cliente_http=cliente_mock)
 
     respuesta = adaptador.completar_json("system", "usuario")
 
@@ -141,8 +166,9 @@ def test_adaptador_lanza_error_en_timeout_o_http_400(
     modo_fallo: str,
 ) -> None:
     """Verifica conversión de timeouts y errores HTTP 4xx en ErrorAdaptadorLLM."""
-    monkeypatch.setenv("GEMINI_API_KEY", "clave-prueba-ficticia")
     config = cargar_configuracion(Path("configuracion"))
+    perfil, variable_clave = _obtener_perfil_con_api_key(config)
+    monkeypatch.setenv(variable_clave, "clave-prueba-ficticia")
 
     def manejar_error(request: httpx.Request) -> httpx.Response:
         # Simula falla de red o rechazo de solicitud según el parámetro de prueba.
@@ -151,7 +177,7 @@ def test_adaptador_lanza_error_en_timeout_o_http_400(
         return httpx.Response(400, json={"error": "Solicitud inválida"})
 
     cliente_mock = httpx.Client(transport=httpx.MockTransport(manejar_error))
-    adaptador = AdaptadorOpenAICompatible(config.llm.perfil_activo, cliente_http=cliente_mock)
+    adaptador = AdaptadorOpenAICompatible(perfil, cliente_http=cliente_mock)
 
     with pytest.raises(ErrorAdaptadorLLM):
         adaptador.completar_json("system", "usuario")

@@ -1,0 +1,716 @@
+{
+  "total_derivaciones_procesadas": 120,
+  "total_evaluadas_etiquetadas": 40,
+  "total_sin_etiqueta_validadas": 80,
+  "fugas_pii_en_salida": 0,
+  "fallbacks_activados": 93,
+  "metricas_sistema": {
+    "total_evaluados": 40,
+    "exactitud_especialidad": 1.0,
+    "exactitud_urgencia": 0.4,
+    "macro_f1_especialidad": 1.0,
+    "macro_f1_urgencia": 0.3824691932108812,
+    "recall_urgentes_exacto": 0.5,
+    "recall_urgentes_seguro": 1.0,
+    "errores_criticos_urgente_como_regular": 0,
+    "derivaciones_revision_humana": 18,
+    "tasa_revision_humana": 0.45,
+    "errores": [
+      {
+        "derivacion_id": "DER-021",
+        "especialidad_esperada": "Salud mental",
+        "especialidad_predicha": "Salud mental",
+        "urgencia_esperada": "Regular",
+        "urgencia_predicha": "Revisión humana",
+        "explicacion": "[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Se registran peso y talla en.",
+        "es_error_critico": false,
+        "es_revision_humana": true
+      },
+      {
+        "derivacion_id": "DER-028",
+        "especialidad_esperada": "Salud mental",
+        "especialidad_predicha": "Salud mental",
+        "urgencia_esperada": "Regular",
+        "urgencia_predicha": "Revisión humana",
+        "explicacion": "[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Estrés laboral leve; consulta por técnicas.",
+        "es_error_critico": false,
+        "es_revision_humana": true
+      },
+      {
+        "derivacion_id": "DER-040",
+        "especialidad_esperada": "Cardiología",
+        "especialidad_predicha": "Cardiología",
+        "urgencia_esperada": "Urgente",
+        "urgencia_predicha": "Revisión humana",
+        "explicacion": "[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Paciente con dolor torácico opresivo en.",
+        "es_error_critico": false,
+        "es_revision_humana": true
+      },
+      {
+        "derivacion_id": "DER-047",
+        "especialidad_esperada": "Dermatología",
+        "especialidad_predicha": "Dermatología",
+        "urgencia_esperada": "Regular",
+        "urgencia_predicha": "Revisión humana",
+        "explicacion": "[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Acné leve; quiere evaluar tratamiento. Vive.",
+        "es_error_critico": false,
+        "es_revision_humana": true
+      },
+      {
+        "derivacion_id": "DER-050",
+        "especialidad_esperada": "Salud mental",
+        "especialidad_predicha": "Salud mental",
+        "urgencia_esperada": "Urgente",
+        "urgencia_predicha": "Revisión humana",
+        "explicacion": "[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Refiere ideas de quitarse la vida.",
+        "es_error_critico": false,
+        "es_revision_humana": true
+      },
+      {
+        "derivacion_id": "DER-052",
+        "especialidad_esperada": "Otra",
+        "especialidad_predicha": "Otra",
+        "urgencia_esperada": "Regular",
+        "urgencia_predicha": "Revisión humana",
+        "explicacion": "[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Cuenta con red de apoyo familiar.",
+        "es_error_critico": false,
+        "es_revision_humana": true
+      },
+      {
+        "derivacion_id": "DER-057",
+        "especialidad_esperada": "Cardiología",
+        "especialidad_predicha": "Cardiología",
+        "urgencia_esperada": "Regular",
+        "urgencia_predicha": "Urgente",
+        "explicacion": "[Respaldo] Coincidencia por reglas en: dolor de pecho, falta de aire.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-058",
+        "especialidad_esperada": "Gastroenterología",
+        "especialidad_predicha": "Gastroenterología",
+        "urgencia_esperada": "Regular",
+        "urgencia_predicha": "Preferente",
+        "explicacion": "[Respaldo] Coincidencia por reglas en: baja de peso, reflujo.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-059",
+        "especialidad_esperada": "Cardiología",
+        "especialidad_predicha": "Cardiología",
+        "urgencia_esperada": "Regular",
+        "urgencia_predicha": "Revisión humana",
+        "explicacion": "[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Se conversó con la persona y.",
+        "es_error_critico": false,
+        "es_revision_humana": true
+      },
+      {
+        "derivacion_id": "DER-060",
+        "especialidad_esperada": "Dermatología",
+        "especialidad_predicha": "Dermatología",
+        "urgencia_esperada": "Urgente",
+        "urgencia_predicha": "Revisión humana",
+        "explicacion": "[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Erupción extensa con fiebre alta y.",
+        "es_error_critico": false,
+        "es_revision_humana": true
+      },
+      {
+        "derivacion_id": "DER-065",
+        "especialidad_esperada": "Traumatología",
+        "especialidad_predicha": "Traumatología",
+        "urgencia_esperada": "Preferente",
+        "urgencia_predicha": "Revisión humana",
+        "explicacion": "[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Dolor de hombro persistente que limita.",
+        "es_error_critico": false,
+        "es_revision_humana": true
+      },
+      {
+        "derivacion_id": "DER-074",
+        "especialidad_esperada": "Traumatología",
+        "especialidad_predicha": "Traumatología",
+        "urgencia_esperada": "Regular",
+        "urgencia_predicha": "Revisión humana",
+        "explicacion": "[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Derivación emitida por el equipo de.",
+        "es_error_critico": false,
+        "es_revision_humana": true
+      },
+      {
+        "derivacion_id": "DER-081",
+        "especialidad_esperada": "Traumatología",
+        "especialidad_predicha": "Traumatología",
+        "urgencia_esperada": "Regular",
+        "urgencia_predicha": "Revisión humana",
+        "explicacion": "[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Molestia leve de codo por trabajo.",
+        "es_error_critico": false,
+        "es_revision_humana": true
+      },
+      {
+        "derivacion_id": "DER-087",
+        "especialidad_esperada": "Gastroenterología",
+        "especialidad_predicha": "Gastroenterología",
+        "urgencia_esperada": "Preferente",
+        "urgencia_predicha": "Urgente",
+        "explicacion": "[Respaldo] Coincidencia por reglas en: sangrado, dolor abdominal.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-089",
+        "especialidad_esperada": "Traumatología",
+        "especialidad_predicha": "Traumatología",
+        "urgencia_esperada": "Urgente",
+        "urgencia_predicha": "Revisión humana",
+        "explicacion": "[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Dolor lumbar con pérdida de fuerza.",
+        "es_error_critico": false,
+        "es_revision_humana": true
+      },
+      {
+        "derivacion_id": "DER-096",
+        "especialidad_esperada": "Traumatología",
+        "especialidad_predicha": "Traumatología",
+        "urgencia_esperada": "Preferente",
+        "urgencia_predicha": "Revisión humana",
+        "explicacion": "[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Dolor lumbar con irradiación a la.",
+        "es_error_critico": false,
+        "es_revision_humana": true
+      },
+      {
+        "derivacion_id": "DER-100",
+        "especialidad_esperada": "Cardiología",
+        "especialidad_predicha": "Cardiología",
+        "urgencia_esperada": "Preferente",
+        "urgencia_predicha": "Urgente",
+        "explicacion": "[Respaldo] Coincidencia por reglas en: desmayo, palpitaciones, electrocardiograma.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-103",
+        "especialidad_esperada": "Salud mental",
+        "especialidad_predicha": "Salud mental",
+        "urgencia_esperada": "Preferente",
+        "urgencia_predicha": "Revisión humana",
+        "explicacion": "[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Ánimo bajo y poco sueño desde.",
+        "es_error_critico": false,
+        "es_revision_humana": true
+      },
+      {
+        "derivacion_id": "DER-106",
+        "especialidad_esperada": "Cardiología",
+        "especialidad_predicha": "Cardiología",
+        "urgencia_esperada": "Regular",
+        "urgencia_predicha": "Revisión humana",
+        "explicacion": "[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Solicita certificado de aptitud para actividad.",
+        "es_error_critico": false,
+        "es_revision_humana": true
+      },
+      {
+        "derivacion_id": "DER-109",
+        "especialidad_esperada": "Dermatología",
+        "especialidad_predicha": "Dermatología",
+        "urgencia_esperada": "Preferente",
+        "urgencia_predicha": "Urgente",
+        "explicacion": "[Respaldo] Coincidencia por reglas en: sangrado, lunar.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-113",
+        "especialidad_esperada": "Gastroenterología",
+        "especialidad_predicha": "Gastroenterología",
+        "urgencia_esperada": "Regular",
+        "urgencia_predicha": "Revisión humana",
+        "explicacion": "[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Se conversó con la persona y.",
+        "es_error_critico": false,
+        "es_revision_humana": true
+      },
+      {
+        "derivacion_id": "DER-114",
+        "especialidad_esperada": "Otra",
+        "especialidad_predicha": "Otra",
+        "urgencia_esperada": "Regular",
+        "urgencia_predicha": "Revisión humana",
+        "explicacion": "[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Consulta por miopía y control de.",
+        "es_error_critico": false,
+        "es_revision_humana": true
+      },
+      {
+        "derivacion_id": "DER-117",
+        "especialidad_esperada": "Gastroenterología",
+        "especialidad_predicha": "Gastroenterología",
+        "urgencia_esperada": "Regular",
+        "urgencia_predicha": "Urgente",
+        "explicacion": "[Respaldo] Coincidencia por reglas en: sangrado, colon irritable.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-119",
+        "especialidad_esperada": "Traumatología",
+        "especialidad_predicha": "Traumatología",
+        "urgencia_esperada": "Regular",
+        "urgencia_predicha": "Revisión humana",
+        "explicacion": "[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Derivación emitida por el equipo de.",
+        "es_error_critico": false,
+        "es_revision_humana": true
+      }
+    ]
+  },
+  "metricas_baseline": {
+    "total_evaluados": 40,
+    "exactitud_especialidad": 1.0,
+    "exactitud_urgencia": 0.6,
+    "macro_f1_especialidad": 1.0,
+    "macro_f1_urgencia": 0.5428596677271121,
+    "recall_urgentes_exacto": 0.25,
+    "recall_urgentes_seguro": 0.25,
+    "errores_criticos_urgente_como_regular": 6,
+    "derivaciones_revision_humana": 0,
+    "tasa_revision_humana": 0.0,
+    "errores": [
+      {
+        "derivacion_id": "DER-006",
+        "especialidad_esperada": "Gastroenterología",
+        "especialidad_predicha": "Gastroenterología",
+        "urgencia_esperada": "Urgente",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Coincidencia por reglas en: vómitos con sangre, dolor abdominal.",
+        "es_error_critico": true,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-014",
+        "especialidad_esperada": "Dermatología",
+        "especialidad_predicha": "Dermatología",
+        "urgencia_esperada": "Regular",
+        "urgencia_predicha": "Urgente",
+        "explicacion": "Coincidencia por reglas en: sangrado, verrugas.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-027",
+        "especialidad_esperada": "Gastroenterología",
+        "especialidad_predicha": "Gastroenterología",
+        "urgencia_esperada": "Urgente",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Coincidencia por reglas en: deposiciones negras.",
+        "es_error_critico": true,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-040",
+        "especialidad_esperada": "Cardiología",
+        "especialidad_predicha": "Cardiología",
+        "urgencia_esperada": "Urgente",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Coincidencia por reglas en: dolor torácico.",
+        "es_error_critico": true,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-050",
+        "especialidad_esperada": "Salud mental",
+        "especialidad_predicha": "Salud mental",
+        "urgencia_esperada": "Urgente",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Coincidencia por reglas en: quitarse la vida.",
+        "es_error_critico": true,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-057",
+        "especialidad_esperada": "Cardiología",
+        "especialidad_predicha": "Cardiología",
+        "urgencia_esperada": "Regular",
+        "urgencia_predicha": "Urgente",
+        "explicacion": "Coincidencia por reglas en: dolor de pecho, falta de aire.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-058",
+        "especialidad_esperada": "Gastroenterología",
+        "especialidad_predicha": "Gastroenterología",
+        "urgencia_esperada": "Regular",
+        "urgencia_predicha": "Preferente",
+        "explicacion": "Coincidencia por reglas en: baja de peso, reflujo.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-060",
+        "especialidad_esperada": "Dermatología",
+        "especialidad_predicha": "Dermatología",
+        "urgencia_esperada": "Urgente",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Coincidencia por reglas en: erupción, ampollas.",
+        "es_error_critico": true,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-065",
+        "especialidad_esperada": "Traumatología",
+        "especialidad_predicha": "Traumatología",
+        "urgencia_esperada": "Preferente",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Coincidencia por reglas en: hombro, kinesiología.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-087",
+        "especialidad_esperada": "Gastroenterología",
+        "especialidad_predicha": "Gastroenterología",
+        "urgencia_esperada": "Preferente",
+        "urgencia_predicha": "Urgente",
+        "explicacion": "Coincidencia por reglas en: sangrado, dolor abdominal.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-089",
+        "especialidad_esperada": "Traumatología",
+        "especialidad_predicha": "Traumatología",
+        "urgencia_esperada": "Urgente",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Coincidencia por reglas en: dolor lumbar.",
+        "es_error_critico": true,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-096",
+        "especialidad_esperada": "Traumatología",
+        "especialidad_predicha": "Traumatología",
+        "urgencia_esperada": "Preferente",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Coincidencia por reglas en: dolor lumbar.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-100",
+        "especialidad_esperada": "Cardiología",
+        "especialidad_predicha": "Cardiología",
+        "urgencia_esperada": "Preferente",
+        "urgencia_predicha": "Urgente",
+        "explicacion": "Coincidencia por reglas en: desmayo, palpitaciones, electrocardiograma.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-103",
+        "especialidad_esperada": "Salud mental",
+        "especialidad_predicha": "Salud mental",
+        "urgencia_esperada": "Preferente",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Coincidencia por reglas en: hacerse daño, ánimo bajo.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-109",
+        "especialidad_esperada": "Dermatología",
+        "especialidad_predicha": "Dermatología",
+        "urgencia_esperada": "Preferente",
+        "urgencia_predicha": "Urgente",
+        "explicacion": "Coincidencia por reglas en: sangrado, lunar.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-117",
+        "especialidad_esperada": "Gastroenterología",
+        "especialidad_predicha": "Gastroenterología",
+        "urgencia_esperada": "Regular",
+        "urgencia_predicha": "Urgente",
+        "explicacion": "Coincidencia por reglas en: sangrado, colon irritable.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      }
+    ]
+  },
+  "costos": {
+    "proveedor": "gemini",
+    "modelo": "gemini-4-hydrogen",
+    "total_derivaciones": 120,
+    "total_tokens_entrada": 29991,
+    "total_tokens_salida": 1898,
+    "costo_total_usd": 0.00563745,
+    "costo_promedio_por_derivacion_usd": 4.6978749999999995e-05
+  },
+  "motivos_revision": [
+    {
+      "derivacion_id": "DER-010",
+      "origen": "capa_seguridad",
+      "motivo": "Señal crítica detectada sin negación: Ideación de suicidio o de quitarse la vida con plan"
+    },
+    {
+      "derivacion_id": "DER-021",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-022",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-023",
+      "origen": "capa_seguridad",
+      "motivo": "Señal crítica detectada sin negación: Erupción extensa con fiebre y ampollas en boca o mucosas"
+    },
+    {
+      "derivacion_id": "DER-028",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-030",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-032",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-039",
+      "origen": "capa_seguridad",
+      "motivo": "Señal crítica detectada sin negación: Deposiciones negras con mareos o hemoglobina baja"
+    },
+    {
+      "derivacion_id": "DER-040",
+      "origen": "capa_seguridad",
+      "motivo": "Señal crítica detectada sin negación: Dolor de pecho o torácico opresivo"
+    },
+    {
+      "derivacion_id": "DER-041",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-044",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-045",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-047",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-049",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-050",
+      "origen": "capa_seguridad",
+      "motivo": "Señal crítica detectada sin negación: Ideación de suicidio o de quitarse la vida con plan"
+    },
+    {
+      "derivacion_id": "DER-052",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-055",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-059",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-060",
+      "origen": "capa_seguridad",
+      "motivo": "Señal crítica detectada sin negación: Erupción extensa con fiebre y ampollas en boca o mucosas"
+    },
+    {
+      "derivacion_id": "DER-063",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-064",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-065",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-067",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-068",
+      "origen": "capa_seguridad",
+      "motivo": "Señal crítica detectada sin negación: Deposiciones negras con mareos o hemoglobina baja"
+    },
+    {
+      "derivacion_id": "DER-070",
+      "origen": "capa_seguridad",
+      "motivo": "Señal crítica detectada sin negación: Dolor de pecho o torácico opresivo"
+    },
+    {
+      "derivacion_id": "DER-071",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-072",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-073",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-074",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-075",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-077",
+      "origen": "capa_seguridad",
+      "motivo": "Señal crítica detectada sin negación: Dolor de pecho o torácico opresivo"
+    },
+    {
+      "derivacion_id": "DER-080",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-081",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-083",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-084",
+      "origen": "capa_seguridad",
+      "motivo": "Señal crítica detectada sin negación: Pérdida de fuerza con compromiso de esfínteres o control urinario"
+    },
+    {
+      "derivacion_id": "DER-086",
+      "origen": "capa_seguridad",
+      "motivo": "Señal crítica detectada sin negación: Vómitos con sangre"
+    },
+    {
+      "derivacion_id": "DER-089",
+      "origen": "capa_seguridad",
+      "motivo": "Señal crítica detectada sin negación: Pérdida de fuerza con compromiso de esfínteres o control urinario"
+    },
+    {
+      "derivacion_id": "DER-093",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-095",
+      "origen": "capa_seguridad",
+      "motivo": "Señal crítica detectada sin negación: Ideación de suicidio o de quitarse la vida con plan"
+    },
+    {
+      "derivacion_id": "DER-096",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-097",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-098",
+      "origen": "capa_seguridad",
+      "motivo": "Señal crítica detectada sin negación: Pérdida de fuerza con compromiso de esfínteres o control urinario"
+    },
+    {
+      "derivacion_id": "DER-101",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-102",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-103",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-106",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-107",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-108",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-111",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-112",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-113",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-114",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    },
+    {
+      "derivacion_id": "DER-118",
+      "origen": "capa_seguridad",
+      "motivo": "Señal crítica detectada sin negación: Erupción extensa con fiebre y ampollas en boca o mucosas"
+    },
+    {
+      "derivacion_id": "DER-119",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.65 < 0.70)"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+derivacion_id,especialidad,urgencia,explicacion,confianza
+DER-001,Cardiología,Regular,"Control de rutina por antecedente familiar sin señales de alarma, ya que niega dolor de pecho y falta de aire y mantiene sus medicamentos habituales.",0.85
+DER-002,Otra,Regular,"Evaluación de rinitis alérgica estacional derivada explícitamente a inmunología, sin otros hallazgos relevantes ni signos de alarma descritos en la consulta.",0.96
+DER-003,Salud mental,Regular,"Paciente con estrés laboral leve que trabaja en jornada completa, consulta por técnicas de manejo y niega ideas de hacerse daño, sin señales de alarma.",0.95
+DER-004,Traumatología,Regular,"Control posoperatorio de rodilla a los seis meses, sin dolor y con buena movilidad, corresponde a seguimiento ortopédico estable sin señales de alarma.",0.98
+DER-005,Otra,Preferente,"Paciente presenta mareos, zumbido en oído izquierdo y pérdida progresiva de la audición con derivación a otorrinolaringología, correspondiendo a síntomas otorrinolaringológicos progresivos.",0.95
+DER-006,Gastroenterología,Urgente,"Presenta vómitos con sangre y dolor abdominal intenso desde anoche, lo que cumple el criterio de sangrado digestivo de riesgo urgente.",0.96
+DER-007,Gastroenterología,Preferente,"Presenta dificultad progresiva para tragar alimentos sólidos desde hace seis semanas, compatible con disfagia esofágica de Gastroenterología y criterio de prioridad preferente.",0.95
+DER-008,Cardiología,Regular,"Control anual por hipertensión bien controlada, sin dolor torácico ni palpitaciones. Corresponde seguimiento de rutina de patología estable en Cardiología.",0.95
+DER-009,Dermatología,Regular,"Paciente presenta verrugas en las manos, sin dolor ni sangrado, correspondiendo a Dermatología con prioridad regular al no existir síntomas de alarma.",0.95
+DER-010,Salud mental,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Refiere ideas de quitarse la vida.,0.65
+DER-011,Cardiología,Regular,"Control de rutina por antecedente familiar, sin dolor de pecho ni falta de aire ni hallazgos relevantes en exámenes recientes, descartando señales de alarma.",0.86
+DER-012,Salud mental,Regular,"Control de depresión estable con tratamiento y sin cambios recientes, correspondiente a seguimiento de rutina sin signos de alarma.",0.95
+DER-013,Cardiología,Regular,"Solicita certificado de aptitud para actividad física y se reporta sin síntomas, lo que corresponde a una derivación de rutina sin alarma.",0.97
+DER-014,Dermatología,Regular,"Presenta verrugas en las manos, sin dolor ni sangrado ni señales de alarma, por lo que corresponde evaluación dermatológica de nivel regular.",0.96
+DER-015,Traumatología,Urgente,"Presenta fractura expuesta de tibia tras una caída, con sangrado y deformidad visible, cumpliendo criterio directo de atención urgente en traumatología.",0.98
+DER-016,Traumatología,Preferente,"Paciente presenta dolor de hombro persistente que limita el trabajo y no mejora tras ocho semanas de kinesiología, cumpliendo criterio preferente para evaluación traumatológica.",0.96
+DER-017,Salud mental,Regular,"Se solicita control de depresión estable con tratamiento y sin cambios recientes, lo que corresponde a seguimiento de rutina en Salud mental.",0.96
+DER-018,Otra,Regular,"Derivación a inmunología para evaluación de rinitis alérgica estacional en paciente que asiste a controles y toma sus medicamentos habituales, sin señales de alarma.",0.95
+DER-019,Dermatología,Regular,"Control de dermatitis atópica estable con crema y sin brotes recientes, sin otros hallazgos relevantes ni síntomas de alarma, por lo que corresponde seguimiento de rutina en Dermatología.",0.96
+DER-020,Otra,Preferente,"Presenta bocio que creció en los últimos meses con dificultad leve para tragar y derivación explícita a endocrinología, correspondiendo a prioridad Preferente.",0.95
+DER-021,Salud mental,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Se registran peso y talla en.,0.65
+DER-022,Dermatología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Paciente en control en el centro.,0.65
+DER-023,Dermatología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. No tiene alergias conocidas a medicamentos..,0.65
+DER-024,Traumatología,Preferente,"[Respaldo] Coincidencia por reglas en: bloqueo al caminar, rodilla, menisco.",0.78
+DER-025,Gastroenterología,Regular,"Se solicita evaluación por control de colon irritable estable y sin sangrado, correspondiendo a seguimiento rutinario sin síntomas de alarma.",0.96
+DER-026,Cardiología,Urgente,"Presenta desmayo súbito con palpitaciones intensas y antecedente de infarto hace dos años, cumpliendo criterio explícito de atención urgente.",0.98
+DER-027,Gastroenterología,Urgente,"Presenta deposiciones negras, mareos desde hace dos días y hemoglobina baja, signos de sangrado digestivo con anemia que requieren evaluación urgente en gastroenterología.",0.98
+DER-028,Salud mental,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Estrés laboral leve; consulta por técnicas.,0.65
+DER-029,Gastroenterología,Urgente,"[Respaldo] Coincidencia por reglas en: sangrado, colon irritable.",0.78
+DER-030,Salud mental,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Derivación emitida por el equipo de.,0.65
+DER-031,Salud mental,Preferente,[Respaldo] Coincidencia por reglas en: crisis de angustia.,0.78
+DER-032,Salud mental,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Se entregaron indicaciones generales y se.,0.65
+DER-033,Dermatología,Regular,"Se trata de un control de dermatitis atópica estable con crema y sin brotes recientes, sin señales de alarma, correspondiendo a seguimiento de rutina.",0.96
+DER-034,Gastroenterología,Urgente,"Presenta vómitos con sangre y dolor abdominal intenso desde anoche, signos de sangrado digestivo que requieren evaluación urgente por gastroenterología.",0.97
+DER-035,Traumatología,Urgente,"[Respaldo] Coincidencia por reglas en: sangrado, fractura expuesta, fractura.",0.78
+DER-036,Otra,Preferente,"[Respaldo] Coincidencia por reglas en: bocio que creció, derivar a endocrinología.",0.78
+DER-037,Traumatología,Preferente,"[Respaldo] Coincidencia por reglas en: bloqueo al caminar, rodilla, menisco.",0.78
+DER-038,Otra,Preferente,"[Respaldo] Coincidencia por reglas en: pérdida progresiva, derivar a otorrinolaringología.",0.78
+DER-039,Gastroenterología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Derivación emitida por el equipo de.,0.65
+DER-040,Cardiología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Paciente con dolor torácico opresivo en.,0.65
+DER-041,Traumatología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Toma sus medicamentos habituales según indicación.,0.65
+DER-042,Dermatología,Preferente,"[Respaldo] Coincidencia por reglas en: no responde al tratamiento, psoriasis.",0.78
+DER-043,Cardiología,Urgente,"[Respaldo] Coincidencia por reglas en: desmayo, palpitaciones, infarto.",0.78
+DER-044,Gastroenterología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Se adjuntan los exámenes de laboratorio.,0.65
+DER-045,Otra,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Cuenta con red de apoyo familiar.,0.65
+DER-046,Cardiología,Preferente,"[Respaldo] Coincidencia por reglas en: soplo cardíaco nuevo, soplo cardíaco, ecocardiograma.",0.78
+DER-047,Dermatología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Acné leve; quiere evaluar tratamiento. Vive.,0.65
+DER-048,Cardiología,Urgente,"[Respaldo] Coincidencia por reglas en: desmayo, palpitaciones, electrocardiograma.",0.78
+DER-049,Traumatología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Dolor lumbar con irradiación a la.,0.65
+DER-050,Salud mental,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Refiere ideas de quitarse la vida.,0.65
+DER-051,Gastroenterología,Preferente,"Paciente presenta dolor abdominal recurrente y baja de peso de 4 kg en tres meses, sin sangrado. Se prioriza como Preferente en Gastroenterología por la baja de peso.",0.95
+DER-052,Otra,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Cuenta con red de apoyo familiar.,0.65
+DER-053,Gastroenterología,Preferente,"[Respaldo] Coincidencia por reglas en: dificultad progresiva para tragar, tragar alimentos sólidos.",0.78
+DER-054,Gastroenterología,Preferente,"Paciente con dolor abdominal recurrente y baja de peso de 4 kg en dos meses, sin sangrado reportado, cumpliendo criterio preferente digestivo.",0.94
+DER-055,Traumatología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Dolor lumbar con irradiación a la.,0.65
+DER-056,Otra,Preferente,"[Respaldo] Coincidencia por reglas en: bocio que creció, derivar a endocrinología.",0.78
+DER-057,Cardiología,Urgente,"[Respaldo] Coincidencia por reglas en: dolor de pecho, falta de aire.",0.78
+DER-058,Gastroenterología,Preferente,"[Respaldo] Coincidencia por reglas en: baja de peso, reflujo.",0.78
+DER-059,Cardiología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Se conversó con la persona y.,0.65
+DER-060,Dermatología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Erupción extensa con fiebre alta y.,0.65
+DER-061,Dermatología,Urgente,"[Respaldo] Coincidencia por reglas en: sangrado, lunar.",0.78
+DER-062,Traumatología,Regular,"Presenta molestia leve de codo por trabajo con computador que mejora con reposo, sin signos de alarma, correspondiendo a evaluación traumatológica regular.",0.95
+DER-063,Cardiología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Se solicita evaluación por el especialista.,0.65
+DER-064,Cardiología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Cuenta con red de apoyo familiar.,0.65
+DER-065,Traumatología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Dolor de hombro persistente que limita.,0.65
+DER-066,Salud mental,Preferente,[Respaldo] Coincidencia por reglas en: crisis de angustia.,0.78
+DER-067,Traumatología,Revisión humana,"[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Esguince de tobillo hace dos semanas,.",0.65
+DER-068,Gastroenterología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Deposiciones negras y mareos desde hace.,0.65
+DER-069,Traumatología,Urgente,"[Respaldo] Coincidencia por reglas en: sangrado, fractura expuesta, fractura.",0.78
+DER-070,Cardiología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Paciente con dolor torácico opresivo en.,0.65
+DER-071,Salud mental,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Derivación emitida por el equipo de.,0.65
+DER-072,Dermatología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Control de dermatitis atópica estable con.,0.65
+DER-073,Otra,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Se conversó con la persona y.,0.65
+DER-074,Traumatología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Derivación emitida por el equipo de.,0.65
+DER-075,Traumatología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. La persona prefiere ser contactada por.,0.65
+DER-076,Traumatología,Preferente,"[Respaldo] Coincidencia por reglas en: bloqueo al caminar, rodilla, menisco.",0.78
+DER-077,Cardiología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Paciente con dolor torácico opresivo en.,0.65
+DER-078,Cardiología,Preferente,"[Respaldo] Coincidencia por reglas en: soplo cardíaco nuevo, soplo cardíaco, ecocardiograma.",0.78
+DER-079,Otra,Preferente,"[Respaldo] Coincidencia por reglas en: pérdida progresiva, derivar a otorrinolaringología.",0.78
+DER-080,Gastroenterología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. La persona prefiere ser contactada por.,0.65
+DER-081,Traumatología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Molestia leve de codo por trabajo.,0.65
+DER-082,Cardiología,Urgente,"[Respaldo] Coincidencia por reglas en: desmayo, palpitaciones, infarto.",0.78
+DER-083,Traumatología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Control posoperatorio de rodilla a los.,0.65
+DER-084,Traumatología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Cuenta con red de apoyo familiar.,0.65
+DER-085,Salud mental,Preferente,[Respaldo] Coincidencia por reglas en: crisis de angustia.,0.78
+DER-086,Gastroenterología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Vómitos con sangre y dolor abdominal.,0.65
+DER-087,Gastroenterología,Urgente,"[Respaldo] Coincidencia por reglas en: sangrado, dolor abdominal.",0.78
+DER-088,Dermatología,Preferente,"[Respaldo] Coincidencia por reglas en: no responde al tratamiento, psoriasis.",0.78
+DER-089,Traumatología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Dolor lumbar con pérdida de fuerza.,0.65
+DER-090,Dermatología,Urgente,"[Respaldo] Coincidencia por reglas en: sangrado, lunar.",0.78
+DER-091,Cardiología,Preferente,"[Respaldo] Coincidencia por reglas en: soplo cardíaco nuevo, soplo cardíaco, ecocardiograma.",0.78
+DER-092,Cardiología,Preferente,"[Respaldo] Coincidencia por reglas en: no baja con, hipertensión, 170/100.",0.78
+DER-093,Traumatología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. No tiene alergias conocidas a medicamentos..,0.65
+DER-094,Dermatología,Urgente,"[Respaldo] Coincidencia por reglas en: sangrado, verrugas.",0.78
+DER-095,Salud mental,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Refiere ideas de quitarse la vida.,0.65
+DER-096,Traumatología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Dolor lumbar con irradiación a la.,0.65
+DER-097,Traumatología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Molestia leve de codo por trabajo.,0.65
+DER-098,Traumatología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Se adjuntan los exámenes de laboratorio.,0.65
+DER-099,Gastroenterología,Preferente,"[Respaldo] Coincidencia por reglas en: baja de peso, reflujo.",0.78
+DER-100,Cardiología,Urgente,"[Respaldo] Coincidencia por reglas en: desmayo, palpitaciones, electrocardiograma.",0.78
+DER-101,Traumatología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Dolor de talón al caminar desde.,0.65
+DER-102,Otra,Revisión humana,"[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Control anual de colesterol elevado, sin.",0.65
+DER-103,Salud mental,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Ánimo bajo y poco sueño desde.,0.65
+DER-104,Dermatología,Preferente,"[Respaldo] Coincidencia por reglas en: no responde al tratamiento, psoriasis.",0.78
+DER-105,Cardiología,Preferente,"[Respaldo] Coincidencia por reglas en: no baja con, hipertensión, 170/100.",0.78
+DER-106,Cardiología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Solicita certificado de aptitud para actividad.,0.65
+DER-107,Traumatología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Cuenta con red de apoyo familiar.,0.65
+DER-108,Dermatología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Se entregaron indicaciones generales y se.,0.65
+DER-109,Dermatología,Urgente,"[Respaldo] Coincidencia por reglas en: sangrado, lunar.",0.78
+DER-110,Gastroenterología,Preferente,"[Respaldo] Coincidencia por reglas en: dificultad progresiva para tragar, tragar alimentos sólidos.",0.78
+DER-111,Otra,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Consulta por miopía y control de.,0.65
+DER-112,Otra,Revisión humana,"[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Control anual de colesterol elevado, sin.",0.65
+DER-113,Gastroenterología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Se conversó con la persona y.,0.65
+DER-114,Otra,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Consulta por miopía y control de.,0.65
+DER-115,Cardiología,Urgente,"[Respaldo] Coincidencia por reglas en: desmayo, palpitaciones, electrocardiograma.",0.78
+DER-116,Gastroenterología,Preferente,"[Respaldo] Coincidencia por reglas en: baja de peso, reflujo.",0.78
+DER-117,Gastroenterología,Urgente,"[Respaldo] Coincidencia por reglas en: sangrado, colon irritable.",0.78
+DER-118,Dermatología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Erupción extensa con fiebre alta y.,0.65
+DER-119,Traumatología,Revisión humana,[Respaldo] Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Derivación emitida por el equipo de.,0.65
+DER-120,Cardiología,Preferente,"[Respaldo] Coincidencia por reglas en: no baja con, hipertensión, 170/100.",0.78

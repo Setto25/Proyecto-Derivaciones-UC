@@ -37,7 +37,10 @@ niveles:
     criterios:
       - "Control de rutina o seguimiento de patología estable sin síntomas nuevos."
       - "Solicitud de certificado de aptitud física o examen preventivo de tamizaje sin síntomas."
-      - "Molestias leves que mejoran con reposo o dieta, o síntomas negados sin señales de alarma."
+      - "Molestias leves, localizadas o en mejoría con reposo o dieta, sin señales de alarma ni compromiso funcional o neurológico."
+    exclusiones:
+      - "No incluir dolor moderado, intenso o persistente acompañado de irradiación, compromiso neurológico, bloqueo articular, deterioro funcional o falta de respuesta al tratamiento."
+      - "No asignar este nivel por el solo hecho de existir un síntoma negado (que únicamente descarta un nivel superior) cuando persiste un síntoma activo de relevancia clínica sin mejoría."
 
   - nombre: "Revisión humana"
     prioridad: 4

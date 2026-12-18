@@ -12,7 +12,7 @@ import yaml
 from derivaciones.adaptador_llm import RespuestaCrudaLLM
 from derivaciones.anonimizador import AnonimizadorPrivacidad
 from derivaciones.clasificador_ia import (
-    SYSTEM_PROMPT_GENERICO,
+    SYSTEM_PROMPT,
     ClasificadorIA,
     ErrorPrivacidadSaliente,
     ErrorRespuestaIA,
@@ -49,7 +49,7 @@ def _copiar_configuracion(destino: Path) -> Path:
 
 
 def test_system_prompt_no_contiene_categorias_ni_reglas_privacidad_hardcodeadas() -> None:
-    """Verifica que el system_prompt sea genérico y no fije catálogos ni reglas de PII."""
+    """Verifica que el system_prompt no fije catálogos ni reglas de PII."""
     # Comprueba ausencia de especialidades fijas para preservar YAML como única fuente.
     terminos_prohibidos = (
         "Cardiología",
@@ -61,7 +61,7 @@ def test_system_prompt_no_contiene_categorias_ni_reglas_privacidad_hardcodeadas(
         "patrones_auditoria_residual",
     )
     for termino in terminos_prohibidos:
-        assert termino not in SYSTEM_PROMPT_GENERICO
+        assert termino not in SYSTEM_PROMPT
 
 
 def test_inyecta_dinamicamente_especialidades_y_urgencias_desde_yaml(tmp_path: Path) -> None:
@@ -210,3 +210,65 @@ def test_lanza_error_respuesta_ia_ante_json_invalido_o_incompleto(
 
     with pytest.raises(ErrorRespuestaIA):
         clasificador.clasificar("DER-001", "Control de rutina sin dolor de pecho.")
+
+
+def test_inyecta_examenes_y_reglas_de_red_desde_especialidades_yaml() -> None:
+    """Verifica que exámenes y reglas de red se inyecten en el mensaje dinámico del usuario."""
+    config = cargar_configuracion(Path("configuracion"))
+    espia = AdaptadorEspia(
+        json.dumps(
+            {
+                "especialidad": "Cardiología",
+                "urgencia": "Regular",
+                "explicacion": "Solicita certificado de aptitud para actividad física.",
+                "confianza": 0.92,
+            },
+            ensure_ascii=False,
+        )
+    )
+    clasificador = ClasificadorIA(
+        especialidades=config.especialidades,
+        urgencias=config.urgencias,
+        anonimizador=AnonimizadorPrivacidad(config.privacidad),
+        adaptador=espia,
+    )
+
+    clasificador.clasificar("DER-106", "Solicita certificado de aptitud para actividad física.")
+
+    assert len(espia.llamadas) == 1
+    system_recibido, usuario_recibido = espia.llamadas[0]
+    # Confirma inyección viva desde YAML sin ensuciar el system_prompt.
+    assert "Exámenes asociados:" in usuario_recibido
+    assert "Reglas de red:" in usuario_recibido
+    assert "electrocardiograma" in usuario_recibido
+    assert "Exámenes asociados:" not in system_recibido
+
+
+def test_inyecta_exclusiones_de_urgencia_desde_yaml() -> None:
+    """Verifica que las exclusiones de urgencias.yaml se incluyan en el mensaje del usuario."""
+    config = cargar_configuracion(Path("configuracion"))
+    espia = AdaptadorEspia(
+        json.dumps(
+            {
+                "especialidad": "Traumatología",
+                "urgencia": "Preferente",
+                "explicacion": "Dolor lumbar persistente con irradiación.",
+                "confianza": 0.90,
+            },
+            ensure_ascii=False,
+        )
+    )
+    clasificador = ClasificadorIA(
+        especialidades=config.especialidades,
+        urgencias=config.urgencias,
+        anonimizador=AnonimizadorPrivacidad(config.privacidad),
+        adaptador=espia,
+    )
+
+    mensaje_usuario = clasificador.construir_mensaje_usuario(
+        "Dolor lumbar con irradiación a la pierna hace cinco semanas."
+    )
+
+    # Comprueba que las reglas generales de descarte provengan del YAML activo.
+    assert "Exclusiones:" in mensaje_usuario
+    assert "irradiación" in mensaje_usuario

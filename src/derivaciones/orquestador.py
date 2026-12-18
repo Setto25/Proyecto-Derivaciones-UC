@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 
 from derivaciones.adaptador_llm import AdaptadorLLM, ErrorAdaptadorLLM, crear_adaptador_llm
 from derivaciones.anonimizador import AnonimizadorPrivacidad
@@ -159,6 +159,19 @@ class OrquestadorClasificacion:
             motivo_fallback=motivo_fallback,
         )
 
-    def procesar_lote(self, derivaciones: Sequence[DerivacionEntrada]) -> list[ResultadoDerivacion]:
+    def procesar_lote(
+        self,
+        derivaciones: Sequence[DerivacionEntrada],
+        *,
+        callback_progreso: Callable[[int, int, ResultadoDerivacion], None] | None = None,
+    ) -> list[ResultadoDerivacion]:
         """Procesa una secuencia ordenada de derivaciones manteniendo el orden de entrada."""
-        return [self.procesar_derivacion(derivacion) for derivacion in derivaciones]
+        total = len(derivaciones)
+        resultados: list[ResultadoDerivacion] = []
+        # Notifica cada avance sin exponer textos crudos ni identificadores personales.
+        for indice, derivacion in enumerate(derivaciones, start=1):
+            resultado = self.procesar_derivacion(derivacion)
+            resultados.append(resultado)
+            if callback_progreso is not None:
+                callback_progreso(indice, total, resultado)
+        return resultados

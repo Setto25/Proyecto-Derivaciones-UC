@@ -47,21 +47,26 @@
     "pendientes_inicializacion": {}
   },
   "archivos_modificados": [
-    "pyproject.toml",
-    "contrato_validacion.json",
-    ".env.ejemplo",
-    "configuracion/privacidad.yaml",
     "configuracion/especialidades.yaml",
-    "configuracion/urgencias.yaml",
     "configuracion/llm.yaml",
-    "src/derivaciones/__init__.py",
     "src/derivaciones/modelos.py",
-    "src/derivaciones/validador_configuracion.py",
-    "src/derivaciones/anonimizador.py",
-    "pruebas/__init__.py",
-    "pruebas/test_modelos.py",
+    "src/derivaciones/clasificador_reglas.py",
+    "src/derivaciones/adaptador_llm.py",
+    "src/derivaciones/clasificador_ia.py",
+    "src/derivaciones/validador_respuesta.py",
+    "src/derivaciones/capa_seguridad.py",
+    "src/derivaciones/orquestador.py",
+    "src/derivaciones/evaluador.py",
+    "src/derivaciones/cli.py",
     "pruebas/test_validador_configuracion.py",
-    "pruebas/test_anonimizador.py"
+    "pruebas/test_clasificador_reglas.py",
+    "pruebas/test_adaptador_llm.py",
+    "pruebas/test_clasificador_ia.py",
+    "pruebas/test_validador_respuesta.py",
+    "pruebas/test_capa_seguridad.py",
+    "pruebas/test_orquestador.py",
+    "pruebas/test_evaluador.py",
+    "pruebas/test_cli.py"
   ],
   "documentos_declarados": [
     "PROJECT_STATE.md",
@@ -91,11 +96,11 @@
       "comando_texto": "uv run pytest -v",
       "estado": "APROBADO",
       "codigo_salida": 0,
-      "duracion_segundos": 1.136,
-      "evidencia": "============================= test session starts =============================\nplatform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- D:\\PROYECTOS\\Challenge UC\\Proyecto-Derivaciones\\.venv\\Scripts\\python.exe\ncachedir: .pytest_cache\nrootdir: D:\\PROYECTOS\\Challenge UC\\Proyecto-Derivaciones\nconfigfile: pyproject.toml\ntestpaths: pruebas\nplugins: anyio-4.16.0\ncollecting ... collected 26 items\n\npruebas/test_anonimizador.py::test_oculta_correo_rut_telefono_y_nombre_desde_yaml PASSED [  3%]\npruebas/test_anonimizador.py::test_preserva_texto_y_cifras_clinicas PASSED [  7%]\npruebas/test_anonimizador.py::test_extensibilidad_regla_nueva_en_privacidad_yaml PASSED [ 11%]\npruebas/test_anonimizador.py::test_compuerta_bloquea_texto_insuficiente_tras_anonimizar PASSED [ 15%]\npruebas/test_anonimizador.py::test_compuerta_bloquea_si_persiste_identificador_residual PASSED [ 19%]\npruebas/test_anonimizador.py::test_auditoria_cero_fugas_en_120_derivaciones_reales PASSED [ 23%]\npruebas/test_anonimizador.py::test_control_privacidad_de_salida_detecta_fuga_en_fila_csv[Contactar al correo isidora.93@correo-ficticio.cl para control.-correo] PASSED [ 26%]\npruebas/test_anonimizador.py::test_control_privacidad_de_salida_detecta_fuga_en_fila_csv[Paciente con RUT 11.056.776-7 presenta fractura expuesta.-rut] PASSED [ 30%]\npruebas/test_anonimizador.py::test_control_privacidad_de_salida_detecta_fuga_en_fila_csv[Llamar al +56 9 5550 1506 por palpitaciones frecuentes.-telefono] PASSED [ 34%]\npruebas/test_modelos.py::test_registro_salida_csv_valido_y_exportacion PASSED [ 38%]\npruebas/test_modelos.py::test_registro_salida_csv_rechaza_explicacion_mayor_a_30_palabras PASSED [ 42%]\npruebas/test_modelos.py::test_registro_salida_csv_rechaza_explicacion_vacia_y_confianza_fuera_de_rango[-0.8] PASSED [ 46%]\npruebas/test_modelos.py::test_registro_salida_csv_rechaza_explicacion_vacia_y_confianza_fuera_de_rango[   -0.8] PASSED [ 50%]\npruebas/test_modelos.py::test_registro_salida_csv_rechaza_explicacion_vacia_y_confianza_fuera_de_rango[Control anual estable.--0.01] PASSED [ 53%]\npruebas/test_modelos.py::test_registro_salida_csv_rechaza_explicacion_vacia_y_confianza_fuera_de_rango[Control anual estable.-1.01] PASSED [ 57%]\npruebas/test_modelos.py::test_validar_categorias_contra_catalogo_dinamico PASSED [ 61%]\npruebas/test_modelos.py::test_derivacion_entrada_y_propuesta_clasificacion PASSED [ 65%]\npruebas/test_validador_configuracion.py::test_cargar_configuracion_real_del_proyecto PASSED [ 69%]\npruebas/test_validador_configuracion.py::test_rechaza_regex_invalida_en_privacidad PASSED [ 73%]\npruebas/test_validador_configuracion.py::test_rechaza_especialidad_por_defecto_inexistente PASSED [ 76%]\npruebas/test_validador_configuracion.py::test_rechaza_urgencia_revision_inexistente_o_duplicada PASSED [ 80%]\npruebas/test_validador_configuracion.py::test_rechaza_proveedor_activo_inexistente PASSED [ 84%]\npruebas/test_validador_configuracion.py::test_rechaza_posible_secreto_literal_en_variable_api_key[AIzaSyEjemploLiteral123456] PASSED [ 88%]\npruebas/test_validador_configuracion.py::test_rechaza_posible_secreto_literal_en_variable_api_key[sk-proj-1234567890] PASSED [ 92%]\npruebas/test_validador_configuracion.py::test_rechaza_posible_secreto_literal_en_variable_api_key[gemini_api_key] PASSED [ 96%]\npruebas/test_validador_configuracion.py::test_rechaza_archivo_yaml_faltante PASSED [100%]\n\n============================= 26 passed in 0.51s ==============================",
+      "duracion_segundos": 3.189,
+      "evidencia": "umnas_oficiales PASSED [ 51%]\npruebas/test_cli.py::test_ejecutar_pipeline_genera_120_filas_y_reporte_json PASSED [ 52%]\npruebas/test_cli.py::test_cli_main_con_proveedor_simulado_retorna_codigo_cero PASSED [ 54%]\npruebas/test_cli.py::test_cli_main_con_proveedor_invalido_retorna_codigo_error PASSED [ 55%]\npruebas/test_cli.py::test_cli_muestra_indicador_de_avance_sin_pii PASSED [ 56%]\npruebas/test_evaluador.py::test_calcular_metricas_detecta_error_critico_y_revision_humana PASSED [ 58%]\npruebas/test_evaluador.py::test_calcular_metricas_perfectas_devuelve_uno_y_cero_errores PASSED [ 59%]\npruebas/test_evaluador.py::test_calcular_costos_usa_tarifas_de_llm_yaml PASSED [ 60%]\npruebas/test_evaluador.py::test_evaluar_sistema_contra_baseline_sobre_40_etiquetas_reales PASSED [ 62%]\npruebas/test_modelos.py::test_registro_salida_csv_valido_y_exportacion PASSED [ 63%]\npruebas/test_modelos.py::test_registro_salida_csv_rechaza_explicacion_mayor_a_30_palabras PASSED [ 64%]\npruebas/test_modelos.py::test_registro_salida_csv_rechaza_explicacion_vacia_y_confianza_fuera_de_rango[-0.8] PASSED [ 66%]\npruebas/test_modelos.py::test_registro_salida_csv_rechaza_explicacion_vacia_y_confianza_fuera_de_rango[   -0.8] PASSED [ 67%]\npruebas/test_modelos.py::test_registro_salida_csv_rechaza_explicacion_vacia_y_confianza_fuera_de_rango[Control anual estable.--0.01] PASSED [ 68%]\npruebas/test_modelos.py::test_registro_salida_csv_rechaza_explicacion_vacia_y_confianza_fuera_de_rango[Control anual estable.-1.01] PASSED [ 70%]\npruebas/test_modelos.py::test_validar_categorias_contra_catalogo_dinamico PASSED [ 71%]\npruebas/test_modelos.py::test_derivacion_entrada_y_propuesta_clasificacion PASSED [ 72%]\npruebas/test_orquestador.py::test_compuerta_entrada_envia_texto_insuficiente_directo_a_revision_humana PASSED [ 74%]\npruebas/test_orquestador.py::test_fallo_del_llm_activa_respaldo_marcado_y_capa_seguridad PASSED [ 75%]\npruebas/test_orquestador.py::test_flujo_completo_con_pii_oculta_antes_del_llm_y_cero_fugas_en_salida PASSED [ 77%]\npruebas/test_orquestador.py::test_control_privacidad_salida_bloquea_fuga_si_llm_alucina_pii PASSED [ 78%]\npruebas/test_orquestador.py::test_procesar_lote_urgentes_reales_con_simulado_cero_regular PASSED [ 79%]\npruebas/test_validador_configuracion.py::test_cargar_configuracion_real_del_proyecto PASSED [ 81%]\npruebas/test_validador_configuracion.py::test_rechaza_regex_invalida_en_privacidad PASSED [ 82%]\npruebas/test_validador_configuracion.py::test_rechaza_especialidad_por_defecto_inexistente PASSED [ 83%]\npruebas/test_validador_configuracion.py::test_rechaza_urgencia_revision_inexistente_o_duplicada PASSED [ 85%]\npruebas/test_validador_configuracion.py::test_rechaza_proveedor_activo_inexistente PASSED [ 86%]\npruebas/test_validador_configuracion.py::test_rechaza_posible_secreto_literal_en_variable_api_key[AIzaSyEjemploLiteral123456] PASSED [ 87%]\npruebas/test_validador_configuracion.py::test_rechaza_posible_secreto_literal_en_variable_api_key[sk-proj-1234567890] PASSED [ 89%]\npruebas/test_validador_configuracion.py::test_rechaza_posible_secreto_literal_en_variable_api_key[gemini_api_key] PASSED [ 90%]\npruebas/test_validador_configuracion.py::test_rechaza_archivo_yaml_faltante PASSED [ 91%]\npruebas/test_validador_configuracion.py::test_especialidades_yaml_carga_examenes_y_reglas_de_red PASSED [ 93%]\npruebas/test_validador_respuesta.py::test_valida_propuesta_con_categorias_yaml_y_cita_textual PASSED [ 94%]\npruebas/test_validador_respuesta.py::test_rechaza_especialidad_o_urgencia_fuera_de_yaml[Neurocirug\\xeda-Urgente-especialidad] PASSED [ 95%]\npruebas/test_validador_respuesta.py::test_rechaza_especialidad_o_urgencia_fuera_de_yaml[Cardiolog\\xeda-Inmediata-urgencia] PASSED [ 97%]\npruebas/test_validador_respuesta.py::test_rechaza_explicacion_sin_cita_del_texto PASSED [ 98%]\npruebas/test_validador_respuesta.py::test_rechaza_explicacion_mayor_al_limite_yaml PASSED [100%]\n\n============================= 74 passed in 2.41s ==============================",
       "resumen_pruebas": {
         "formato": "pytest",
-        "ejecutadas": 26,
+        "ejecutadas": 74,
         "fallidas": 0,
         "omitidas": 0
       }
@@ -120,7 +125,7 @@
       "comando_texto": "uv run ruff check src pruebas",
       "estado": "APROBADO",
       "codigo_salida": 0,
-      "duracion_segundos": 0.057,
+      "duracion_segundos": 0.074,
       "evidencia": "All checks passed!",
       "resumen_pruebas": null
     },
@@ -143,8 +148,8 @@
       "comando_texto": "uv run mypy src pruebas",
       "estado": "APROBADO",
       "codigo_salida": 0,
-      "duracion_segundos": 0.45,
-      "evidencia": "Success: no issues found in 8 source files",
+      "duracion_segundos": 0.742,
+      "evidencia": "Success: no issues found in 24 source files",
       "resumen_pruebas": null
     }
   ],
@@ -154,15 +159,15 @@
       "directorio": ".",
       "codigo": 0,
       "estado": "APROBADO",
-      "duracion_segundos": 1.136,
-      "salida": "============================= test session starts =============================\nplatform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- D:\\PROYECTOS\\Challenge UC\\Proyecto-Derivaciones\\.venv\\Scripts\\python.exe\ncachedir: .pytest_cache\nrootdir: D:\\PROYECTOS\\Challenge UC\\Proyecto-Derivaciones\nconfigfile: pyproject.toml\ntestpaths: pruebas\nplugins: anyio-4.16.0\ncollecting ... collected 26 items\n\npruebas/test_anonimizador.py::test_oculta_correo_rut_telefono_y_nombre_desde_yaml PASSED [  3%]\npruebas/test_anonimizador.py::test_preserva_texto_y_cifras_clinicas PASSED [  7%]\npruebas/test_anonimizador.py::test_extensibilidad_regla_nueva_en_privacidad_yaml PASSED [ 11%]\npruebas/test_anonimizador.py::test_compuerta_bloquea_texto_insuficiente_tras_anonimizar PASSED [ 15%]\npruebas/test_anonimizador.py::test_compuerta_bloquea_si_persiste_identificador_residual PASSED [ 19%]\npruebas/test_anonimizador.py::test_auditoria_cero_fugas_en_120_derivaciones_reales PASSED [ 23%]\npruebas/test_anonimizador.py::test_control_privacidad_de_salida_detecta_fuga_en_fila_csv[Contactar al correo isidora.93@correo-ficticio.cl para control.-correo] PASSED [ 26%]\npruebas/test_anonimizador.py::test_control_privacidad_de_salida_detecta_fuga_en_fila_csv[Paciente con RUT 11.056.776-7 presenta fractura expuesta.-rut] PASSED [ 30%]\npruebas/test_anonimizador.py::test_control_privacidad_de_salida_detecta_fuga_en_fila_csv[Llamar al +56 9 5550 1506 por palpitaciones frecuentes.-telefono] PASSED [ 34%]\npruebas/test_modelos.py::test_registro_salida_csv_valido_y_exportacion PASSED [ 38%]\npruebas/test_modelos.py::test_registro_salida_csv_rechaza_explicacion_mayor_a_30_palabras PASSED [ 42%]\npruebas/test_modelos.py::test_registro_salida_csv_rechaza_explicacion_vacia_y_confianza_fuera_de_rango[-0.8] PASSED [ 46%]\npruebas/test_modelos.py::test_registro_salida_csv_rechaza_explicacion_vacia_y_confianza_fuera_de_rango[   -0.8] PASSED [ 50%]\npruebas/test_modelos.py::test_registro_salida_csv_rechaza_explicacion_vacia_y_confianza_fuera_de_rango[Control anual estable.--0.01] PASSED [ 53%]\npruebas/test_modelos.py::test_registro_salida_csv_rechaza_explicacion_vacia_y_confianza_fuera_de_rango[Control anual estable.-1.01] PASSED [ 57%]\npruebas/test_modelos.py::test_validar_categorias_contra_catalogo_dinamico PASSED [ 61%]\npruebas/test_modelos.py::test_derivacion_entrada_y_propuesta_clasificacion PASSED [ 65%]\npruebas/test_validador_configuracion.py::test_cargar_configuracion_real_del_proyecto PASSED [ 69%]\npruebas/test_validador_configuracion.py::test_rechaza_regex_invalida_en_privacidad PASSED [ 73%]\npruebas/test_validador_configuracion.py::test_rechaza_especialidad_por_defecto_inexistente PASSED [ 76%]\npruebas/test_validador_configuracion.py::test_rechaza_urgencia_revision_inexistente_o_duplicada PASSED [ 80%]\npruebas/test_validador_configuracion.py::test_rechaza_proveedor_activo_inexistente PASSED [ 84%]\npruebas/test_validador_configuracion.py::test_rechaza_posible_secreto_literal_en_variable_api_key[AIzaSyEjemploLiteral123456] PASSED [ 88%]\npruebas/test_validador_configuracion.py::test_rechaza_posible_secreto_literal_en_variable_api_key[sk-proj-1234567890] PASSED [ 92%]\npruebas/test_validador_configuracion.py::test_rechaza_posible_secreto_literal_en_variable_api_key[gemini_api_key] PASSED [ 96%]\npruebas/test_validador_configuracion.py::test_rechaza_archivo_yaml_faltante PASSED [100%]\n\n============================= 26 passed in 0.51s =============================="
+      "duracion_segundos": 3.189,
+      "salida": "umnas_oficiales PASSED [ 51%]\npruebas/test_cli.py::test_ejecutar_pipeline_genera_120_filas_y_reporte_json PASSED [ 52%]\npruebas/test_cli.py::test_cli_main_con_proveedor_simulado_retorna_codigo_cero PASSED [ 54%]\npruebas/test_cli.py::test_cli_main_con_proveedor_invalido_retorna_codigo_error PASSED [ 55%]\npruebas/test_cli.py::test_cli_muestra_indicador_de_avance_sin_pii PASSED [ 56%]\npruebas/test_evaluador.py::test_calcular_metricas_detecta_error_critico_y_revision_humana PASSED [ 58%]\npruebas/test_evaluador.py::test_calcular_metricas_perfectas_devuelve_uno_y_cero_errores PASSED [ 59%]\npruebas/test_evaluador.py::test_calcular_costos_usa_tarifas_de_llm_yaml PASSED [ 60%]\npruebas/test_evaluador.py::test_evaluar_sistema_contra_baseline_sobre_40_etiquetas_reales PASSED [ 62%]\npruebas/test_modelos.py::test_registro_salida_csv_valido_y_exportacion PASSED [ 63%]\npruebas/test_modelos.py::test_registro_salida_csv_rechaza_explicacion_mayor_a_30_palabras PASSED [ 64%]\npruebas/test_modelos.py::test_registro_salida_csv_rechaza_explicacion_vacia_y_confianza_fuera_de_rango[-0.8] PASSED [ 66%]\npruebas/test_modelos.py::test_registro_salida_csv_rechaza_explicacion_vacia_y_confianza_fuera_de_rango[   -0.8] PASSED [ 67%]\npruebas/test_modelos.py::test_registro_salida_csv_rechaza_explicacion_vacia_y_confianza_fuera_de_rango[Control anual estable.--0.01] PASSED [ 68%]\npruebas/test_modelos.py::test_registro_salida_csv_rechaza_explicacion_vacia_y_confianza_fuera_de_rango[Control anual estable.-1.01] PASSED [ 70%]\npruebas/test_modelos.py::test_validar_categorias_contra_catalogo_dinamico PASSED [ 71%]\npruebas/test_modelos.py::test_derivacion_entrada_y_propuesta_clasificacion PASSED [ 72%]\npruebas/test_orquestador.py::test_compuerta_entrada_envia_texto_insuficiente_directo_a_revision_humana PASSED [ 74%]\npruebas/test_orquestador.py::test_fallo_del_llm_activa_respaldo_marcado_y_capa_seguridad PASSED [ 75%]\npruebas/test_orquestador.py::test_flujo_completo_con_pii_oculta_antes_del_llm_y_cero_fugas_en_salida PASSED [ 77%]\npruebas/test_orquestador.py::test_control_privacidad_salida_bloquea_fuga_si_llm_alucina_pii PASSED [ 78%]\npruebas/test_orquestador.py::test_procesar_lote_urgentes_reales_con_simulado_cero_regular PASSED [ 79%]\npruebas/test_validador_configuracion.py::test_cargar_configuracion_real_del_proyecto PASSED [ 81%]\npruebas/test_validador_configuracion.py::test_rechaza_regex_invalida_en_privacidad PASSED [ 82%]\npruebas/test_validador_configuracion.py::test_rechaza_especialidad_por_defecto_inexistente PASSED [ 83%]\npruebas/test_validador_configuracion.py::test_rechaza_urgencia_revision_inexistente_o_duplicada PASSED [ 85%]\npruebas/test_validador_configuracion.py::test_rechaza_proveedor_activo_inexistente PASSED [ 86%]\npruebas/test_validador_configuracion.py::test_rechaza_posible_secreto_literal_en_variable_api_key[AIzaSyEjemploLiteral123456] PASSED [ 87%]\npruebas/test_validador_configuracion.py::test_rechaza_posible_secreto_literal_en_variable_api_key[sk-proj-1234567890] PASSED [ 89%]\npruebas/test_validador_configuracion.py::test_rechaza_posible_secreto_literal_en_variable_api_key[gemini_api_key] PASSED [ 90%]\npruebas/test_validador_configuracion.py::test_rechaza_archivo_yaml_faltante PASSED [ 91%]\npruebas/test_validador_configuracion.py::test_especialidades_yaml_carga_examenes_y_reglas_de_red PASSED [ 93%]\npruebas/test_validador_respuesta.py::test_valida_propuesta_con_categorias_yaml_y_cita_textual PASSED [ 94%]\npruebas/test_validador_respuesta.py::test_rechaza_especialidad_o_urgencia_fuera_de_yaml[Neurocirug\\xeda-Urgente-especialidad] PASSED [ 95%]\npruebas/test_validador_respuesta.py::test_rechaza_especialidad_o_urgencia_fuera_de_yaml[Cardiolog\\xeda-Inmediata-urgencia] PASSED [ 97%]\npruebas/test_validador_respuesta.py::test_rechaza_explicacion_sin_cita_del_texto PASSED [ 98%]\npruebas/test_validador_respuesta.py::test_rechaza_explicacion_mayor_al_limite_yaml PASSED [100%]\n\n============================= 74 passed in 2.41s =============================="
     },
     {
       "comando": "uv run ruff check src pruebas",
       "directorio": ".",
       "codigo": 0,
       "estado": "APROBADO",
-      "duracion_segundos": 0.057,
+      "duracion_segundos": 0.074,
       "salida": "All checks passed!"
     },
     {
@@ -170,8 +175,8 @@
       "directorio": ".",
       "codigo": 0,
       "estado": "APROBADO",
-      "duracion_segundos": 0.45,
-      "salida": "Success: no issues found in 8 source files"
+      "duracion_segundos": 0.742,
+      "salida": "Success: no issues found in 24 source files"
     }
   ],
   "documentacion_habilitada": true,

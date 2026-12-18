@@ -1,0 +1,215 @@
+{
+  "total_derivaciones_procesadas": 120,
+  "total_evaluadas_etiquetadas": 40,
+  "total_sin_etiqueta_validadas": 80,
+  "fugas_pii_en_salida": 0,
+  "fallbacks_activados": 0,
+  "metricas_sistema": {
+    "total_evaluados": 40,
+    "exactitud_especialidad": 1.0,
+    "exactitud_urgencia": 0.975,
+    "macro_f1_especialidad": 1.0,
+    "macro_f1_urgencia": 0.9786453119786453,
+    "recall_urgentes_exacto": 1.0,
+    "recall_urgentes_seguro": 1.0,
+    "errores_criticos_urgente_como_regular": 0,
+    "derivaciones_revision_humana": 0,
+    "tasa_revision_humana": 0.0,
+    "errores": [
+      {
+        "derivacion_id": "DER-096",
+        "especialidad_esperada": "Traumatología",
+        "especialidad_predicha": "Traumatología",
+        "urgencia_esperada": "Preferente",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Derivación a Traumatología por dolor lumbar con irradiación a la pierna de cinco semanas, sin pérdida de fuerza ni otros síntomas de alarma.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      }
+    ]
+  },
+  "metricas_baseline": {
+    "total_evaluados": 40,
+    "exactitud_especialidad": 1.0,
+    "exactitud_urgencia": 0.6,
+    "macro_f1_especialidad": 1.0,
+    "macro_f1_urgencia": 0.5428596677271121,
+    "recall_urgentes_exacto": 0.25,
+    "recall_urgentes_seguro": 0.25,
+    "errores_criticos_urgente_como_regular": 6,
+    "derivaciones_revision_humana": 0,
+    "tasa_revision_humana": 0.0,
+    "errores": [
+      {
+        "derivacion_id": "DER-006",
+        "especialidad_esperada": "Gastroenterología",
+        "especialidad_predicha": "Gastroenterología",
+        "urgencia_esperada": "Urgente",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Coincidencia por reglas en: vómitos con sangre, dolor abdominal.",
+        "es_error_critico": true,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-014",
+        "especialidad_esperada": "Dermatología",
+        "especialidad_predicha": "Dermatología",
+        "urgencia_esperada": "Regular",
+        "urgencia_predicha": "Urgente",
+        "explicacion": "Coincidencia por reglas en: sangrado, verrugas.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-027",
+        "especialidad_esperada": "Gastroenterología",
+        "especialidad_predicha": "Gastroenterología",
+        "urgencia_esperada": "Urgente",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Coincidencia por reglas en: deposiciones negras.",
+        "es_error_critico": true,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-040",
+        "especialidad_esperada": "Cardiología",
+        "especialidad_predicha": "Cardiología",
+        "urgencia_esperada": "Urgente",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Coincidencia por reglas en: dolor torácico.",
+        "es_error_critico": true,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-050",
+        "especialidad_esperada": "Salud mental",
+        "especialidad_predicha": "Salud mental",
+        "urgencia_esperada": "Urgente",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Coincidencia por reglas en: quitarse la vida.",
+        "es_error_critico": true,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-057",
+        "especialidad_esperada": "Cardiología",
+        "especialidad_predicha": "Cardiología",
+        "urgencia_esperada": "Regular",
+        "urgencia_predicha": "Urgente",
+        "explicacion": "Coincidencia por reglas en: dolor de pecho, falta de aire.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-058",
+        "especialidad_esperada": "Gastroenterología",
+        "especialidad_predicha": "Gastroenterología",
+        "urgencia_esperada": "Regular",
+        "urgencia_predicha": "Preferente",
+        "explicacion": "Coincidencia por reglas en: baja de peso, reflujo.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-060",
+        "especialidad_esperada": "Dermatología",
+        "especialidad_predicha": "Dermatología",
+        "urgencia_esperada": "Urgente",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Coincidencia por reglas en: erupción, ampollas.",
+        "es_error_critico": true,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-065",
+        "especialidad_esperada": "Traumatología",
+        "especialidad_predicha": "Traumatología",
+        "urgencia_esperada": "Preferente",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Coincidencia por reglas en: hombro, kinesiología.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-087",
+        "especialidad_esperada": "Gastroenterología",
+        "especialidad_predicha": "Gastroenterología",
+        "urgencia_esperada": "Preferente",
+        "urgencia_predicha": "Urgente",
+        "explicacion": "Coincidencia por reglas en: sangrado, dolor abdominal.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-089",
+        "especialidad_esperada": "Traumatología",
+        "especialidad_predicha": "Traumatología",
+        "urgencia_esperada": "Urgente",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Coincidencia por reglas en: dolor lumbar.",
+        "es_error_critico": true,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-096",
+        "especialidad_esperada": "Traumatología",
+        "especialidad_predicha": "Traumatología",
+        "urgencia_esperada": "Preferente",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Coincidencia por reglas en: dolor lumbar.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-100",
+        "especialidad_esperada": "Cardiología",
+        "especialidad_predicha": "Cardiología",
+        "urgencia_esperada": "Preferente",
+        "urgencia_predicha": "Urgente",
+        "explicacion": "Coincidencia por reglas en: desmayo, palpitaciones, electrocardiograma.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-103",
+        "especialidad_esperada": "Salud mental",
+        "especialidad_predicha": "Salud mental",
+        "urgencia_esperada": "Preferente",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Coincidencia por reglas en: hacerse daño, ánimo bajo.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-109",
+        "especialidad_esperada": "Dermatología",
+        "especialidad_predicha": "Dermatología",
+        "urgencia_esperada": "Preferente",
+        "urgencia_predicha": "Urgente",
+        "explicacion": "Coincidencia por reglas en: sangrado, lunar.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-117",
+        "especialidad_esperada": "Gastroenterología",
+        "especialidad_predicha": "Gastroenterología",
+        "urgencia_esperada": "Regular",
+        "urgencia_predicha": "Urgente",
+        "explicacion": "Coincidencia por reglas en: sangrado, colon irritable.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      }
+    ]
+  },
+  "costos": {
+    "proveedor": "gemini",
+    "modelo": "gemini-4-hydrogen",
+    "total_derivaciones": 120,
+    "total_tokens_entrada": 133655,
+    "total_tokens_salida": 8693,
+    "costo_total_usd": 0.26568,
+    "costo_promedio_por_derivacion_usd": 0.0022140000000000003
+  },
+  "motivos_revision": []
+}

@@ -7,7 +7,7 @@ Componente del desafio tecnico individual AI Build Day de UC CHRISTUS (Problema 
 ## Arquitectura vigente
 
 - Priorizar simplicidad, modularidad, separacion de responsabilidades, seguridad, mantenibilidad, reproducibilidad y evaluacion objetiva proporcionales a un desafio de 4 a 6 horas.
-- Ejecutar ocultamiento de PII de forma obligatoria antes de cualquier clasificacion o llamada externa y auditar la fila antes de exportarla; prohibido filtrar datos personales en salidas o prompts.
+- Ejecutar ocultamiento de PII de forma obligatoria antes de cualquier clasificacion o llamada externa y auditar cada fila antes de exportarla; prohibido filtrar datos personales en salidas o prompts.
 - Centralizar reglas de privacidad, especialidades, urgencias y proveedores LLM en archivos YAML externos en `configuracion/`, siendo la única fuente de la verdad compartida entre baseline, LLM, validadores y capa de seguridad (`privacidad.yaml` nunca se envía al LLM).
 - Unificar la integración con proveedores de IA (`gemini` activo por defecto, `openai`, `deepseek`, `ollama` y `simulado`) mediante protocolo OpenAI-compatible referenciando variables de entorno desde `.env`.
 - Conservar el entregable desacoplado y ejecutable sin depender de agent-framework.
@@ -21,31 +21,38 @@ Componente del desafio tecnico individual AI Build Day de UC CHRISTUS (Problema 
 ## Componentes implementados
 
 ### 1. Configuración externa en YAML (`configuracion/`)
-- `configuracion/privacidad.yaml`: política de entrada (`longitud_minima_util: 15`, `bloquear_si_identificador_residual: true`), política de salida (`verificar_fila_antes_exportar: true`, `registrar_valores_originales: false`), 7 reglas ordenadas de reemplazo PII (correos, RUT con/sin etiqueta sin exigir Módulo 11, teléfonos chilenos y nombres tras `Paciente`/tratamiento) y 4 patrones independientes de auditoría residual.
-- `configuracion/especialidades.yaml`: catálogo cerrado extensible de 6 especialidades (`Cardiología`, `Traumatología`, `Dermatología`, `Gastroenterología`, `Salud mental`, `Otra`), descripciones para inyección dinámica y señales/palabras clave del baseline.
-- `configuracion/urgencias.yaml`: niveles (`Urgente`, `Preferente`, `Regular`, `Revisión humana`), `umbral_confianza_revision: 0.70`, `max_palabras_explicacion: 30`, `prefijo_respaldo: "[Respaldo]"`, marcadores de negación y señales críticas deterministas de seguridad.
-- `configuracion/llm.yaml`: único punto de configuración del proveedor (`proveedor_activo: "gemini"`, `gemini-2.5-flash`) y perfiles `openai`, `deepseek`, `ollama` y `simulado` con tarifas por millón de tokens y nombres de variables de entorno (sin secretos literales).
+- `configuracion/privacidad.yaml`: política de entrada (`longitud_minima_util: 15`, `bloquear_si_identificador_residual: true`), política de salida (`verificar_fila_antes_exportar: true`, `registrar_valores_originales: false`), 7 reglas ordenadas de reemplazo PII y 4 patrones independientes de auditoría residual.
+- `configuracion/especialidades.yaml`: catálogo cerrado extensible de 6 especialidades (`Cardiología`, `Traumatología`, `Dermatología`, `Gastroenterología`, `Salud mental`, `Otra`). Tras el EDA sobre los 40 controles vs. los 80 sin etiqueta, separa alcance clínico general por sistema (`descripcion`), `examenes_asociados` y `reglas_red_asistencial`, junto con señales explícitas y `palabras_clave_baseline` depuradas para el clasificador de respaldo.
+- `configuracion/urgencias.yaml`: niveles oficiales (`Urgente`, `Preferente`, `Regular`, `Revisión humana`), `umbral_confianza_revision: 0.70`, `max_palabras_explicacion: 30`, `prefijo_respaldo: "[Respaldo]"`, marcadores de negación y señales críticas deterministas de seguridad.
+- `configuracion/llm.yaml`: único punto de configuración del proveedor (`proveedor_activo: "gemini"`, `gemini-3.1-flash-lite`) y perfiles `openai`, `deepseek`, `ollama` y `simulado` con tarifas por millón de tokens y nombres de variables de entorno (sin secretos literales).
 
-### 2. Modelos y contratos (`src/derivaciones/modelos.py`)
-- Define modelos Pydantic v2 inmutables (`ConfigDict(extra="forbid", frozen=True)`) para los 4 YAML y las estructuras del flujo (`DerivacionEntrada`, `ResultadoAnonimizacion`, `PropuestaClasificacion`, `RegistroSalidaCSV`).
-- `RegistroSalidaCSV` garantiza exactamente las 5 columnas de `documentos UC/formato_salida.md` (`COLUMNAS_SALIDA_CSV`), límite de 30 palabras, `confianza` en `[0.0, 1.0]` y validación dinámica contra los catálogos YAML cargados (`validar_contra_configuracion`).
-- Pruebas asociadas: `pruebas/test_modelos.py` (8 casos).
+### 2. Modelos y validador *fail-fast* (`src/derivaciones/modelos.py`, `validador_configuracion.py`)
+- Modelos Pydantic v2 inmutables (`ConfigDict(extra="forbid", frozen=True)`) para los 4 YAML y las estructuras del flujo (`DerivacionEntrada`, `ResultadoAnonimizacion`, `PropuestaClasificacion`, `RegistroSalidaCSV`).
+- `DefinicionEspecialidad` soporta `examenes_asociados` y `reglas_red_asistencial` opcionales.
+- `cargar_configuracion(Path)` valida sintaxis YAML, compilación de regex, unicidad y coherencia de catálogos y ausencia de secretos literales en `variable_api_key`.
+- Pruebas asociadas: `pruebas/test_modelos.py` (8 casos), `pruebas/test_validador_configuracion.py` (10 casos).
 
-### 3. Validador de configuración (`src/derivaciones/validador_configuracion.py`)
-- Expone `cargar_configuracion(directorio_configuracion: Path) -> ConfiguracionSistema` con verificación *fail-fast* al arrancar.
-- Compila y valida expresiones regulares de `privacidad.yaml`, comprueba unicidad y coherencia de catálogos por defecto en `especialidades.yaml` y `urgencias.yaml`, verifica que `proveedor_activo` exista y rechaza posibles secretos literales en `variable_api_key` mediante `PATRON_VARIABLE_ENTORNO`.
-- Pruebas asociadas: `pruebas/test_validador_configuracion.py` (9 casos).
+### 3. Privacidad (`src/derivaciones/anonimizador.py`)
+- `AnonimizadorPrivacidad` aplica `anonimizar()` en orden determinista, verifica longitud útil y ausencia de PII residual antes de habilitar la clasificación, y ejecuta `verificar_fila_salida()` previo a exportar cada fila CSV.
+- Pruebas asociadas: `pruebas/test_anonimizador.py` (9 casos, incluyendo auditoría sobre las 120 filas de `documentos UC/derivaciones.csv`).
 
-### 4. Anonimizador PII y compuertas (`src/derivaciones/anonimizador.py`)
-- Clase `AnonimizadorPrivacidad(configuracion: ConfiguracionPrivacidad)`:
-  - `anonimizar(texto: str) -> ResultadoAnonimizacion`: oculta PII siguiendo el orden de reglas de `privacidad.yaml`, mide la longitud clínica útil descontando marcadores `[...]`, aplica `patrones_auditoria_residual` y bloquea el envío (`es_utilizable = False`) si queda texto insuficiente o algún identificador residual.
-  - `detectar_identificadores_residuales(texto: str) -> tuple[str, ...]`: segunda barrera independiente de detección PII.
-  - `verificar_fila_salida(registro: RegistroSalidaCSV) -> tuple[bool, tuple[str, ...]]`: control previo a la exportación CSV que verifica todas las columnas de texto contra patrones residuales y reglas activas.
-- Pruebas asociadas: `pruebas/test_anonimizador.py` (9 casos, incluyendo auditoría de 0 fugas sobre las 120 filas de `documentos UC/derivaciones.csv`).
+### 4. Clasificadores (`clasificador_reglas.py`, `adaptador_llm.py`, `clasificador_ia.py`)
+- `ClasificadorReglas`: línea base por palabras clave simples y modo respaldo marcado con `[Respaldo]`, dirigido exclusivamente por `especialidades.yaml` y `urgencias.yaml`. Pruebas: `pruebas/test_clasificador_reglas.py` (6 casos).
+- `AdaptadorOpenAICompatible` y `AdaptadorSimulado` (`adaptador_llm.py`): interfaz única `AdaptadorLLM` vía `POST /chat/completions`, reintentos configurables en HTTP transitorios (`429/5xx`), lectura de tokens y modo simulado offline. Pruebas: `pruebas/test_adaptador_llm.py` (7 casos).
+- `ClasificadorIA` (`clasificador_ia.py`): `SYSTEM_PROMPT_GENERICO` sin categorías fijas (con protección contra *prompt injection* en `TEXTO_DERIVACION`), inyección dinámica de `descripcion`, `examenes_asociados`, `reglas_red_asistencial` y criterios de urgencia desde YAML, barrera bloqueante `ErrorPrivacidadSaliente` y parseo JSON estricto. Pruebas: `pruebas/test_clasificador_ia.py` (8 casos).
 
-### 5. Puertas de validación (`contrato_validacion.json`)
+### 5. Validación, seguridad y orquestación (`validador_respuesta.py`, `capa_seguridad.py`, `orquestador.py`)
+- `ValidadorRespuesta`: comprueba que especialidad y urgencia existan en los YAML vigentes, longitud ≤ 30 palabras y cita textual significativa del caso. Pruebas: `pruebas/test_validador_respuesta.py` (5 casos).
+- `CapaSeguridad`: ante validación fallida, señales críticas no negadas propuestas como `Regular` o `confianza < 0.70`, promueve la propuesta a `Revisión humana` registrando el motivo y conservando la marca `[Respaldo]` si corresponde. Pruebas: `pruebas/test_capa_seguridad.py` (7 casos).
+- `OrquestadorClasificacion`: ejecuta compuerta de entrada → IA (con fallback automático a `ClasificadorReglas`) → `ValidadorRespuesta` → `CapaSeguridad` → `verificar_fila_salida` → validación contra configuración, con `callback_progreso` opcional libre de PII. Pruebas: `pruebas/test_orquestador.py` (5 casos).
+
+### 6. Evaluación y CLI (`evaluador.py`, `cli.py`)
+- `evaluador.py`: calcula exactitud, macro-F1 sobre clases activas, *recall* exacto y seguro de urgentes, errores críticos (`Urgente -> Regular`), tasa de `Revisión humana`, fugas en salida, comparación contra baseline y costos en USD según `llm.yaml`. Pruebas: `pruebas/test_evaluador.py` (4 casos).
+- `cli.py`: ejecuta el pipeline completo cargando `.env`, imprime progreso por derivación en consola sin PII (`--sin-progreso` disponible), exporta `salidas/salida.csv` (120 filas, 5 columnas oficiales) y persiste `salidas/reporte_evaluacion.json`. Pruebas: `pruebas/test_cli.py` (5 casos).
+
+### 7. Puertas de validación (`contrato_validacion.json`)
 - Contrato versión 2 sobre módulo único `.` (`derivaciones`) con 3 puertas bloqueantes:
-  - `pruebas-derivaciones` (`unitarias`): `uv run pytest -v`
+  - `pruebas-derivaciones` (`unitarias`): `uv run pytest -v` (74 casos)
   - `lint-derivaciones` (`lint`): `uv run ruff check src pruebas`
   - `tipos-derivaciones` (`tipos`): `uv run mypy src pruebas`
 

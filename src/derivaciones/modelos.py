@@ -142,6 +142,9 @@ class DefinicionEspecialidad(ModeloEstricto):
 
     nombre: str = Field(min_length=1)
     descripcion: str = Field(min_length=1)
+    # Permite separar conocimiento clínico general de exámenes y políticas de red en YAML.
+    examenes_asociados: list[str] = Field(default_factory=list)
+    reglas_red_asistencial: list[str] = Field(default_factory=list)
     prioridad_baseline: int = Field(ge=1)
     senales_explicitas_baseline: list[str] = Field(default_factory=list)
     palabras_clave_baseline: list[str] = Field(default_factory=list)
@@ -180,6 +183,8 @@ class DefinicionNivelUrgencia(ModeloEstricto):
     prioridad: int = Field(ge=1)
     descripcion: str = Field(min_length=1)
     criterios: list[str] = Field(min_length=1)
+    # Permite declarar criterios generales de descarte que impiden asignar el nivel.
+    exclusiones: list[str] = Field(default_factory=list)
 
 
 class ReglasBaselineUrgencia(ModeloEstricto):

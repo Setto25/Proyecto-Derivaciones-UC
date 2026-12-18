@@ -1,7 +1,7 @@
 # Plan de desarrollo — Proyecto Derivaciones
 
-**Estado actual:** En desarrollo
-**Fase activa:** Fase 1 — Bloque base cerrado; siguiente: Paso 4 (`clasificador_reglas.py`)
+**Estado actual:** En desarrollo (Pipeline completo implementado y generalizado; pendiente Paso 8)
+**Fase activa:** Fase 2 — Validación final con nuevo `especialidades.yaml` y cierre MVP (Paso 8)
 
 ## Objetivo vigente
 
@@ -32,16 +32,20 @@ Componente del desafio tecnico individual AI Build Day de UC CHRISTUS (Problema 
 
 - [x] Revisar los 5 archivos oficiales de UC CHRISTUS, incorporarlos en `documentos UC/`, identificar restricciones/ambigüedades reales y acordar arquitectura modular basada en YAML (`gemini` activo, salida para 120 filas, TDD ejecutado por el usuario).
 - [x] **Paso 1:** Crear `pyproject.toml` (`uv`), `contrato_validacion.json`, `.env.ejemplo` y los 4 YAML fuente de verdad (`configuracion/privacidad.yaml`, `configuracion/especialidades.yaml`, `configuracion/urgencias.yaml`, `configuracion/llm.yaml`).
-- [x] **Paso 2 (TDD):** Implementar `src/derivaciones/modelos.py` y `src/derivaciones/validador_configuracion.py` con `pruebas/test_modelos.py` (8 casos) y `pruebas/test_validador_configuracion.py` (9 casos).
-- [x] **Paso 3 (TDD):** Implementar `src/derivaciones/anonimizador.py` con `pruebas/test_anonimizador.py` (9 casos, incluyendo auditoría sobre las 120 derivaciones reales de `documentos UC/derivaciones.csv`) y definir comando de inspección visual directa antes/después sobre las derivaciones con PII.
+- [x] **Paso 2 (TDD):** Implementar `src/derivaciones/modelos.py` y `src/derivaciones/validador_configuracion.py` con `pruebas/test_modelos.py` y `pruebas/test_validador_configuracion.py`.
+- [x] **Paso 3 (TDD):** Implementar `src/derivaciones/anonimizador.py` con `pruebas/test_anonimizador.py` (incluyendo auditoría sobre las 120 derivaciones reales de `documentos UC/derivaciones.csv`) y verificación visual directa sobre PII.
 
-### Bloque Clasificación, Seguridad y Evaluación (Pasos 4 a 8)
+### Bloque Clasificación, Seguridad, Evaluación y Generalización (Pasos 4 a 7+)
 
-- [ ] **Paso 4 (TDD):** Implementar `src/derivaciones/clasificador_reglas.py` (baseline desde YAML + modo respaldo marcado) y `pruebas/test_clasificador_reglas.py`.
-- [ ] **Paso 5 (TDD):** Implementar `src/derivaciones/adaptador_llm.py` (OpenAI-compatible + modo simulado) y `src/derivaciones/clasificador_ia.py` (inyección dinámica desde YAML, cero PII) con sus pruebas.
-- [ ] **Paso 6 (TDD):** Implementar `src/derivaciones/validador_respuesta.py`, `src/derivaciones/capa_seguridad.py` y `src/derivaciones/orquestador.py` (flujo completo del diagrama, cero `Urgente -> Regular`, desvío a `Revisión humana` con motivo).
-- [ ] **Paso 7 (TDD):** Implementar `src/derivaciones/evaluador.py` y `src/derivaciones/cli.py`, generar `salidas/salida.csv` (120 filas) y reporte comparativo sobre las 40 etiquetadas + costos.
-- [ ] **Paso 8:** Redactar `README.md` entregable (decisiones, resultados, 3 errores explicados, privacidad y costos) y ejecutar cierre final del MVP.
+- [x] **Paso 4 (TDD):** Implementar `src/derivaciones/clasificador_reglas.py` (baseline desde YAML + modo respaldo marcado) y `pruebas/test_clasificador_reglas.py`.
+- [x] **Paso 5 (TDD):** Implementar `src/derivaciones/adaptador_llm.py` (OpenAI-compatible + modo simulado) y `src/derivaciones/clasificador_ia.py` (inyección dinámica desde YAML, cero PII, `SYSTEM_PROMPT_GENERICO` v2) con `pruebas/test_adaptador_llm.py` y `pruebas/test_clasificador_ia.py`.
+- [x] **Paso 6 (TDD):** Implementar `src/derivaciones/validador_respuesta.py`, `src/derivaciones/capa_seguridad.py` y `src/derivaciones/orquestador.py` con `pruebas/test_validador_respuesta.py`, `pruebas/test_capa_seguridad.py` y `pruebas/test_orquestador.py`.
+- [x] **Paso 7 (TDD):** Implementar `src/derivaciones/evaluador.py` y `src/derivaciones/cli.py` (con indicador de avance sin PII) junto a `pruebas/test_evaluador.py` y `pruebas/test_cli.py`, y ejecutar corridas reales comparativas (`gemini-3.1-flash-lite` y `gemini-4-hydrogen`).
+- [x] **Iteración EDA y Generalización:** Analizar signos, síntomas (afirmados/negados) y exámenes de los 40 controles vs. las 80 derivaciones sin etiqueta; rediseñar `configuracion/especialidades.yaml` (`descripcion` clínica amplia + `examenes_asociados` + `reglas_red_asistencial`) y cubrir con pruebas nuevas (74 casos en verde).
+
+### Entrega Final (Paso 8)
+
+- [ ] **Paso 8:** Re-ejecutar corrida definitiva (opcionalmente comparar DeepSeek), consolidar `salidas/salida.csv`, redactar `README.md` entregable (decisiones, EDA, resultados, 3+ errores explicados, privacidad, costos y límites) y ejecutar cierre final del MVP.
 
 ## Criterio de actualizacion
 
