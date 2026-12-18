@@ -328,12 +328,12 @@ class DerivacionEntrada(ModeloEstricto):
             raise ValueError("El campo debe ser una cadena de texto")
         return valor.strip()
 
-    @field_validator("derivacion_id", "texto")
+    @field_validator("derivacion_id")
     @classmethod
-    def exigir_no_vacio(cls, valor: str) -> str:
-        """Impide identificadores o textos de derivación vacíos."""
+    def exigir_id_no_vacio(cls, valor: str) -> str:
+        """Impide identificadores vacíos y delega textos vacíos a la compuerta de privacidad."""
         if not valor:
-            raise ValueError("El campo obligatorio no puede quedar vacío")
+            raise ValueError("El identificador de derivación no puede quedar vacío")
         return valor
 
 
@@ -359,6 +359,7 @@ class PropuestaClasificacion(ModeloEstricto):
     origen: OrigenPropuesta
     es_respaldo: bool = False
     motivo_revision: str | None = None
+    detalle_confianza: str | None = None
     tokens_entrada: int = Field(default=0, ge=0)
     tokens_salida: int = Field(default=0, ge=0)
 

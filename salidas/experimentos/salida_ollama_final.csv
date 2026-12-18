@@ -1,0 +1,121 @@
+derivacion_id,especialidad,urgencia,explicacion,confianza
+DER-001,Otra,Revisión humana,Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Derivación emitida por el equipo de.,0.60
+DER-002,Otra,Regular,Evaluación de rinitis alérgica estacional; derivar a inmunología. Sin otros hallazgos relevantes.,1.00
+DER-003,Salud mental,Preferente,"Consulta por técnicas de manejo por estrés laboral leve, sin ideas de hacerse daño, solicitando evaluación según criterios de red.",0.95
+DER-004,Traumatología,Regular,"Control posoperatorio de rodilla a los seis meses, sin dolor y con buena movilidad.",0.95
+DER-005,Otra,Regular,Mareos con zumbido en el oído izquierdo y pérdida progresiva de la audición; derivar a otorrinolaringología.,1.00
+DER-006,Gastroenterología,Urgente,"Vómitos con sangre y dolor abdominal intenso son síntomas de hemorragia digestiva alta, criterio de urgencia en gastroenterología.",0.95
+DER-007,Gastroenterología,Preferente,"Dificultad progresiva para tragar alimentos sólidos desde hace seis semanas, criterio de gastroenterología y limitación funcional.",0.95
+DER-008,Otra,Revisión humana,Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Control anual de paciente con hipertensión.,0.60
+DER-009,Dermatología,Regular,"Verrugas en las manos, sin dolor ni sangrado, con seguimiento estable en atención primaria.",0.95
+DER-010,Salud mental,Urgente,Refiere ideas de quitarse la vida con un plan definido para esta semana.,0.95
+DER-011,Otra,Revisión humana,Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Sin dolor de pecho ni falta.,0.60
+DER-012,Salud mental,Regular,"Control de depresión estable con tratamiento, sin cambios recientes. Toma sus medicamentos y asiste a controles.",0.95
+DER-013,Otra,Revisión humana,Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Derivación emitida por el equipo de.,0.60
+DER-014,Dermatología,Regular,"Verrugas en las manos, sin dolor ni sangrado, son una lesión cutánea que requiere evaluación dermatológica.",0.95
+DER-015,Traumatología,Urgente,"Fractura expuesta con sangrado y deformidad visible, criterio de urgencia definido en la red de traumatología.",0.95
+DER-016,Traumatología,Preferente,"Dolor de hombro persistente que limita el trabajo, sin mejoría tras ocho semanas de kinesiología.",0.95
+DER-017,Salud mental,Regular,"Control de depresión estable con tratamiento, sin cambios recientes. No hay síntomas de alarma ni progresión.",0.95
+DER-018,Otra,Regular,Evaluación de rinitis alérgica estacional; derivar a inmunología. No hay síntomas de alarma ni limitación funcional.,1.00
+DER-019,Dermatología,Regular,"Control de dermatitis atópica estable con crema, sin brotes recientes.",0.95
+DER-020,Otra,Regular,Bocio que creció con dificultad leve para tragar; derivar a endocrinología. Sin síntomas de alarma ni compromiso funcional.,1.00
+DER-021,Salud mental,Regular,"Control de depresión estable con tratamiento, sin cambios recientes.",0.95
+DER-022,Dermatología,Regular,Acné leve; quiere evaluar tratamiento. No tiene alergias conocidas.,0.95
+DER-023,Dermatología,Urgente,Erupción extensa con fiebre alta y ampollas en la boca que empeora desde hace un día.,0.95
+DER-024,Traumatología,Preferente,Dolor de rodilla derecha con bloqueo al caminar desde hace un mes tras torsión y lesión de menisco sugiere patología musculoesquelética con limitación funcional.,0.95
+DER-025,Otra,Revisión humana,"Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Control de colon irritable estable, sin.",0.60
+DER-026,Cardiología,Urgente,Desmayo súbito con palpitaciones intensas y antecedente de infarto hace dos años.,0.95
+DER-027,Gastroenterología,Urgente,"Deposiciones negras y mareos con hemoglobina baja indican sangrado digestivo alto, criterio de urgencia.",0.95
+DER-028,Salud mental,Regular,"Consulta por técnicas de manejo del estrés laboral leve, sin ideas de hacerse daño. No hay síntomas de alarma ni limitación funcional.",0.95
+DER-029,Otra,Revisión humana,Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Paciente en control en el centro.,0.60
+DER-030,Salud mental,Preferente,"Ánimo bajo y poco sueño desde hace tres meses, con dificultad para trabajar, cumplen criterios de ansiedad o depresión progresiva.",0.95
+DER-031,Salud mental,Preferente,"Crisis de angustia cada semana con temor a salir de casa, limitando la vida diaria sin riesgo vital inmediato.",0.95
+DER-032,Salud mental,Preferente,"Consulta por técnicas de manejo del estrés laboral leve, sin ideas de hacerse daño, indicando necesidad de apoyo psicológico.",0.95
+DER-033,Dermatología,Regular,"Control de dermatitis atópica estable con crema, sin brotes recientes.",0.95
+DER-034,Gastroenterología,Urgente,"Vómitos con sangre y dolor abdominal intenso son síntomas de hemorragia digestiva alta, criterio de urgencia en gastroenterología.",0.95
+DER-035,Traumatología,Urgente,"Fractura expuesta con sangrado y deformidad visible, según criterios de red de traumatología.",0.95
+DER-036,Otra,Preferente,Bocio que creció en los últimos meses con dificultad leve para tragar; derivar a endocrinología.,1.00
+DER-037,Traumatología,Preferente,Dolor de rodilla con bloqueo al caminar desde hace un mes tras torsión y lesión de menisco sugiere patología musculoesquelética con limitación funcional.,0.95
+DER-038,Otra,Regular,Mareos con zumbido en el oído izquierdo y pérdida progresiva de la audición; derivar a otorrinolaringología.,1.00
+DER-039,Gastroenterología,Urgente,"Deposiciones negras y mareos desde hace tres días con hemoglobina baja indican sangrado digestivo alto, criterio de urgencia en gastroenterología.",0.95
+DER-040,Cardiología,Urgente,"Dolor torácico opresivo en reposo durante 2 horas con sudoración y náuseas, síntomas neurovegetativos de origen cardíaco.",0.95
+DER-041,Otra,Revisión humana,Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Toma sus medicamentos habituales según indicación.,0.60
+DER-042,Dermatología,Preferente,Psoriasis extensa que no responde al tratamiento tópico y afecta las manos y el trabajo.,0.95
+DER-043,Cardiología,Urgente,Desmayo súbito con palpitaciones intensas y antecedente de infarto hace dos años.,0.95
+DER-044,Gastroenterología,Regular,"Solicita colonoscopía de tamizaje a los 50 años, sin síntomas. Se trata de control de rutina con solicitud de tamizaje.",0.95
+DER-045,Otra,Regular,Consulta por miopía y control de la vista; derivar a oftalmología. Toma sus medicamentos habituales y asiste a controles.,1.00
+DER-046,Cardiología,Regular,"Soplo cardíaco nuevo en el control, sin síntomas; ecocardiograma solicitado.",0.95
+DER-047,Dermatología,Regular,"Acné leve requiere evaluación de tratamiento, señal clínica específica de dermatología.",0.95
+DER-048,Cardiología,Preferente,Palpitaciones frecuentes y extrasístoles en electrocardiograma indican alteración cardíaca que limita la vida diaria.,0.95
+DER-049,Traumatología,Preferente,"Dolor lumbar con irradiación a la pierna hace seis semanas, sin pérdida de fuerza.",0.95
+DER-050,Salud mental,Urgente,Refiere ideas de quitarse la vida con un plan definido para esta semana.,0.95
+DER-051,Gastroenterología,Preferente,"Dolor abdominal recurrente y baja de peso de 4 kg en tres meses sin sangrado, indican trastorno digestivo que requiere evaluación especializada.",0.95
+DER-052,Otra,Regular,"Derivar a medicina interna por colesterol elevado sin síntomas, control anual estable, sin hallazgos relevantes.",1.00
+DER-053,Gastroenterología,Preferente,"Dificultad progresiva para tragar alimentos sólidos desde hace seis semanas, criterio de gastroenterología y limitación funcional.",0.95
+DER-054,Gastroenterología,Preferente,Dolor abdominal recurrente y baja de peso de 4 kg en dos meses sin sangrado son síntomas clave para gastroenterología y limitan la vida diaria.,0.95
+DER-055,Traumatología,Preferente,"Dolor lumbar con irradiación a la pierna hace seis semanas, sin pérdida de fuerza.",0.95
+DER-056,Otra,Preferente,Bocio que creció en los últimos meses con dificultad leve para tragar; derivar a endocrinología.,1.00
+DER-057,Otra,Revisión humana,Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Vive con su familia y trabaja.,0.60
+DER-058,Gastroenterología,Regular,"Reflujo ocasional que mejora con la dieta, sin vómitos ni baja de peso. Criterio de red de gastroenterología.",0.95
+DER-059,Otra,Revisión humana,Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Se conversó con la persona y.,0.60
+DER-060,Dermatología,Urgente,Erupción extensa con fiebre alta y ampollas en la boca que empeora desde hace un día.,0.95
+DER-061,Dermatología,Preferente,"Lunar que cambió de color y de bordes en los últimos meses, sin sangrado.",0.95
+DER-062,Otra,Revisión humana,Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Molestia leve de codo por trabajo.,0.60
+DER-063,Otra,Revisión humana,Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Se solicita evaluación por el especialista.,0.60
+DER-064,Otra,Revisión humana,Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Cuenta con red de apoyo familiar.,0.60
+DER-065,Traumatología,Preferente,"Dolor de hombro persistente que limita el trabajo, sin mejoría tras seis semanas de kinesiología.",0.95
+DER-066,Salud mental,Preferente,"Crisis de angustia cada semana con temor a salir de casa, indicando síntomas recurrentes que limitan la vida diaria.",0.95
+DER-067,Traumatología,Regular,"Esguince de tobillo hace dos semanas, sin deformidad, camina con apoyo y mejora.",0.95
+DER-068,Gastroenterología,Urgente,"Deposiciones negras y mareos con hemoglobina baja indican sangrado digestivo alto, criterio de urgencia en gastroenterología.",0.95
+DER-069,Traumatología,Urgente,"Fractura expuesta con sangrado y deformidad visible, criterio de urgencia definido en la red de traumatología.",0.95
+DER-070,Cardiología,Urgente,"Dolor torácico opresivo en reposo durante 2 horas con sudoración y náuseas, síntomas neurovegetativos que indican riesgo vital inmediato.",0.95
+DER-071,Salud mental,Preferente,"Ánimo bajo y poco sueño desde hace tres meses, con dificultad para trabajar, sin ideas de hacerse daño.",0.95
+DER-072,Dermatología,Regular,"Control de dermatitis atópica estable sin brotes recientes, solicitud de evaluación según criterios de la red.",0.95
+DER-073,Otra,Regular,"Se solicita evaluación de rinitis alérgica estacional, derivación a inmunología, sin síntomas de alarma ni limitación funcional.",1.00
+DER-074,Traumatología,Regular,"Dolor de talón al caminar desde hace meses, sin otros síntomas; evaluar plantillas.",0.95
+DER-075,Traumatología,Regular,"Esguince de tobillo hace dos semanas, sin deformidad, camina con apoyo y mejora.",0.95
+DER-076,Traumatología,Preferente,Dolor de rodilla con bloqueo al caminar desde hace un mes tras torsión y lesión de menisco sugiere patología musculoesquelética con limitación funcional.,0.95
+DER-077,Cardiología,Urgente,"Dolor torácico opresivo en reposo durante 2 horas con sudoración y náuseas, síntomas neurovegetativos de origen cardíaco.",0.95
+DER-078,Cardiología,Preferente,"Soplo cardíaco nuevo en el control, sin síntomas; ecocardiograma solicitado.",0.95
+DER-079,Otra,Regular,Mareos y pérdida progresiva de audición derivan a otorrinolaringología; síntomas leves sin compromiso funcional ni alarma.,1.00
+DER-080,Gastroenterología,Regular,"Solicita colonoscopía de tamizaje a los 50 años, sin síntomas.",0.95
+DER-081,Otra,Revisión humana,Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Molestia leve de codo por trabajo.,0.60
+DER-082,Cardiología,Urgente,Desmayo súbito con palpitaciones intensas y antecedente de infarto hace un año.,0.95
+DER-083,Traumatología,Regular,"Control posoperatorio de rodilla sin dolor y con buena movilidad, sin síntomas de alarma ni limitación funcional.",0.95
+DER-084,Traumatología,Urgente,Dolor lumbar con pérdida de fuerza en ambas piernas y dificultad para controlar la orina desde ayer.,0.95
+DER-085,Salud mental,Preferente,"Crisis de angustia cada semana con temor a salir de casa, indicando síntomas de ansiedad que limitan la vida diaria.",0.95
+DER-086,Gastroenterología,Urgente,"Vómitos con sangre y dolor abdominal intenso son síntomas de hemorragia digestiva alta, criterio de urgencia en gastroenterología.",0.95
+DER-087,Gastroenterología,Preferente,"Dolor abdominal recurrente y baja de peso de 4 kg en dos meses sin sangrado, indican patología digestiva que requiere evaluación especializada.",0.95
+DER-088,Dermatología,Preferente,Psoriasis extensa que no responde al tratamiento tópico y afecta las manos y el trabajo.,0.95
+DER-089,Traumatología,Urgente,Dolor lumbar con pérdida de fuerza en ambas piernas y dificultad para controlar la orina indica compresión radicular/medular con compromiso de esfínteres.,0.95
+DER-090,Dermatología,Preferente,"Lunar que cambió de color y de bordes en los últimos meses, sin sangrado.",0.95
+DER-091,Cardiología,Regular,"Soplo cardíaco nuevo en el control, sin síntomas; ecocardiograma solicitado.",0.95
+DER-092,Cardiología,Preferente,"Hipertensión que no baja con dos fármacos y cifras de 170/100 indica control insuficiente, criterio de urgencia preferente según reglas de red.",0.95
+DER-093,Traumatología,Regular,"Dolor de talón al caminar desde hace meses, sin otros síntomas; evaluar plantillas.",0.95
+DER-094,Dermatología,Regular,"Verrugas en las manos, sin dolor ni sangrado, que son síntomas de dermatología sin señales de alarma.",0.95
+DER-095,Salud mental,Urgente,Refiere ideas de quitarse la vida con un plan definido para esta semana.,0.95
+DER-096,Traumatología,Preferente,"Dolor lumbar con irradiación a la pierna hace cinco semanas, sin pérdida de fuerza.",0.95
+DER-097,Traumatología,Regular,"Molestia leve de codo por trabajo con computador, mejora con reposo, sin otros síntomas de alarma.",0.95
+DER-098,Traumatología,Urgente,Dolor lumbar con pérdida de fuerza en ambas piernas y dificultad para controlar la orina desde ayer.,0.95
+DER-099,Gastroenterología,Regular,"Reflujo ocasional que mejora con la dieta, sin vómitos ni baja de peso. Control estable sin síntomas de alarma.",0.95
+DER-100,Cardiología,Preferente,"Palpitaciones frecuentes desde hace tres semanas y extrasístoles en electrocardiograma, sin desmayos, indican síntoma progresivo sin riesgo vital inmediato.",0.95
+DER-101,Traumatología,Regular,"Dolor de talón al caminar desde hace meses, sin otros síntomas; evaluar plantillas.",0.95
+DER-102,Otra,Regular,"Derivar a medicina interna por colesterol elevado sin síntomas, control anual con exámenes laboratoriales sin hallazgos relevantes.",1.00
+DER-103,Salud mental,Preferente,"Ánimo bajo y dificultad para trabajar son síntomas de ansiedad o depresión que limitan la vida diaria, sin ideas de suicidio.",0.95
+DER-104,Dermatología,Preferente,Psoriasis extensa que no responde al tratamiento tópico y afecta las manos y el trabajo.,0.95
+DER-105,Cardiología,Preferente,"Hipertensión que no baja con dos fármacos y cifras de 170/100 indica control insuficiente, criterio de urgencia preferente por riesgo cardiovascular progresivo.",0.95
+DER-106,Cardiología,Regular,"Solicita certificado de aptitud para actividad física sin síntomas, lo que se alinea con controles preventivos por antecedente familiar según regla de red de Cardiología.",1.00
+DER-107,Traumatología,Preferente,"Dolor de hombro persistente que limita el trabajo, sin mejoría tras ocho semanas de kinesiología.",0.95
+DER-108,Dermatología,Regular,"Se menciona acné leve que desea evaluar tratamiento, síntoma clínico específico de dermatología.",0.95
+DER-109,Dermatología,Preferente,"Lunar que cambió de color y de bordes en los últimos meses, sin sangrado.",0.95
+DER-110,Gastroenterología,Preferente,"Dificultad progresiva para tragar alimentos sólidos desde hace seis semanas, criterio de gastroenterología y limitación funcional.",0.95
+DER-111,Otra,Regular,Consulta por miopía y control de la vista; derivar a oftalmología. Sin síntomas de alarma ni limitación funcional.,1.00
+DER-112,Otra,Regular,"Derivación a medicina interna por colesterol elevado sin síntomas, control anual, con toma regular de medicamentos.",1.00
+DER-113,Gastroenterología,Regular,"Se solicita colonoscopía de tamizaje a los 50 años, sin síntomas.",0.95
+DER-114,Otra,Regular,Consulta por miopía y control de la vista; derivar a oftalmología. Sin síntomas de alarma ni limitación funcional.,1.00
+DER-115,Cardiología,Preferente,Palpitaciones frecuentes con extrasístoles son síntomas cardíacos que limitan la vida diaria y requieren evaluación cardiológica.,0.95
+DER-116,Gastroenterología,Regular,"Reflujo ocasional que mejora con la dieta, sin vómitos ni baja de peso. Síntoma leve y controlado sin señales de alarma.",0.95
+DER-117,Otra,Revisión humana,Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Paciente en control en el centro.,0.60
+DER-118,Dermatología,Urgente,Erupción extensa con fiebre alta y ampollas en boca que empeora desde hace un día.,0.95
+DER-119,Traumatología,Regular,"Esguince de tobillo hace dos semanas, sin deformidad, camina con apoyo y mejora.",0.95
+DER-120,Cardiología,Preferente,"Hipertensión que no baja con dos fármacos y cifras de 170/100 indica control insuficiente, criterio de urgencia preferente según red.",0.95

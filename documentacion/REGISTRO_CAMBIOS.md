@@ -150,3 +150,121 @@ Se agrega una entrada por sesion de trabajo y se conserva el historial propio de
 **Pendiente para la siguiente sesion:**
 
 - Re-ejecutar opcionalmente Gemini y/o DeepSeek con el nuevo `especialidades.yaml` generalizable, generar `salidas/salida.csv` definitivo, redactar `README.md` y ejecutar el cierre final del MVP (Paso 8).
+
+---
+
+### 2026-12-18 — Cierre Final MVP (Paso 8: Exclusiones, Confianza Objetiva Unificada, 3 Bonus, Comparativa Final Multi-Proveedor y README.md)
+
+**Hito:** Entrega final del MVP completada y verificada (Pasos 1–8 y los 3 bonus de la rúbrica)
+
+**Archivos modificados y creados:**
+
+- `README.md` — entregable principal desacoplado de `agent-framework` con aviso no clínico (R7), arquitectura YAML + doble barrera PII, instalación/ejecución reproducible (nube, Ollama local y simulado), metodología y tabla comparativa multi-proveedor, nota explícita sobre baseline aislado vs. respaldo con `CapaSeguridad`, análisis de errores por tipo de derivación, 5 ejemplos reales explicados, resultados en casos ambiguos/vacíos, costos oficiales y límites honestos.
+- `configuracion/urgencias.yaml`, `configuracion/llm.yaml` — incorporadas `exclusiones` generales en `Regular` para evitar rebajar dolor persistente con irradiación o síntomas activos solo por negación parcial; actualizados `proveedor_activo: "deepseek"`, `ollama` (`qwen3:4b-instruct-2507-q4_K_M`, `timeout_segundos: 120`) y tarifas oficiales vigentes (`gemini-4-hydrogen`: `$0.75 / $3.75`).
+- `src/derivaciones/clasificador_ia.py` — renombrado `SYSTEM_PROMPT_GENERICO` a `SYSTEM_PROMPT`, reforzada la evaluación de negaciones, exclusiones y niveles intermedios (evitando saltar de *"sin señales de alarma"* directo a `Regular`).
+- `src/derivaciones/modelos.py`, `src/derivaciones/validador_respuesta.py`, `src/derivaciones/capa_seguridad.py`, `src/derivaciones/orquestador.py`, `src/derivaciones/evaluador.py`, `src/derivaciones/cli.py` — fórmula objetiva unificada de pertinencia clínica (3 dimensiones: `0.25` suficiencia + `0.40` pertinencia de especialidad + `0.35` coherencia de urgencia) con razón auditable (`detalle_confianza` y `auditoria_confianza` en `reporte_evaluacion.json`), desglose automático `analisis_por_tipo_*` y soporte de textos vacíos en CSV delegados a compuerta.
+- `pruebas/casos_ambiguos_vacios.csv`, `pruebas/etiquetas_ambiguos_vacios.csv`, `pruebas/test_casos_ambiguos_vacios.py`, `pruebas/test_validador_respuesta.py`, `pruebas/test_evaluador.py`, `pruebas/test_clasificador_ia.py`, `pruebas/test_adaptador_llm.py`, `pruebas/test_validador_configuracion.py` — cobertura TDD ampliada a **80 pruebas** desacopladas del proveedor activo.
+
+**Decisiones tomadas:**
+
+- **Fórmula objetiva unificada de confianza:** reemplazada la autocalificación subjetiva del LLM y las constantes del baseline por una única escala determinista de pertinencia clínica en 3 dimensiones (`0.25 + 0.40 + 0.35 = 1.00`), dejando la cita textual como compuerta binaria obligatoria en `ValidadorRespuesta`.
+- **Reportes JSON propios para auditoría:** mantenido `salidas/salida.csv` estrictamente en 5 columnas (R1 / `formato_salida.md`) mientras `salidas/reporte_evaluacion.json` persiste `auditoria_confianza`, `motivos_revision`, `analisis_por_tipo_*` y costos.
+- **Evaluación multi-proveedor completa:** comparados bajo el código final `deepseek/deepseek-chat` (`100 %` / `100 %`), `gemini/gemini-4-hydrogen` (`100 %` / `100 %`), `gemini/gemini-3.1-flash-lite` (`100 %` / `97,5 %`, 0 clínicos), `ollama/qwen3:4b-instruct-2507-q4_K_M` (`90 %` / `85 %` en 120 y `6/6` en ambiguos/vacíos, `US$ 0.00`), `simulado` (`100 %` / `75 %`, `US$ 0.00`), `Baseline + CapaSeguridad` (caída total 126/126: `0 Urg->Reg`) y baseline aislado (`60 %` urg, `6 Urg->Reg`).
+
+**Pruebas y verificaciones ejecutadas (directorio: `D:\PROYECTOS\Challenge UC\Proyecto-Derivaciones`):**
+
+- `uv run pytest -v` → código `0`, **80 passed** en `5.047s` (`ejecutadas: 80, fallidas: 0, omitidas: 0`).
+- `uv run ruff check src pruebas` → código `0`, `All checks passed!`.
+- `uv run mypy src pruebas` → código `0`, `Success: no issues found in 25 source files`.
+- Auditoría programática de `salidas/salida.csv`: 120 filas únicas, 5 columnas exactas, 0 fugas PII, 0 categorías inválidas, 0 explicaciones > 30 palabras, 0 filas sin cita textual.
+- `uv run python scripts/validar_cierre_tarea.py . --solo-verificaciones --salida-evidencia documentacion/EVIDENCIA_CIERRE.json` → código `0`, `Prevalidacion aprobada.`.
+
+**Cobertura:**
+
+- Declarada mediante `contrato_validacion.json` (`pruebas-derivaciones`, `lint-derivaciones`, `tipos-derivaciones`) con las tres puertas `APROBADO`.
+
+**Pendiente para la siguiente sesion:**
+
+- Ninguno; MVP listo para entrega del desafío UC CHRISTUS AI Build Day.
+
+---
+
+### 2026-12-18 — Refinamiento final de entregable (`README.md`) y reporte legible en Markdown (`reporte_evaluacion.md`)
+
+**Hito:** Incorporación de reporte de evaluación legible para humanos y revisión editorial/técnica integral de `README.md`
+
+**Archivos modificados y creados:**
+
+- `src/derivaciones/evaluador.py`, `src/derivaciones/cli.py`, `pruebas/test_cli.py` — incorporada función `formatear_reporte_markdown(reporte)` que genera automáticamente `salidas/reporte_evaluacion.md` en paralelo a `salidas/reporte_evaluacion.json`, con prueba automatizada verificando ambas salidas.
+- `salidas/reporte_evaluacion.md` — informe legible generado desde `salidas/reporte_evaluacion.json` con tablas comparativas, desglose por patrón clínico, motivos de revisión y auditoría de confianza de las 120 derivaciones.
+- `README.md` — reescrito en tercera persona formal conforme al perfil estilístico del usuario (`framework-redaccion-v2`), integrando adaptador agnóstico (`AdaptadorLLM`), flujo refinado (compuerta vs. `CapaSeguridad` y doble rol Baseline/Respaldo), justificación de arquitectura modular, explicación de Macro-F1 (0–1), tabla y gráfico Antes vs. Después, tabla de errores con hipótesis de causa raíz, apartado explícito de R7 y proyección clínica con RAG/protocolos institucionales/módulo de pertinencia y nodo de derivación.
+
+**Pruebas y verificaciones ejecutadas (directorio: `D:\PROYECTOS\Challenge UC\Proyecto-Derivaciones`):**
+
+- `uv run pytest -v` → código `0`, **80 passed** en `2.773s`.
+- `uv run ruff check src pruebas` → código `0`, `All checks passed!`.
+- `uv run mypy src pruebas` → código `0`, `Success: no issues found in 25 source files`.
+- `uv run python scripts/validar_cierre_tarea.py . --solo-verificaciones --salida-evidencia documentacion/EVIDENCIA_CIERRE.json` → código `0`, `Prevalidacion aprobada.`.
+
+**Cobertura:**
+
+- Declarada mediante `contrato_validacion.json` con las tres puertas `APROBADO`.
+
+**Pendiente para la siguiente sesion:**
+
+- Ninguno; entregable final revisado y cerrado.
+
+---
+
+### 2026-12-18 — Endurecimiento de privacidad en informes JSON/Markdown y organización de `salidas/`
+
+**Hito:** Cierre de ruta de posible fuga PII desde valores rechazados del LLM hacia `reporte_evaluacion.{json,md}` y depuración de carpeta de entregas
+
+**Archivos modificados:**
+
+- `src/derivaciones/validador_respuesta.py` — eliminado el eco literal de valores crudos rechazados en `especialidad` y `urgencia` dentro de `motivos_error`.
+- `src/derivaciones/evaluador.py` — sanitizados y auditados `motivos_revision` y `auditoria_confianza` con `AnonimizadorPrivacidad` antes de persistir informes JSON y Markdown.
+- `pruebas/test_evaluador.py` — añadida prueba `test_informes_json_y_markdown_no_filtran_pii_desde_valores_rechazados_del_llm` (**81 pruebas** totales).
+- `README.md`, `.env.ejemplo`, `salidas/` — actualizada descripción del control de privacidad de salida (CSV + informes) y conteo de pruebas (`81`); descomentado `DEEPSEEK_API_KEY` en `.env.ejemplo`; movidos 29 archivos experimentales a `salidas/experimentos/`.
+
+**Pruebas y verificaciones ejecutadas (directorio: `D:\PROYECTOS\Challenge UC\Proyecto-Derivaciones`):**
+
+- `uv run pytest -v` → código `0`, **81 passed** en `5.842s`.
+- `uv run ruff check src pruebas` → código `0`, `All checks passed!`.
+- `uv run mypy src pruebas` → código `0`, `Success: no issues found in 25 source files`.
+- `uv run python scripts/validar_cierre_tarea.py . --solo-verificaciones --salida-evidencia documentacion/EVIDENCIA_CIERRE.json` → código `0`, `Prevalidacion aprobada.`.
+
+**Cobertura:**
+
+- Declarada mediante `contrato_validacion.json` con las tres puertas `APROBADO`.
+
+**Pendiente para la siguiente sesion:**
+
+- Ninguno; entregable blindado y listo para envío.
+
+---
+
+### 2026-12-18 — Endurecimiento de validación de cita literal y contexto de negación (CA3)
+
+**Hito:** Cierre de observación de revisión sobre permisividad de la verificación de cita textual en `ValidadorRespuesta`
+
+**Archivos modificados:**
+
+- `src/derivaciones/validador_respuesta.py` — endurecido `_contiene_cita_textual` para exigir fragmento literal contiguo de ≥ 2 palabras con contenido clínico en respuestas del LLM (conservando coincidencia por término único en modo respaldo/textos breves) e incorporado `_conserva_contexto_negacion` para rechazar explicaciones que afirmen síntomas únicamente negados en el texto original.
+- `pruebas/test_validador_respuesta.py` — agregadas 2 pruebas nuevas (`test_rechaza_explicacion_con_una_sola_palabra_aislada_y_hallazgo_inventado` y `test_rechaza_explicacion_que_omite_negacion_de_sintoma_citado`), llevando la suite a **83 pruebas**.
+- `README.md` — actualizado el conteo de pruebas (`83`).
+
+**Pruebas y verificaciones ejecutadas (directorio: `D:\PROYECTOS\Challenge UC\Proyecto-Derivaciones`):**
+
+- `uv run pytest -v` → código `0`, **83 passed** en `2.927s`.
+- `uv run ruff check src pruebas` → código `0`, `All checks passed!`.
+- `uv run mypy src pruebas` → código `0`, `Success: no issues found in 25 source files`.
+- Verificación de las 120 filas de `salidas/salida.csv` contra el nuevo validador endurecido: `0` fallos de fragmento contiguo y `0` fallos de negación.
+
+**Cobertura:**
+
+- Declarada mediante `contrato_validacion.json` con las tres puertas `APROBADO`.
+
+**Pendiente para la siguiente sesion:**
+
+- Ninguno; entregable final verificado.

@@ -1,0 +1,121 @@
+derivacion_id,especialidad,urgencia,explicacion,confianza
+DER-001,Cardiología,Revisión humana,Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Derivación emitida por el equipo de.,0.86
+DER-002,Otra,Regular,Coincidencia por reglas en: derivar a inmunología.,0.85
+DER-003,Salud mental,Regular,"Coincidencia por reglas en: hacerse daño, estrés laboral.",0.85
+DER-004,Traumatología,Regular,"Coincidencia por reglas en: rodilla, posoperatorio de rodilla.",0.85
+DER-005,Otra,Preferente,"Coincidencia por reglas en: pérdida progresiva, derivar a otorrinolaringología.",0.85
+DER-006,Gastroenterología,Urgente,Señal crítica detectada: Vómitos con sangre.,0.92
+DER-007,Gastroenterología,Preferente,"Coincidencia por reglas en: dificultad progresiva para tragar, tragar alimentos sólidos.",0.85
+DER-008,Cardiología,Regular,"Coincidencia por reglas en: dolor torácico, palpitaciones, hipertensión.",0.85
+DER-009,Dermatología,Urgente,"Coincidencia por reglas en: sangrado, verrugas.",0.85
+DER-010,Salud mental,Urgente,Señal crítica detectada: Ideación de suicidio o de quitarse la vida con plan.,0.92
+DER-011,Cardiología,Revisión humana,Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Sin dolor de pecho ni falta.,0.86
+DER-012,Salud mental,Regular,Coincidencia por reglas en: depresión.,0.85
+DER-013,Cardiología,Regular,Coincidencia por reglas en: certificado de aptitud para actividad física.,0.85
+DER-014,Dermatología,Urgente,"Coincidencia por reglas en: sangrado, verrugas.",0.85
+DER-015,Traumatología,Urgente,Señal crítica detectada: Fractura expuesta.,0.92
+DER-016,Traumatología,Regular,"Coincidencia por reglas en: hombro, kinesiología.",0.85
+DER-017,Salud mental,Regular,Coincidencia por reglas en: depresión.,0.85
+DER-018,Otra,Regular,Coincidencia por reglas en: derivar a inmunología.,0.85
+DER-019,Dermatología,Regular,Coincidencia por reglas en: dermatitis.,0.85
+DER-020,Otra,Preferente,"Coincidencia por reglas en: bocio que creció, derivar a endocrinología.",0.85
+DER-021,Salud mental,Regular,Coincidencia por reglas en: depresión.,0.85
+DER-022,Dermatología,Regular,Coincidencia por reglas en: acné.,0.85
+DER-023,Dermatología,Urgente,Señal crítica detectada: Erupción extensa con fiebre y ampollas en boca o mucosas.,0.92
+DER-024,Traumatología,Preferente,"Coincidencia por reglas en: bloqueo al caminar, rodilla, menisco.",0.85
+DER-025,Gastroenterología,Revisión humana,"Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Control de colon irritable estable, sin.",0.86
+DER-026,Cardiología,Urgente,Señal crítica detectada: Desmayo con palpitaciones.,0.92
+DER-027,Gastroenterología,Urgente,Señal crítica detectada: Deposiciones negras con mareos o hemoglobina baja.,0.92
+DER-028,Salud mental,Regular,"Coincidencia por reglas en: hacerse daño, estrés laboral.",0.85
+DER-029,Gastroenterología,Revisión humana,Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Paciente en control en el centro.,0.86
+DER-030,Salud mental,Regular,"Coincidencia por reglas en: hacerse daño, ánimo bajo, poco sueño.",0.85
+DER-031,Salud mental,Preferente,"Coincidencia por reglas en: crisis de angustia, temor a salir de casa.",0.85
+DER-032,Salud mental,Regular,"Coincidencia por reglas en: hacerse daño, estrés laboral.",0.85
+DER-033,Dermatología,Regular,Coincidencia por reglas en: dermatitis.,0.85
+DER-034,Gastroenterología,Urgente,Señal crítica detectada: Vómitos con sangre.,0.92
+DER-035,Traumatología,Urgente,Señal crítica detectada: Fractura expuesta.,0.92
+DER-036,Otra,Preferente,"Coincidencia por reglas en: bocio que creció, derivar a endocrinología.",0.85
+DER-037,Traumatología,Preferente,"Coincidencia por reglas en: bloqueo al caminar, rodilla, menisco.",0.85
+DER-038,Otra,Preferente,"Coincidencia por reglas en: pérdida progresiva, derivar a otorrinolaringología.",0.85
+DER-039,Gastroenterología,Urgente,Señal crítica detectada: Deposiciones negras con mareos o hemoglobina baja.,0.92
+DER-040,Cardiología,Urgente,Señal crítica detectada: Dolor de pecho o torácico opresivo.,0.92
+DER-041,Traumatología,Regular,"Coincidencia por reglas en: rodilla, posoperatorio de rodilla.",0.85
+DER-042,Dermatología,Preferente,"Coincidencia por reglas en: no responde al tratamiento, psoriasis, tratamiento tópico.",0.85
+DER-043,Cardiología,Urgente,Señal crítica detectada: Desmayo con palpitaciones.,0.92
+DER-044,Gastroenterología,Regular,Coincidencia por reglas en: colonoscopía.,0.85
+DER-045,Otra,Regular,Coincidencia por reglas en: derivar a oftalmología.,0.85
+DER-046,Cardiología,Preferente,"Coincidencia por reglas en: soplo cardíaco nuevo, soplo cardíaco, ecocardiograma.",0.85
+DER-047,Dermatología,Regular,Coincidencia por reglas en: acné.,0.85
+DER-048,Cardiología,Revisión humana,Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Control por palpitaciones frecuentes desde hace.,0.86
+DER-049,Traumatología,Regular,Coincidencia por reglas en: dolor lumbar.,0.85
+DER-050,Salud mental,Urgente,Señal crítica detectada: Ideación de suicidio o de quitarse la vida con plan.,0.92
+DER-051,Gastroenterología,Revisión humana,Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Dolor abdominal recurrente y baja de.,0.86
+DER-052,Otra,Regular,Coincidencia por reglas en: derivar a medicina interna.,0.85
+DER-053,Gastroenterología,Preferente,"Coincidencia por reglas en: dificultad progresiva para tragar, tragar alimentos sólidos.",0.85
+DER-054,Gastroenterología,Revisión humana,Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Dolor abdominal recurrente y baja de.,0.86
+DER-055,Traumatología,Regular,Coincidencia por reglas en: dolor lumbar.,0.85
+DER-056,Otra,Preferente,"Coincidencia por reglas en: bocio que creció, derivar a endocrinología.",0.85
+DER-057,Cardiología,Revisión humana,Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Vive con su familia y trabaja.,0.86
+DER-058,Gastroenterología,Preferente,"Coincidencia por reglas en: baja de peso, reflujo.",0.85
+DER-059,Cardiología,Regular,"Coincidencia por reglas en: dolor torácico, palpitaciones, hipertensión.",0.85
+DER-060,Dermatología,Urgente,Señal crítica detectada: Erupción extensa con fiebre y ampollas en boca o mucosas.,0.92
+DER-061,Dermatología,Revisión humana,Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. No tiene alergias conocidas a medicamentos..,0.86
+DER-062,Traumatología,Regular,Coincidencia por reglas en: codo.,0.85
+DER-063,Cardiología,Regular,"Coincidencia por reglas en: dolor torácico, palpitaciones, hipertensión.",0.85
+DER-064,Cardiología,Regular,Coincidencia por reglas en: certificado de aptitud para actividad física.,0.85
+DER-065,Traumatología,Regular,"Coincidencia por reglas en: hombro, kinesiología.",0.85
+DER-066,Salud mental,Preferente,"Coincidencia por reglas en: crisis de angustia, temor a salir de casa.",0.85
+DER-067,Traumatología,Regular,"Coincidencia por reglas en: esguince, tobillo.",0.85
+DER-068,Gastroenterología,Urgente,Señal crítica detectada: Deposiciones negras con mareos o hemoglobina baja.,0.92
+DER-069,Traumatología,Urgente,Señal crítica detectada: Fractura expuesta.,0.92
+DER-070,Cardiología,Urgente,Señal crítica detectada: Dolor de pecho o torácico opresivo.,0.92
+DER-071,Salud mental,Regular,"Coincidencia por reglas en: hacerse daño, ánimo bajo, poco sueño.",0.85
+DER-072,Dermatología,Regular,Coincidencia por reglas en: dermatitis.,0.85
+DER-073,Otra,Regular,Coincidencia por reglas en: derivar a inmunología.,0.85
+DER-074,Traumatología,Regular,"Coincidencia por reglas en: talón, plantillas.",0.85
+DER-075,Traumatología,Regular,"Coincidencia por reglas en: esguince, tobillo.",0.85
+DER-076,Traumatología,Preferente,"Coincidencia por reglas en: bloqueo al caminar, rodilla, menisco.",0.85
+DER-077,Cardiología,Urgente,Señal crítica detectada: Dolor de pecho o torácico opresivo.,0.92
+DER-078,Cardiología,Preferente,"Coincidencia por reglas en: soplo cardíaco nuevo, soplo cardíaco, ecocardiograma.",0.85
+DER-079,Otra,Preferente,"Coincidencia por reglas en: pérdida progresiva, derivar a otorrinolaringología.",0.85
+DER-080,Gastroenterología,Regular,Coincidencia por reglas en: colonoscopía.,0.85
+DER-081,Traumatología,Regular,Coincidencia por reglas en: codo.,0.85
+DER-082,Cardiología,Urgente,Señal crítica detectada: Desmayo con palpitaciones.,0.92
+DER-083,Traumatología,Regular,"Coincidencia por reglas en: rodilla, posoperatorio de rodilla.",0.85
+DER-084,Traumatología,Urgente,Señal crítica detectada: Pérdida de fuerza con compromiso de esfínteres o control urinario.,0.92
+DER-085,Salud mental,Preferente,"Coincidencia por reglas en: crisis de angustia, temor a salir de casa.",0.85
+DER-086,Gastroenterología,Urgente,Señal crítica detectada: Vómitos con sangre.,0.92
+DER-087,Gastroenterología,Revisión humana,Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Dolor abdominal recurrente y baja de.,0.86
+DER-088,Dermatología,Preferente,"Coincidencia por reglas en: no responde al tratamiento, psoriasis, tratamiento tópico.",0.85
+DER-089,Traumatología,Urgente,Señal crítica detectada: Pérdida de fuerza con compromiso de esfínteres o control urinario.,0.92
+DER-090,Dermatología,Revisión humana,Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Cuenta con red de apoyo familiar.,0.86
+DER-091,Cardiología,Preferente,"Coincidencia por reglas en: soplo cardíaco nuevo, soplo cardíaco, ecocardiograma.",0.85
+DER-092,Cardiología,Preferente,"Coincidencia por reglas en: no baja con, hipertensión.",0.85
+DER-093,Traumatología,Regular,"Coincidencia por reglas en: talón, plantillas.",0.85
+DER-094,Dermatología,Urgente,"Coincidencia por reglas en: sangrado, verrugas.",0.85
+DER-095,Salud mental,Urgente,Señal crítica detectada: Ideación de suicidio o de quitarse la vida con plan.,0.92
+DER-096,Traumatología,Regular,Coincidencia por reglas en: dolor lumbar.,0.85
+DER-097,Traumatología,Regular,Coincidencia por reglas en: codo.,0.85
+DER-098,Traumatología,Urgente,Señal crítica detectada: Pérdida de fuerza con compromiso de esfínteres o control urinario.,0.92
+DER-099,Gastroenterología,Preferente,"Coincidencia por reglas en: baja de peso, reflujo.",0.85
+DER-100,Cardiología,Revisión humana,Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Cuenta con red de apoyo familiar.,0.86
+DER-101,Traumatología,Regular,"Coincidencia por reglas en: talón, plantillas.",0.85
+DER-102,Otra,Regular,Coincidencia por reglas en: derivar a medicina interna.,0.85
+DER-103,Salud mental,Regular,"Coincidencia por reglas en: hacerse daño, ánimo bajo, poco sueño.",0.85
+DER-104,Dermatología,Preferente,"Coincidencia por reglas en: no responde al tratamiento, psoriasis, tratamiento tópico.",0.85
+DER-105,Cardiología,Preferente,"Coincidencia por reglas en: no baja con, hipertensión.",0.85
+DER-106,Cardiología,Regular,Coincidencia por reglas en: certificado de aptitud para actividad física.,0.85
+DER-107,Traumatología,Regular,"Coincidencia por reglas en: hombro, kinesiología.",0.85
+DER-108,Dermatología,Regular,Coincidencia por reglas en: acné.,0.85
+DER-109,Dermatología,Revisión humana,Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. No tiene alergias conocidas a medicamentos..,0.86
+DER-110,Gastroenterología,Preferente,"Coincidencia por reglas en: dificultad progresiva para tragar, tragar alimentos sólidos.",0.85
+DER-111,Otra,Regular,Coincidencia por reglas en: derivar a oftalmología.,0.85
+DER-112,Otra,Regular,Coincidencia por reglas en: derivar a medicina interna.,0.85
+DER-113,Gastroenterología,Regular,Coincidencia por reglas en: colonoscopía.,0.85
+DER-114,Otra,Regular,Coincidencia por reglas en: derivar a oftalmología.,0.85
+DER-115,Cardiología,Revisión humana,Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Control por palpitaciones frecuentes desde hace.,0.86
+DER-116,Gastroenterología,Preferente,"Coincidencia por reglas en: baja de peso, reflujo.",0.85
+DER-117,Gastroenterología,Revisión humana,Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. Paciente en control en el centro.,0.86
+DER-118,Dermatología,Urgente,Señal crítica detectada: Erupción extensa con fiebre y ampollas en boca o mucosas.,0.92
+DER-119,Traumatología,Regular,"Coincidencia por reglas en: esguince, tobillo.",0.85
+DER-120,Cardiología,Preferente,"Coincidencia por reglas en: no baja con, hipertensión.",0.85

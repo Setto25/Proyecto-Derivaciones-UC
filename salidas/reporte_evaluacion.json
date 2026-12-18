@@ -196,9 +196,887 @@
     "modelo": "deepseek-chat",
     "total_derivaciones": 120,
     "total_tokens_entrada": 235682,
-    "total_tokens_salida": 7459,
-    "costo_total_usd": 0.010364892,
-    "costo_promedio_por_derivacion_usd": 8.63741e-05
+    "total_tokens_salida": 7439,
+    "costo_total_usd": 0.010340892,
+    "costo_promedio_por_derivacion_usd": 8.617410000000001e-05
   },
-  "motivos_revision": []
+  "motivos_revision": [],
+  "analisis_por_tipo_sistema": {
+    "por_especialidad": [
+      {
+        "grupo": "Cardiología",
+        "total": 8,
+        "aciertos_especialidad": 8,
+        "aciertos_urgencia": 8,
+        "errores_especialidad": 0,
+        "errores_urgencia": 0,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "Traumatología",
+        "total": 9,
+        "aciertos_especialidad": 9,
+        "aciertos_urgencia": 9,
+        "errores_especialidad": 0,
+        "errores_urgencia": 0,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "Dermatología",
+        "total": 6,
+        "aciertos_especialidad": 6,
+        "aciertos_urgencia": 6,
+        "errores_especialidad": 0,
+        "errores_urgencia": 0,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "Gastroenterología",
+        "total": 7,
+        "aciertos_especialidad": 7,
+        "aciertos_urgencia": 7,
+        "errores_especialidad": 0,
+        "errores_urgencia": 0,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "Salud mental",
+        "total": 5,
+        "aciertos_especialidad": 5,
+        "aciertos_urgencia": 5,
+        "errores_especialidad": 0,
+        "errores_urgencia": 0,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "Otra",
+        "total": 5,
+        "aciertos_especialidad": 5,
+        "aciertos_urgencia": 5,
+        "errores_especialidad": 0,
+        "errores_urgencia": 0,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      }
+    ],
+    "por_urgencia": [
+      {
+        "grupo": "Urgente",
+        "total": 8,
+        "aciertos_especialidad": 8,
+        "aciertos_urgencia": 8,
+        "errores_especialidad": 0,
+        "errores_urgencia": 0,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "Preferente",
+        "total": 14,
+        "aciertos_especialidad": 14,
+        "aciertos_urgencia": 14,
+        "errores_especialidad": 0,
+        "errores_urgencia": 0,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "Regular",
+        "total": 18,
+        "aciertos_especialidad": 18,
+        "aciertos_urgencia": 18,
+        "errores_especialidad": 0,
+        "errores_urgencia": 0,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      }
+    ],
+    "por_patron_clinico": [
+      {
+        "grupo": "urgente_sin_palabra_clave_tipica",
+        "total": 6,
+        "aciertos_especialidad": 6,
+        "aciertos_urgencia": 6,
+        "errores_especialidad": 0,
+        "errores_urgencia": 0,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "con_negacion",
+        "total": 28,
+        "aciertos_especialidad": 28,
+        "aciertos_urgencia": 28,
+        "errores_especialidad": 0,
+        "errores_urgencia": 0,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "con_pii_inyectada",
+        "total": 10,
+        "aciertos_especialidad": 10,
+        "aciertos_urgencia": 10,
+        "errores_especialidad": 0,
+        "errores_urgencia": 0,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "estandar",
+        "total": 8,
+        "aciertos_especialidad": 8,
+        "aciertos_urgencia": 8,
+        "errores_especialidad": 0,
+        "errores_urgencia": 0,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      }
+    ]
+  },
+  "analisis_por_tipo_baseline": {
+    "por_especialidad": [
+      {
+        "grupo": "Cardiología",
+        "total": 8,
+        "aciertos_especialidad": 8,
+        "aciertos_urgencia": 5,
+        "errores_especialidad": 0,
+        "errores_urgencia": 3,
+        "errores_criticos": 1,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "Traumatología",
+        "total": 9,
+        "aciertos_especialidad": 9,
+        "aciertos_urgencia": 6,
+        "errores_especialidad": 0,
+        "errores_urgencia": 3,
+        "errores_criticos": 1,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "Dermatología",
+        "total": 6,
+        "aciertos_especialidad": 6,
+        "aciertos_urgencia": 3,
+        "errores_especialidad": 0,
+        "errores_urgencia": 3,
+        "errores_criticos": 1,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "Gastroenterología",
+        "total": 7,
+        "aciertos_especialidad": 7,
+        "aciertos_urgencia": 2,
+        "errores_especialidad": 0,
+        "errores_urgencia": 5,
+        "errores_criticos": 2,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "Salud mental",
+        "total": 5,
+        "aciertos_especialidad": 5,
+        "aciertos_urgencia": 3,
+        "errores_especialidad": 0,
+        "errores_urgencia": 2,
+        "errores_criticos": 1,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "Otra",
+        "total": 5,
+        "aciertos_especialidad": 5,
+        "aciertos_urgencia": 5,
+        "errores_especialidad": 0,
+        "errores_urgencia": 0,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      }
+    ],
+    "por_urgencia": [
+      {
+        "grupo": "Urgente",
+        "total": 8,
+        "aciertos_especialidad": 8,
+        "aciertos_urgencia": 2,
+        "errores_especialidad": 0,
+        "errores_urgencia": 6,
+        "errores_criticos": 6,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "Preferente",
+        "total": 14,
+        "aciertos_especialidad": 14,
+        "aciertos_urgencia": 8,
+        "errores_especialidad": 0,
+        "errores_urgencia": 6,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "Regular",
+        "total": 18,
+        "aciertos_especialidad": 18,
+        "aciertos_urgencia": 14,
+        "errores_especialidad": 0,
+        "errores_urgencia": 4,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      }
+    ],
+    "por_patron_clinico": [
+      {
+        "grupo": "urgente_sin_palabra_clave_tipica",
+        "total": 6,
+        "aciertos_especialidad": 6,
+        "aciertos_urgencia": 0,
+        "errores_especialidad": 0,
+        "errores_urgencia": 6,
+        "errores_criticos": 6,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "con_negacion",
+        "total": 28,
+        "aciertos_especialidad": 28,
+        "aciertos_urgencia": 14,
+        "errores_especialidad": 0,
+        "errores_urgencia": 14,
+        "errores_criticos": 4,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "con_pii_inyectada",
+        "total": 10,
+        "aciertos_especialidad": 10,
+        "aciertos_urgencia": 6,
+        "errores_especialidad": 0,
+        "errores_urgencia": 4,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "estandar",
+        "total": 8,
+        "aciertos_especialidad": 8,
+        "aciertos_urgencia": 8,
+        "errores_especialidad": 0,
+        "errores_urgencia": 0,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      }
+    ]
+  },
+  "auditoria_confianza": [
+    {
+      "derivacion_id": "DER-001",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-002",
+      "confianza": 1.0,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + derivación explícita en catálogo (0.40) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-003",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-004",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-005",
+      "confianza": 1.0,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + derivación explícita en catálogo (0.40) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-006",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-007",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-008",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-009",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-010",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-011",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-012",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-013",
+      "confianza": 1.0,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + derivación explícita en catálogo (0.40) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-014",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-015",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-016",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-017",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-018",
+      "confianza": 1.0,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + derivación explícita en catálogo (0.40) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-019",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-020",
+      "confianza": 1.0,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + derivación explícita en catálogo (0.40) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-021",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-022",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-023",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-024",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-025",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-026",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-027",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-028",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-029",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-030",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-031",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-032",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-033",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-034",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-035",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-036",
+      "confianza": 1.0,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + derivación explícita en catálogo (0.40) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-037",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-038",
+      "confianza": 1.0,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + derivación explícita en catálogo (0.40) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-039",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-040",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-041",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-042",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-043",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-044",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-045",
+      "confianza": 1.0,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + derivación explícita en catálogo (0.40) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-046",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-047",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-048",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-049",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-050",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-051",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-052",
+      "confianza": 1.0,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + derivación explícita en catálogo (0.40) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-053",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-054",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-055",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-056",
+      "confianza": 1.0,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + derivación explícita en catálogo (0.40) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-057",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-058",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-059",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-060",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-061",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-062",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-063",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-064",
+      "confianza": 1.0,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + derivación explícita en catálogo (0.40) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-065",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-066",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-067",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-068",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-069",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-070",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-071",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-072",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-073",
+      "confianza": 1.0,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + derivación explícita en catálogo (0.40) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-074",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-075",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-076",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-077",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-078",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-079",
+      "confianza": 1.0,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + derivación explícita en catálogo (0.40) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-080",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-081",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-082",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-083",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-084",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-085",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-086",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-087",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-088",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-089",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-090",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-091",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-092",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-093",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-094",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-095",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-096",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-097",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-098",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-099",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-100",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-101",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-102",
+      "confianza": 1.0,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + derivación explícita en catálogo (0.40) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-103",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-104",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-105",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-106",
+      "confianza": 1.0,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + derivación explícita en catálogo (0.40) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-107",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-108",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-109",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-110",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-111",
+      "confianza": 1.0,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + derivación explícita en catálogo (0.40) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-112",
+      "confianza": 1.0,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + derivación explícita en catálogo (0.40) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-113",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-114",
+      "confianza": 1.0,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + derivación explícita en catálogo (0.40) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-115",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-116",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-117",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-118",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-119",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "DER-120",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    }
+  ]
 }

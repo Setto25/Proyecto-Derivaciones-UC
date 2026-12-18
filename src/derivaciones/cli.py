@@ -17,6 +17,7 @@ from derivaciones.evaluador import (
     ReporteEvaluacion,
     cargar_etiquetas,
     evaluar_sistema_contra_baseline,
+    formatear_reporte_markdown,
 )
 from derivaciones.modelos import (
     COLUMNAS_SALIDA_CSV,
@@ -35,8 +36,8 @@ def cargar_derivaciones_csv(ruta_csv: Path) -> list[DerivacionEntrada]:
         return [
             DerivacionEntrada(
                 derivacion_id=fila["derivacion_id"],
-                texto=fila["texto"],
-                edad_rango=fila.get("edad_rango", ""),
+                texto=fila.get("texto") or "",
+                edad_rango=fila.get("edad_rango") or "",
             )
             for fila in lector
         ]
@@ -134,6 +135,9 @@ def ejecutar_pipeline(
         json.dumps(reporte.model_dump(), ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
+    # Genera además una versión en Markdown legible para revisión humana y auditoría clínica.
+    ruta_reporte_md = ruta_reporte_json.with_suffix(".md")
+    ruta_reporte_md.write_text(formatear_reporte_markdown(reporte), encoding="utf-8")
     return reporte
 
 

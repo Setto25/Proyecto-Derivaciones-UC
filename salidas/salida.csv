@@ -1,121 +1,121 @@
 derivacion_id,especialidad,urgencia,explicacion,confianza
-DER-001,Cardiología,Regular,"""Sin dolor de pecho ni falta de aire; control de rutina por antecedente familiar"": tamizaje preventivo sin síntomas de alarma.",0.82
-DER-002,Otra,Regular,"""Evaluación de rinitis alérgica estacional; derivar a inmunología"". Sin síntomas de alarma; consulta de control sin urgencia.",0.90
-DER-003,Salud mental,Regular,"""Estrés laboral leve; consulta por técnicas de manejo, sin ideas de hacerse daño"": molestia leve sin alarma ni compromiso funcional.",0.78
-DER-004,Traumatología,Regular,"""Control posoperatorio de rodilla a los seis meses, sin dolor y con buena movilidad"": seguimiento estable, sin señales de alarma.",0.93
-DER-005,Otra,Preferente,"""Mareos con zumbido en el oído izquierdo y pérdida progresiva de la audición; derivar a otorrinolaringología"": síntomas progresivos, sin señales de alarma vital.",0.90
+DER-001,Cardiología,Regular,"""Sin dolor de pecho ni falta de aire; control de rutina por antecedente familiar"": tamizaje preventivo sin síntomas de alarma.",0.95
+DER-002,Otra,Regular,Derivación a inmunología por rinitis alérgica estacional; sin síntomas de alarma ni compromiso funcional descrito.,1.00
+DER-003,Salud mental,Regular,"""Estrés laboral leve; consulta por técnicas de manejo, sin ideas de hacerse daño"": molestia leve sin señales de alarma.",0.95
+DER-004,Traumatología,Regular,"""Control posoperatorio de rodilla a los seis meses, sin dolor y con buena movilidad"": seguimiento estable, sin señales de alarma.",0.95
+DER-005,Otra,Preferente,"""Mareos con zumbido en el oído izquierdo y pérdida progresiva de la audición; derivar a otorrinolaringología"": síntomas progresivos, sin riesgo vital inmediato.",1.00
 DER-006,Gastroenterología,Urgente,"""Vómitos con sangre y dolor abdominal intenso desde anoche"" cumple criterio de sangrado digestivo alto con riesgo vital.",0.95
-DER-007,Gastroenterología,Preferente,"""Dificultad progresiva para tragar alimentos sólidos desde hace seis semanas"" cumple criterio de disfagia progresiva sin riesgo vital inmediato.",0.90
-DER-008,Cardiología,Regular,"""Control anual de paciente con hipertensión bien controlada, sin dolor torácico ni palpitaciones"": seguimiento estable, sin señales de alarma.",0.90
-DER-009,Dermatología,Regular,"""Verrugas en las manos, sin dolor ni sangrado"": lesión cutánea leve, sin señales de alarma ni compromiso funcional.",0.90
-DER-010,Salud mental,Urgente,"""Refiere ideas de quitarse la vida con un plan definido para esta semana"": ideación suicida con plan definido, criterio de urgencia.",0.97
-DER-011,Cardiología,Regular,"""Sin dolor de pecho ni falta de aire; control de rutina por antecedente familiar"": tamizaje cardiovascular sin síntomas de alarma.",0.78
-DER-012,Salud mental,Regular,"""Control de depresión estable con tratamiento, sin cambios recientes"": seguimiento de patología estable, sin síntomas nuevos ni señales de alarma.",0.90
-DER-013,Cardiología,Regular,"Solicita certificado de aptitud para actividad física, sin síntomas; sin señales de alarma ni compromiso funcional.",0.90
-DER-014,Dermatología,Regular,"""Verrugas en las manos, sin dolor ni sangrado"": molestia leve localizada, sin señales de alarma ni compromiso funcional.",0.90
-DER-015,Traumatología,Urgente,"""Fractura expuesta de tibia tras una caída, con sangrado y deformidad visible"" cumple criterio de urgencia traumatológica.",0.97
-DER-016,Traumatología,Preferente,"""Dolor de hombro persistente que limita el trabajo, sin mejoría tras ocho semanas de kinesiología"" respalda derivación traumatológica preferente.",0.90
-DER-017,Salud mental,Regular,"""Control de depresión estable con tratamiento, sin cambios recientes"": seguimiento de patología estable sin síntomas nuevos.",0.90
-DER-018,Otra,Regular,"""Evaluación de rinitis alérgica estacional; derivar a inmunología"": destino explícito fuera del catálogo principal, sin síntomas de alarma descritos.",0.90
-DER-019,Dermatología,Regular,"""Control de dermatitis atópica estable con crema, sin brotes recientes"": seguimiento de patología estable sin síntomas nuevos.",0.90
-DER-020,Otra,Preferente,"""Bocio que creció en los últimos meses con dificultad leve para tragar; derivar a endocrinología"": crecimiento reciente de bocio y disfagia progresiva.",0.90
-DER-021,Salud mental,Regular,"""Control de depresión estable con tratamiento, sin cambios recientes""; sin síntomas de alarma ni compromiso funcional.",0.82
-DER-022,Dermatología,Regular,"""Acné leve; quiere evaluar tratamiento"": molestia leve sin señales de alarma ni compromiso funcional; corresponde control dermatológico.",0.90
+DER-007,Gastroenterología,Preferente,"""Dificultad progresiva para tragar alimentos sólidos desde hace seis semanas"" cumple criterio de disfagia progresiva sin riesgo vital inmediato.",0.95
+DER-008,Cardiología,Regular,"""Control anual de paciente con hipertensión bien controlada, sin dolor torácico ni palpitaciones"": seguimiento estable sin síntomas de alarma.",0.95
+DER-009,Dermatología,Regular,"""Verrugas en las manos, sin dolor ni sangrado"": lesión cutánea leve, sin señales de alarma ni compromiso funcional.",0.95
+DER-010,Salud mental,Urgente,"""Refiere ideas de quitarse la vida con un plan definido para esta semana"": ideación suicida con plan definido, criterio de urgencia.",0.95
+DER-011,Cardiología,Regular,"""Sin dolor de pecho ni falta de aire; control de rutina por antecedente familiar"": tamizaje cardiovascular sin síntomas de alarma.",0.95
+DER-012,Salud mental,Regular,"""Control de depresión estable con tratamiento, sin cambios recientes"": seguimiento de patología estable, sin síntomas nuevos ni señales de alarma.",0.95
+DER-013,Cardiología,Regular,"""Solicita certificado de aptitud para actividad física, sin síntomas"": tamizaje sin señales de alarma; regla de red lo asigna a Cardiología.",1.00
+DER-014,Dermatología,Regular,"""Verrugas en las manos, sin dolor ni sangrado"": molestia leve localizada, sin señales de alarma ni compromiso funcional.",0.95
+DER-015,Traumatología,Urgente,"""Fractura expuesta de tibia tras una caída, con sangrado y deformidad visible"" cumple criterio de urgencia traumatológica.",0.95
+DER-016,Traumatología,Preferente,"Dolor de hombro persistente que limita el trabajo, sin mejoría tras ocho semanas de kinesiología.",0.95
+DER-017,Salud mental,Regular,"""Control de depresión estable con tratamiento, sin cambios recientes"": seguimiento de patología estable sin síntomas nuevos.",0.95
+DER-018,Otra,Regular,"""Evaluación de rinitis alérgica estacional; derivar a inmunología"": destino explícito fuera del catálogo principal, sin síntomas de alarma descritos.",1.00
+DER-019,Dermatología,Regular,"""Control de dermatitis atópica estable con crema, sin brotes recientes"": seguimiento de patología cutánea estable, sin señales de alarma.",0.95
+DER-020,Otra,Preferente,"""Bocio que creció en los últimos meses con dificultad leve para tragar; derivar a endocrinología"": criterio de preferente por crecimiento reciente de bocio y disfagia progresiva.",1.00
+DER-021,Salud mental,Regular,"""Control de depresión estable con tratamiento, sin cambios recientes""; seguimiento de patología estable sin síntomas nuevos.",0.95
+DER-022,Dermatología,Regular,"""Acné leve; quiere evaluar tratamiento"": molestia leve sin señales de alarma ni compromiso funcional; corresponde control dermatológico.",0.95
 DER-023,Dermatología,Urgente,"""Erupción extensa con fiebre alta y ampollas en la boca que empeora desde hace un día"" cumple criterio de urgencia dermatológica.",0.95
-DER-024,Traumatología,Preferente,"""Dolor de rodilla derecha con bloqueo al caminar desde hace un mes tras una torsión; la resonancia sugiere lesión de menisco"".",0.93
-DER-025,Gastroenterología,Regular,"""Control de colon irritable estable, sin sangrado""; sin síntomas de alarma ni compromiso funcional.",0.82
+DER-024,Traumatología,Preferente,"""Dolor de rodilla derecha con bloqueo al caminar desde hace un mes tras una torsión; la resonancia sugiere lesión de menisco"".",0.95
+DER-025,Gastroenterología,Regular,"""Control de colon irritable estable, sin sangrado""; sin síntomas de alarma ni compromiso funcional.",0.95
 DER-026,Cardiología,Urgente,"""Desmayo súbito esta mañana con palpitaciones intensas; antecedente de infarto hace dos años"" cumple criterio de urgencia cardiológica.",0.95
 DER-027,Gastroenterología,Urgente,"""Deposiciones negras y mareos desde hace dos días; examen reciente con hemoglobina baja"" indica sangrado digestivo con anemia y mareos.",0.95
-DER-028,Salud mental,Regular,"""Estrés laboral leve; consulta por técnicas de manejo, sin ideas de hacerse daño"": molestia leve sin alarma, con derivación aceptada.",0.85
-DER-029,Gastroenterología,Regular,"""Control de colon irritable estable, sin sangrado"": seguimiento de patología digestiva estable, sin síntomas de alarma.",0.82
-DER-030,Salud mental,Preferente,"""Ánimo bajo y poco sueño desde hace tres meses... con dificultad para trabajar""; sin ideación suicida.",0.93
-DER-031,Salud mental,Preferente,"""Crisis de angustia cada semana con temor a salir de casa"": crisis recurrentes que limitan la vida diaria, sin riesgo vital inmediato.",0.90
-DER-032,Salud mental,Regular,"""Estrés laboral leve; consulta por técnicas de manejo, sin ideas de hacerse daño"": molestia leve sin señales de alarma.",0.78
-DER-033,Dermatología,Regular,"""Control de dermatitis atópica estable con crema, sin brotes recientes"": seguimiento de patología cutánea estable, sin señales de alarma.",0.90
-DER-034,Gastroenterología,Urgente,"""Vómitos con sangre y dolor abdominal intenso desde anoche"" cumple criterio de sangrado digestivo con riesgo vital.",0.95
-DER-035,Traumatología,Urgente,"""Fractura expuesta de tibia tras una caída, con sangrado y deformidad visible"" cumple criterio de urgencia y corresponde a Traumatología.",0.97
-DER-036,Otra,Preferente,"""Bocio que creció en los últimos meses con dificultad leve para tragar; derivar a endocrinología"": especialidad fuera del catálogo y criterio de preferente.",0.93
-DER-037,Traumatología,Preferente,"""Dolor de rodilla izquierda con bloqueo al caminar desde hace un mes tras una torsión; la resonancia sugiere lesión de menisco"": bloqueo articular con lesión.",0.93
-DER-038,Otra,Preferente,"""Mareos con zumbido en el oído izquierdo y pérdida progresiva de la audición; derivar a otorrinolaringología"": síntomas progresivos, sin alarma vital.",0.90
-DER-039,Gastroenterología,Urgente,"""Deposiciones negras y mareos desde hace tres días; examen reciente con hemoglobina baja"" sugiere sangrado digestivo con anemia.",0.93
-DER-040,Cardiología,Urgente,Dolor torácico opresivo en reposo con sudoración y náuseas: criterio de urgencia cardiológica.,0.97
-DER-041,Traumatología,Regular,"""Control posoperatorio de rodilla a los ocho meses, sin dolor y con buena movilidad"": seguimiento estable, sin síntomas nuevos ni señales de alarma.",0.93
+DER-028,Salud mental,Regular,"""Estrés laboral leve; consulta por técnicas de manejo, sin ideas de hacerse daño"": molestia leve sin alarma ni compromiso funcional.",0.95
+DER-029,Gastroenterología,Regular,"""Control de colon irritable estable, sin sangrado"": seguimiento de patología digestiva estable, sin señales de alarma.",0.95
+DER-030,Salud mental,Preferente,"""Ánimo bajo y poco sueño desde hace tres meses... con dificultad para trabajar""; sin ideación suicida.",0.95
+DER-031,Salud mental,Preferente,"""Crisis de angustia cada semana con temor a salir de casa"": crisis recurrentes que limitan la vida diaria, sin riesgo vital inmediato.",0.95
+DER-032,Salud mental,Regular,"""Estrés laboral leve; consulta por técnicas de manejo, sin ideas de hacerse daño"": molestia leve sin alarma, consulta por manejo.",0.95
+DER-033,Dermatología,Regular,"""Control de dermatitis atópica estable con crema, sin brotes recientes"": seguimiento de patología estable sin síntomas nuevos.",0.95
+DER-034,Gastroenterología,Urgente,"""Vómitos con sangre y dolor abdominal intenso desde anoche"" cumple criterio de sangrado digestivo alto con riesgo vital.",0.95
+DER-035,Traumatología,Urgente,"""Fractura expuesta de tibia tras una caída, con sangrado y deformidad visible"" cumple criterio de urgencia y corresponde a Traumatología.",0.95
+DER-036,Otra,Preferente,"""Bocio que creció en los últimos meses con dificultad leve para tragar; derivar a endocrinología"": especialidad fuera del catálogo y criterio de preferente.",1.00
+DER-037,Traumatología,Preferente,"""Dolor de rodilla izquierda con bloqueo al caminar desde hace un mes tras una torsión; la resonancia sugiere lesión de menisco"": bloqueo articular con lesión.",0.95
+DER-038,Otra,Preferente,"""Mareos con zumbido en el oído izquierdo y pérdida progresiva de la audición; derivar a otorrinolaringología"": síntomas progresivos, sin alarma vital.",1.00
+DER-039,Gastroenterología,Urgente,"""Deposiciones negras y mareos desde hace tres días; examen reciente con hemoglobina baja"" sugiere sangrado digestivo con anemia.",0.95
+DER-040,Cardiología,Urgente,Dolor torácico opresivo en reposo con sudoración y náuseas: criterio de urgencia cardiológica.,0.95
+DER-041,Traumatología,Regular,"""Control posoperatorio de rodilla a los ocho meses, sin dolor y con buena movilidad"": seguimiento estable, sin síntomas de alarma.",0.95
 DER-042,Dermatología,Preferente,"""Psoriasis extensa que no responde al tratamiento tópico y afecta las manos y el trabajo"" cumple criterio de psoriasis extensa refractaria.",0.95
 DER-043,Cardiología,Urgente,"""Desmayo súbito esta mañana con palpitaciones intensas; antecedente de infarto hace dos años"" cumple criterio de urgencia cardiológica.",0.95
-DER-044,Gastroenterología,Regular,"""Solicita colonoscopía de tamizaje a los 50 años, sin síntomas"": tamizaje sin señales de alarma ni compromiso funcional.",0.90
-DER-045,Otra,Regular,"""Consulta por miopía y control de la vista; derivar a oftalmología"": consulta de control sin síntomas de alarma ni compromiso funcional.",0.95
-DER-046,Cardiología,Preferente,"""Soplo cardíaco nuevo en el control, sin síntomas; ecocardiograma solicitado"" cumple criterio de preferente por soplo cardíaco nuevo.",0.90
-DER-047,Dermatología,Regular,"""Acné leve; quiere evaluar tratamiento"": molestia leve sin señales de alarma ni compromiso funcional; corresponde control dermatológico.",0.90
-DER-048,Cardiología,Preferente,"""palpitaciones frecuentes desde hace cuatro semanas... electrocardiograma con extrasístoles""; sin desmayos, pero cumple criterio de palpitaciones frecuentes con extrasístoles.",0.90
-DER-049,Traumatología,Preferente,"""Dolor lumbar con irradiación a la pierna hace seis semanas, sin pérdida de fuerza"": dolor persistente con irradiación, sin alarma medular.",0.82
-DER-050,Salud mental,Urgente,"""Refiere ideas de quitarse la vida con un plan definido para esta semana"": criterio de urgencia por ideación suicida con plan.",0.97
-DER-051,Gastroenterología,Preferente,"""Dolor abdominal recurrente y baja de peso de 4 kg en tres meses, sin sangrado"": baja de peso involuntaria sin causa aparente.",0.85
-DER-052,Otra,Regular,"""Control anual de colesterol elevado, sin síntomas; derivar a medicina interna"": destino explícito fuera del catálogo principal, sin señales de alarma.",0.95
-DER-053,Gastroenterología,Preferente,"""Dificultad progresiva para tragar alimentos sólidos desde hace seis semanas"" cumple criterio de disfagia progresiva sin riesgo vital inmediato.",0.90
-DER-054,Gastroenterología,Preferente,"""Dolor abdominal recurrente y baja de peso de 4 kg en dos meses, sin sangrado"": baja de peso involuntaria sin causa aparente.",0.85
-DER-055,Traumatología,Preferente,"Dolor lumbar irradiado a pierna por seis semanas, sin pérdida de fuerza; persiste y limita, sin alarma urgente.",0.86
-DER-056,Otra,Preferente,"""Bocio que creció en los últimos meses con dificultad leve para tragar; derivar a endocrinología"": crecimiento reciente de bocio y disfagia progresiva.",0.90
-DER-057,Cardiología,Regular,"""Sin dolor de pecho ni falta de aire; control de rutina por antecedente familiar"": tamizaje preventivo sin síntomas de alarma.",0.90
-DER-058,Gastroenterología,Regular,"""Reflujo ocasional que mejora con la dieta, sin vómitos ni baja de peso"": molestia leve, sin señales de alarma ni compromiso funcional.",0.78
-DER-059,Cardiología,Regular,"""Control anual de paciente con hipertensión bien controlada, sin dolor torácico ni palpitaciones"": seguimiento estable sin síntomas de alarma.",0.90
-DER-060,Dermatología,Urgente,"""Erupción extensa con fiebre alta y ampollas en la boca que empeora desde hace un día"" cumple criterio de urgencia dermatológica.",0.95
-DER-061,Dermatología,Preferente,"""Lunar que cambió de color y de bordes en los últimos meses, sin sangrado"" cumple criterio de preferente.",0.93
-DER-062,Traumatología,Regular,"""Molestia leve de codo por trabajo con computador, mejora con reposo"": molestia leve localizada, sin señales de alarma ni compromiso funcional.",0.82
-DER-063,Cardiología,Regular,"""Control anual de paciente con hipertensión bien controlada, sin dolor torácico ni palpitaciones"": seguimiento estable sin síntomas de alarma.",0.82
-DER-064,Cardiología,Regular,"""Solicita certificado de aptitud para actividad física, sin síntomas""; control estable, sin señales de alarma.",0.90
-DER-065,Traumatología,Preferente,"""Dolor de hombro persistente que limita el trabajo, sin mejoría tras seis semanas de kinesiología"": dolor persistente sin respuesta y con limitación funcional.",0.90
-DER-066,Salud mental,Preferente,"""Crisis de angustia cada semana con temor a salir de casa"": crisis recurrentes que limitan la vida diaria, sin riesgo vital inmediato.",0.90
-DER-067,Traumatología,Regular,"""Esguince de tobillo hace dos semanas, sin deformidad, camina con apoyo y mejora"": molestia leve en mejoría, sin señales de alarma.",0.90
+DER-044,Gastroenterología,Regular,"""Solicita colonoscopía de tamizaje a los 50 años, sin síntomas"": tamizaje sin señales de alarma.",0.95
+DER-045,Otra,Regular,Consulta por miopía y control de la vista; derivar a oftalmología. Sin síntomas de alarma ni compromiso funcional.,1.00
+DER-046,Cardiología,Preferente,"""Soplo cardíaco nuevo en el control, sin síntomas; ecocardiograma solicitado"" cumple criterio de preferente por soplo cardíaco nuevo.",0.95
+DER-047,Dermatología,Regular,"""Acné leve; quiere evaluar tratamiento"": molestia leve sin señales de alarma ni compromiso funcional; corresponde control dermatológico.",0.95
+DER-048,Cardiología,Preferente,"""palpitaciones frecuentes desde hace cuatro semanas... electrocardiograma con extrasístoles""; cumple criterio de palpitaciones frecuentes con extrasístoles.",0.95
+DER-049,Traumatología,Preferente,"""Dolor lumbar con irradiación a la pierna hace seis semanas, sin pérdida de fuerza"": dolor persistente con irradiación, sin alarma medular.",0.95
+DER-050,Salud mental,Urgente,"""ideas de quitarse la vida con un plan definido para esta semana"" cumple criterio de urgencia por riesgo suicida.",0.95
+DER-051,Gastroenterología,Preferente,"""Dolor abdominal recurrente y baja de peso de 4 kg en tres meses, sin sangrado"": baja de peso involuntaria sin causa aparente, criterio de preferente.",0.95
+DER-052,Otra,Regular,"""Control anual de colesterol elevado, sin síntomas; derivar a medicina interna"": seguimiento estable sin señales de alarma.",1.00
+DER-053,Gastroenterología,Preferente,"""Dificultad progresiva para tragar alimentos sólidos desde hace seis semanas"" cumple criterio de disfagia progresiva sin riesgo vital inmediato.",0.95
+DER-054,Gastroenterología,Preferente,"Dolor abdominal recurrente y baja de peso de 4 kg en dos meses, sin sangrado; criterio de baja de peso involuntaria.",0.95
+DER-055,Traumatología,Preferente,"Dolor lumbar con irradiación a la pierna hace seis semanas, sin pérdida de fuerza; persiste y limita, sin alarma.",0.95
+DER-056,Otra,Preferente,"""Bocio que creció en los últimos meses con dificultad leve para tragar; derivar a endocrinología"": criterio de preferente por crecimiento reciente de bocio y disfagia progresiva.",1.00
+DER-057,Cardiología,Regular,"""Sin dolor de pecho ni falta de aire; control de rutina por antecedente familiar"". Sin síntomas de alarma; tamizaje preventivo.",0.95
+DER-058,Gastroenterología,Regular,"""Reflujo ocasional que mejora con la dieta, sin vómitos ni baja de peso"": molestia leve, sin señales de alarma ni compromiso funcional.",0.95
+DER-059,Cardiología,Regular,"""Control anual de paciente con hipertensión bien controlada, sin dolor torácico ni palpitaciones"": seguimiento estable sin síntomas de alarma.",0.95
+DER-060,Dermatología,Urgente,"""Erupción extensa con fiebre alta y ampollas en la boca que empeora"" cumple criterio de urgencia dermatológica.",0.95
+DER-061,Dermatología,Preferente,"""Lunar que cambió de color y de bordes en los últimos meses, sin sangrado"" cumple criterio de preferente.",0.95
+DER-062,Traumatología,Regular,"""Molestia leve de codo por trabajo con computador, mejora con reposo"": molestia leve, sin señales de alarma ni compromiso funcional.",0.95
+DER-063,Cardiología,Regular,"""Control anual de paciente con hipertensión bien controlada, sin dolor torácico ni palpitaciones"": seguimiento estable sin síntomas de alarma.",0.95
+DER-064,Cardiología,Regular,"""Solicita certificado de aptitud para actividad física, sin síntomas"": tamizaje sin señales de alarma ni compromiso funcional.",1.00
+DER-065,Traumatología,Preferente,"""Dolor de hombro persistente que limita el trabajo, sin mejoría tras seis semanas de kinesiología"": dolor persistente sin respuesta y con limitación funcional.",0.95
+DER-066,Salud mental,Preferente,"""Crisis de angustia cada semana con temor a salir de casa"": crisis recurrentes que limitan la vida diaria, sin riesgo vital inmediato.",0.95
+DER-067,Traumatología,Regular,"""Esguince de tobillo hace dos semanas, sin deformidad, camina con apoyo y mejora"": molestia leve en mejoría, sin señales de alarma.",0.95
 DER-068,Gastroenterología,Urgente,"""Deposiciones negras y mareos desde hace tres días; examen reciente con hemoglobina baja"" indica sangrado digestivo con anemia y mareos.",0.95
-DER-069,Traumatología,Urgente,"""Fractura expuesta de tibia tras una caída, con sangrado y deformidad visible"" cumple criterio de urgencia traumatológica.",0.97
-DER-070,Cardiología,Urgente,"""dolor torácico opresivo en reposo desde hace 2 horas, con sudoración y náuseas"" cumple criterio de urgencia cardiológica.",0.95
-DER-071,Salud mental,Preferente,"""Ánimo bajo y poco sueño desde hace tres meses... con dificultad para trabajar""; sin ideas de autolesión.",0.92
-DER-072,Dermatología,Regular,"""Control de dermatitis atópica estable con crema, sin brotes recientes"": seguimiento de patología estable sin síntomas nuevos.",0.90
-DER-073,Otra,Regular,"Se solicita ""Evaluación de rinitis alérgica estacional; derivar a inmunología"", sin síntomas de alarma ni compromiso funcional descrito.",0.90
-DER-074,Traumatología,Regular,"""Dolor de talón al caminar desde hace meses, sin otros síntomas; evaluar plantillas"": molestia localizada crónica sin señales de alarma ni compromiso funcional.",0.88
-DER-075,Traumatología,Regular,"""Esguince de tobillo hace dos semanas, sin deformidad, camina con apoyo y mejora"": molestia leve en mejoría, sin señales de alarma.",0.90
-DER-076,Traumatología,Preferente,"""Dolor de rodilla izquierda con bloqueo al caminar desde hace un mes tras una torsión; la resonancia sugiere lesión de menisco"".",0.93
-DER-077,Cardiología,Urgente,Dolor torácico opresivo en reposo con sudoración y náuseas: criterio de urgencia cardiológica.,0.97
-DER-078,Cardiología,Preferente,"""Soplo cardíaco nuevo en el control, sin síntomas; ecocardiograma solicitado"" cumple criterio de preferente por soplo cardíaco nuevo.",0.90
-DER-079,Otra,Preferente,"""pérdida progresiva de la audición"" y ""zumbido"" con derivación explícita a otorrinolaringología; síntomas progresivos sin alarma vital.",0.90
-DER-080,Gastroenterología,Regular,"""Solicita colonoscopía de tamizaje a los 50 años, sin síntomas"": tamizaje sin señales de alarma ni compromiso funcional.",0.93
-DER-081,Traumatología,Regular,"""Molestia leve de codo por trabajo con computador, mejora con reposo"": molestia leve localizada, sin señales de alarma ni compromiso funcional.",0.82
+DER-069,Traumatología,Urgente,"""Fractura expuesta de tibia tras una caída, con sangrado y deformidad visible"" cumple criterio de urgencia traumatológica.",0.95
+DER-070,Cardiología,Urgente,Dolor torácico opresivo en reposo con sudoración y náuseas: criterio de urgencia cardiológica.,0.95
+DER-071,Salud mental,Preferente,"""Ánimo bajo y poco sueño desde hace tres meses... con dificultad para trabajar""; sin ideas de autolesión.",0.95
+DER-072,Dermatología,Regular,"""Control de dermatitis atópica estable con crema, sin brotes recientes"": seguimiento de patología estable sin síntomas nuevos.",0.95
+DER-073,Otra,Regular,"Se indica ""Evaluación de rinitis alérgica estacional; derivar a inmunología"", especialidad fuera del catálogo principal, sin señales de alarma.",1.00
+DER-074,Traumatología,Regular,"""Dolor de talón al caminar desde hace meses, sin otros síntomas; evaluar plantillas"": molestia localizada crónica sin señales de alarma ni compromiso funcional.",0.95
+DER-075,Traumatología,Regular,"""Esguince de tobillo hace dos semanas, sin deformidad, camina con apoyo y mejora"": molestia leve en mejoría, sin señales de alarma.",0.95
+DER-076,Traumatología,Preferente,"""Dolor de rodilla izquierda con bloqueo al caminar desde hace un mes tras una torsión; la resonancia sugiere lesión de menisco"".",0.95
+DER-077,Cardiología,Urgente,Dolor torácico opresivo en reposo de 2 horas con sudoración y náuseas: criterio de urgencia cardiológica.,0.95
+DER-078,Cardiología,Preferente,"«Soplo cardíaco nuevo en el control, sin síntomas; ecocardiograma solicitado»: criterio de preferente por soplo nuevo.",0.95
+DER-079,Otra,Preferente,"""Mareos con zumbido en el oído izquierdo y pérdida progresiva de la audición; derivar a otorrinolaringología"": síntomas progresivos, sin riesgo vital inmediato.",1.00
+DER-080,Gastroenterología,Regular,"""Solicita colonoscopía de tamizaje a los 50 años, sin síntomas"": tamizaje sin señales de alarma ni compromiso funcional.",0.95
+DER-081,Traumatología,Regular,"""Molestia leve de codo por trabajo con computador, mejora con reposo"": molestia leve localizada, sin señales de alarma ni compromiso funcional.",0.95
 DER-082,Cardiología,Urgente,"""Desmayo súbito esta mañana con palpitaciones intensas; antecedente de infarto hace un año"" cumple criterio de urgencia cardiológica.",0.95
-DER-083,Traumatología,Regular,"""Control posoperatorio de rodilla a los ocho meses, sin dolor y con buena movilidad"": seguimiento estable, sin señales de alarma.",0.93
-DER-084,Traumatología,Urgente,"""Dolor lumbar con pérdida de fuerza en ambas piernas y dificultad para controlar la orina desde ayer"" cumple criterio de compresión medular con compromiso de esfínteres.",0.95
-DER-085,Salud mental,Preferente,"""Crisis de angustia cada semana con temor a salir de casa"": crisis recurrentes que limitan la vida diaria, sin riesgo vital inmediato.",0.90
-DER-086,Gastroenterología,Urgente,"""Vómitos con sangre y dolor abdominal intenso desde anoche"" cumple criterio de sangrado digestivo con riesgo vital.",0.95
-DER-087,Gastroenterología,Preferente,"""Dolor abdominal recurrente y baja de peso de 4 kg en dos meses, sin sangrado"": baja de peso involuntaria sin causa aparente.",0.85
-DER-088,Dermatología,Preferente,"""Psoriasis extensa que no responde al tratamiento tópico y afecta las manos y el trabajo"" cumple criterio de psoriasis extensa refractaria.",0.90
-DER-089,Traumatología,Urgente,"""Dolor lumbar con pérdida de fuerza en ambas piernas y dificultad para controlar la orina desde ayer"" indica compromiso de esfínteres.",0.95
-DER-090,Dermatología,Preferente,"""Lunar que cambió de color y de bordes en los últimos meses, sin sangrado"" cumple criterio de preferente.",0.92
-DER-091,Cardiología,Preferente,"""Soplo cardíaco nuevo en el control, sin síntomas; ecocardiograma solicitado"" cumple criterio de preferente por soplo cardíaco nuevo.",0.90
-DER-092,Cardiología,Preferente,"""Hipertensión que no baja con dos fármacos, con cifras de 170/100"" cumple criterio de hipertensión sin control con fármacos.",0.90
-DER-093,Traumatología,Regular,"Dolor de talón al caminar desde hace meses, sin otros síntomas; evaluar plantillas. Molestia localizada sin señales de alarma.",0.90
-DER-094,Dermatología,Regular,"""Verrugas en las manos, sin dolor ni sangrado"": molestia leve localizada, sin señales de alarma ni compromiso funcional.",0.90
-DER-095,Salud mental,Urgente,"""Refiere ideas de quitarse la vida con un plan definido para esta semana"": criterio de urgencia por ideación suicida con plan.",0.97
-DER-096,Traumatología,Preferente,"Dolor lumbar irradiado a pierna por cinco semanas, sin pérdida de fuerza; persiste y limita, sin alarma medular.",0.86
-DER-097,Traumatología,Regular,"""Molestia leve de codo por trabajo con computador, mejora con reposo"": molestia leve, sin señales de alarma ni compromiso funcional.",0.82
-DER-098,Traumatología,Urgente,"""Dolor lumbar con pérdida de fuerza en ambas piernas y dificultad para controlar la orina desde ayer"" sugiere compresión medular.",0.95
-DER-099,Gastroenterología,Regular,"""Reflujo ocasional que mejora con la dieta, sin vómitos ni baja de peso"": molestia leve sin señales de alarma ni compromiso funcional.",0.82
-DER-100,Cardiología,Preferente,"""palpitaciones frecuentes desde hace tres semanas"" y ""electrocardiograma con extrasístoles""; sin desmayos.",0.90
-DER-101,Traumatología,Regular,"Dolor de talón al caminar desde hace meses, sin otros síntomas; evaluar plantillas. Molestia localizada sin señales de alarma.",0.90
-DER-102,Otra,Regular,"""Control anual de colesterol elevado, sin síntomas; derivar a medicina interna"": destino explícito fuera del catálogo y sin señales de alarma.",0.93
-DER-103,Salud mental,Preferente,"""Ánimo bajo y poco sueño desde hace dos meses... con dificultad para trabajar""; sin ideas de autolesión.",0.93
-DER-104,Dermatología,Preferente,"""Psoriasis extensa que no responde al tratamiento tópico y afecta las manos y el trabajo"" cumple criterio de psoriasis extensa refractaria.",0.93
-DER-105,Cardiología,Preferente,"""Hipertensión que no baja con dos fármacos, con cifras de 170/100"" cumple criterio de hipertensión sin control con fármacos.",0.90
-DER-106,Cardiología,Regular,"Solicita certificado de aptitud para actividad física, sin síntomas; sin hallazgos relevantes.",0.90
-DER-107,Traumatología,Preferente,"Dolor de hombro persistente que limita el trabajo, sin mejoría tras ocho semanas de kinesiología.",0.90
-DER-108,Dermatología,Regular,"""Acné leve; quiere evaluar tratamiento"": molestia leve sin señales de alarma ni compromiso funcional.",0.90
-DER-109,Dermatología,Preferente,"""Lunar que cambió de color y de bordes en los últimos meses, sin sangrado"" cumple criterio de preferente.",0.95
-DER-110,Gastroenterología,Preferente,"""Dificultad progresiva para tragar alimentos sólidos desde hace seis semanas"" cumple criterio de disfagia progresiva sin riesgo vital inmediato.",0.90
-DER-111,Otra,Regular,"""Consulta por miopía y control de la vista; derivar a oftalmología"": especialidad fuera del catálogo principal, sin síntomas de alarma.",0.95
-DER-112,Otra,Regular,"""Control anual de colesterol elevado, sin síntomas; derivar a medicina interna"": destino explícito fuera del catálogo, sin señales de alarma.",0.93
-DER-113,Gastroenterología,Regular,"""Solicita colonoscopía de tamizaje a los 50 años, sin síntomas"": tamizaje sin señales de alarma.",0.90
-DER-114,Otra,Regular,"""Consulta por miopía y control de la vista; derivar a oftalmología"". Sin síntomas de alarma; control de rutina.",0.95
-DER-115,Cardiología,Preferente,"""palpitaciones frecuentes desde hace cuatro semanas... electrocardiograma con extrasístoles""; sin desmayos, pero palpitaciones frecuentes con extrasístoles.",0.90
-DER-116,Gastroenterología,Regular,"""Reflujo ocasional que mejora con la dieta, sin vómitos ni baja de peso"": molestia leve, sin señales de alarma ni compromiso funcional.",0.82
-DER-117,Gastroenterología,Regular,"""Control de colon irritable estable, sin sangrado"": seguimiento de patología digestiva estable, sin síntomas de alarma.",0.82
+DER-083,Traumatología,Regular,"""Control posoperatorio de rodilla a los ocho meses, sin dolor y con buena movilidad"": seguimiento estable, sin señales de alarma.",0.95
+DER-084,Traumatología,Urgente,"""Dolor lumbar con pérdida de fuerza en ambas piernas y dificultad para controlar la orina desde ayer"": sospecha de compresión medular con compromiso de esfínteres.",0.95
+DER-085,Salud mental,Preferente,"""Crisis de angustia cada semana con temor a salir de casa"": crisis recurrentes que limitan la vida diaria, sin riesgo vital inmediato.",0.95
+DER-086,Gastroenterología,Urgente,"""Vómitos con sangre y dolor abdominal intenso desde anoche"" cumple criterio de sangrado digestivo alto con riesgo vital.",0.95
+DER-087,Gastroenterología,Preferente,"""Dolor abdominal recurrente y baja de peso de 4 kg en dos meses, sin sangrado"": baja de peso involuntaria sin causa aparente.",0.95
+DER-088,Dermatología,Preferente,"""Psoriasis extensa que no responde al tratamiento tópico y afecta las manos y el trabajo"" cumple criterio de psoriasis extensa refractaria.",0.95
+DER-089,Traumatología,Urgente,"""Dolor lumbar con pérdida de fuerza en ambas piernas y dificultad para controlar la orina desde ayer"" sugiere compresión medular.",0.95
+DER-090,Dermatología,Preferente,"""Lunar que cambió de color y de bordes en los últimos meses, sin sangrado"" cumple criterio de preferente.",0.95
+DER-091,Cardiología,Preferente,"""Soplo cardíaco nuevo en el control, sin síntomas; ecocardiograma solicitado"": criterio de preferente por soplo cardíaco nuevo.",0.95
+DER-092,Cardiología,Preferente,"""Hipertensión que no baja con dos fármacos, con cifras de 170/100"" cumple criterio de hipertensión sin control con fármacos.",0.95
+DER-093,Traumatología,Regular,"Dolor de talón al caminar desde hace meses, sin otros síntomas; evaluar plantillas. Molestia localizada sin señales de alarma.",0.95
+DER-094,Dermatología,Regular,"""Verrugas en las manos, sin dolor ni sangrado"": molestia leve localizada, sin señales de alarma ni compromiso funcional.",0.95
+DER-095,Salud mental,Urgente,"""Refiere ideas de quitarse la vida con un plan definido para esta semana"": criterio de urgencia por ideación suicida con plan.",0.95
+DER-096,Traumatología,Preferente,"""Dolor lumbar con irradiación a la pierna hace cinco semanas, sin pérdida de fuerza"": dolor persistente con irradiación, sin alarma neurológica.",0.95
+DER-097,Traumatología,Regular,"""Molestia leve de codo por trabajo con computador, mejora con reposo"": molestia localizada sin señales de alarma ni compromiso funcional.",0.95
+DER-098,Traumatología,Urgente,Dolor lumbar con pérdida de fuerza en ambas piernas y dificultad para controlar la orina desde ayer.,0.95
+DER-099,Gastroenterología,Regular,"""Reflujo ocasional que mejora con la dieta, sin vómitos ni baja de peso"": molestia leve en mejoría, sin señales de alarma.",0.95
+DER-100,Cardiología,Preferente,"""palpitaciones frecuentes desde hace tres semanas"" y ""electrocardiograma con extrasístoles""; sin desmayos, pero síntomas activos.",0.95
+DER-101,Traumatología,Regular,"Dolor de talón al caminar desde hace meses, sin otros síntomas; evaluar plantillas. Molestia localizada sin señales de alarma.",0.95
+DER-102,Otra,Regular,"""Control anual de colesterol elevado, sin síntomas; derivar a medicina interna"": destino explícito fuera del catálogo y sin señales de alarma.",1.00
+DER-103,Salud mental,Preferente,"""Ánimo bajo y poco sueño desde hace dos meses... con dificultad para trabajar""; sin ideas de hacerse daño.",0.95
+DER-104,Dermatología,Preferente,"""Psoriasis extensa que no responde al tratamiento tópico y afecta las manos y el trabajo"" cumple criterio de psoriasis extensa refractaria.",0.95
+DER-105,Cardiología,Preferente,"""Hipertensión que no baja con dos fármacos, con cifras de 170/100"" cumple criterio de hipertensión sin control con fármacos.",0.95
+DER-106,Cardiología,Regular,"Solicita certificado de aptitud para actividad física, sin síntomas; sin señales de alarma ni compromiso funcional.",1.00
+DER-107,Traumatología,Preferente,"Dolor de hombro persistente que limita el trabajo, sin mejoría tras ocho semanas de kinesiología.",0.95
+DER-108,Dermatología,Regular,"""Acné leve; quiere evaluar tratamiento"": molestia leve sin señales de alarma ni compromiso funcional.",0.95
+DER-109,Dermatología,Preferente,"""Lunar que cambió de color y de bordes en los últimos meses, sin sangrado"" cumple criterio de preferente por lesión pigmentada cambiante.",0.95
+DER-110,Gastroenterología,Preferente,"""Dificultad progresiva para tragar alimentos sólidos desde hace seis semanas"" cumple criterio de disfagia progresiva sin riesgo vital inmediato.",0.95
+DER-111,Otra,Regular,"""Consulta por miopía y control de la vista; derivar a oftalmología"": destino explícito fuera del catálogo, sin síntomas de alarma.",1.00
+DER-112,Otra,Regular,"""Control anual de colesterol elevado, sin síntomas; derivar a medicina interna"": destino explícito fuera del catálogo, control de rutina.",1.00
+DER-113,Gastroenterología,Regular,"""Solicita colonoscopía de tamizaje a los 50 años, sin síntomas"": tamizaje sin señales de alarma.",0.95
+DER-114,Otra,Regular,Consulta por miopía y control de la vista; derivar a oftalmología. Sin síntomas de alarma ni compromiso funcional descrito.,1.00
+DER-115,Cardiología,Preferente,"""palpitaciones frecuentes desde hace cuatro semanas... electrocardiograma con extrasístoles""; cumple criterio de palpitaciones frecuentes con extrasístoles.",0.95
+DER-116,Gastroenterología,Regular,"""Reflujo ocasional que mejora con la dieta, sin vómitos ni baja de peso"": molestia leve, sin señales de alarma ni compromiso funcional.",0.95
+DER-117,Gastroenterología,Regular,"""Control de colon irritable estable, sin sangrado"": seguimiento de patología digestiva estable, sin síntomas de alarma.",0.95
 DER-118,Dermatología,Urgente,"""Erupción extensa con fiebre alta y ampollas en la boca que empeora"" cumple criterio de urgencia dermatológica.",0.95
-DER-119,Traumatología,Regular,"""Esguince de tobillo hace dos semanas, sin deformidad, camina con apoyo y mejora"": molestia leve en mejoría, sin señales de alarma.",0.90
-DER-120,Cardiología,Preferente,"""Hipertensión que no baja con dos fármacos, con cifras de 170/100"" cumple criterio de hipertensión sin control con fármacos.",0.90
+DER-119,Traumatología,Regular,"""Esguince de tobillo hace dos semanas, sin deformidad, camina con apoyo y mejora"": molestia leve en mejoría, sin señales de alarma.",0.95
+DER-120,Cardiología,Preferente,"""Hipertensión que no baja con dos fármacos, con cifras de 170/100"" cumple criterio de hipertensión sin control con fármacos.",0.95

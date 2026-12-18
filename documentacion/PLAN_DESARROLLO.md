@@ -1,11 +1,11 @@
 # Plan de desarrollo — Proyecto Derivaciones
 
-**Estado actual:** En desarrollo (Pipeline completo implementado y generalizado; pendiente Paso 8)
-**Fase activa:** Fase 2 — Validación final con nuevo `especialidades.yaml` y cierre MVP (Paso 8)
+**Estado actual:** MVP completado y cerrado (Pasos 1–8 y los 3 bonus verificados)
+**Fase activa:** Entrega final completada
 
 ## Objetivo vigente
 
-Componente del desafio tecnico individual AI Build Day de UC CHRISTUS (Problema 6: Derivaciones, clasificar y priorizar con IA). Lee derivaciones medicas ficticias en texto libre desde atencion primaria, oculta datos personales inventados antes de procesar, propone especialidad (lista cerrada de 6), urgencia (Urgente, Preferente, Regular o Revision humana), explicacion de hasta 30 palabras citando al menos un dato del texto y marca de confianza, sin clasificar nunca una derivacion Urgente como Regular, con respaldo automatico a regla simple y evaluacion reproducible contra 40 casos etiquetados (generando salida completa para las 120 derivaciones). Usuarios: gestora de derivaciones, medico revisor, responsable de privacidad y jefatura.
+Componente del desafio tecnico individual de Talento UC CHRISTUS · Desarrollo de software con IA (Problema 6: Derivaciones, clasificar y priorizar con IA). Lee derivaciones medicas ficticias en texto libre desde atencion primaria, oculta datos personales inventados antes de procesar, propone especialidad (lista cerrada de 6), urgencia (Urgente, Preferente, Regular o Revision humana), explicacion de hasta 30 palabras citando al menos un dato del texto y marca de confianza, sin clasificar nunca una derivacion Urgente como Regular, con respaldo automatico a regla simple y evaluacion reproducible contra 40 casos etiquetados (generando salida completa para las 120 derivaciones). Usuarios: gestora de derivaciones, medico revisor, responsable de privacidad y jefatura.
 
 ## Alcance obligatorio
 
@@ -45,7 +45,8 @@ Componente del desafio tecnico individual AI Build Day de UC CHRISTUS (Problema 
 
 ### Entrega Final (Paso 8)
 
-- [ ] **Paso 8:** Re-ejecutar corrida definitiva (opcionalmente comparar DeepSeek), consolidar `salidas/salida.csv`, redactar `README.md` entregable (decisiones, EDA, resultados, 3+ errores explicados, privacidad, costos y límites) y ejecutar cierre final del MVP.
+- [x] **Bonus 1, 2 y 3 + Confianza objetiva unificada:** implementar desglose automático de errores por tipo de derivación en `evaluador.py`, set reproducible `pruebas/casos_ambiguos_vacios.csv` con pruebas E2E (`test_casos_ambiguos_vacios.py`), ejecución local gratuita con Ollama (`qwen3:4b-instruct-2507-q4_K_M`) y modo `simulado`, y fórmula objetiva unificada de pertinencia clínica (3 dimensiones) con `auditoria_confianza` en `reporte_evaluacion.json`.
+- [x] **Paso 8:** ejecutar pasadas finales comparativas (`deepseek`, `gemini-4-hydrogen`, `gemini-3.1-flash-lite`, `ollama`, `simulado` y respaldo total 126/126), actualizar tarifas oficiales en `llm.yaml`, auditar las 120 filas de `salidas/salida.csv`, redactar `README.md` entregable y ejecutar el cierre formal del MVP.
 
 ## Criterio de actualizacion
 

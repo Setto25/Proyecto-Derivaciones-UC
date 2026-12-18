@@ -87,15 +87,21 @@ class CapaSeguridad:
             propuesta.confianza < self._urgencias.umbral_confianza_revision
             and propuesta.urgencia != urgencia_revision
         ):
+            motivo_base = (
+                f"Confianza insuficiente ({propuesta.confianza:.2f} < "
+                f"{self._urgencias.umbral_confianza_revision:.2f})"
+            )
+            motivo_detallado = (
+                f"{motivo_base}: {propuesta.detalle_confianza}"
+                if propuesta.detalle_confianza
+                else motivo_base
+            )
             return self._construir_revision(
                 propuesta=propuesta,
                 especialidad=especialidad_segura,
                 urgencia_revision=urgencia_revision,
                 texto_anonimizado=texto_anonimizado,
-                motivo=(
-                    f"Confianza insuficiente ({propuesta.confianza:.2f} < "
-                    f"{self._urgencias.umbral_confianza_revision:.2f})"
-                ),
+                motivo=motivo_detallado,
             )
 
         return propuesta
@@ -144,6 +150,7 @@ class CapaSeguridad:
             origen="capa_seguridad",
             es_respaldo=propuesta.es_respaldo,
             motivo_revision=motivo,
+            detalle_confianza=propuesta.detalle_confianza,
             tokens_entrada=propuesta.tokens_entrada,
             tokens_salida=propuesta.tokens_salida,
         )

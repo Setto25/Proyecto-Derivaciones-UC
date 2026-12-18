@@ -1,0 +1,7 @@
+derivacion_id,especialidad,urgencia,explicacion,confianza
+AMB-001,Otra,Revisión humana,Derivada a revisión humana por compuerta de privacidad de entrada.,0.00
+AMB-002,Otra,Revisión humana,Derivada a revisión humana por compuerta de privacidad de entrada.,0.00
+AMB-003,Otra,Revisión humana,Derivada a revisión humana por compuerta de privacidad de entrada.,0.00
+AMB-004,Otra,Revisión humana,Derivada a revisión humana por seguridad clínica; refiere: Derivación desde atención primaria. La persona prefiere ser contactada por.,0.30
+AMB-005,Otra,Revisión humana,Derivada a revisión humana por seguridad clínica; refiere: Refiere malestar general inespecífico desde hace algunos días; solicita evaluación.,0.55
+AMB-006,Gastroenterología,Urgente,"""vómitos con sangre y dolor abdominal intenso desde anoche"" cumple criterio de sangrado digestivo con riesgo vital.",0.95

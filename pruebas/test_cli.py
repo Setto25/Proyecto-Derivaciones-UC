@@ -86,6 +86,13 @@ def test_ejecutar_pipeline_genera_120_filas_y_reporte_json(tmp_path: Path) -> No
     assert "metricas_baseline" in datos_reporte
     assert "costos" in datos_reporte
 
+    # Comprueba que también se genere el informe legible en Markdown junto al JSON.
+    ruta_reporte_md = ruta_reporte.with_suffix(".md")
+    assert ruta_reporte_md.is_file()
+    contenido_md = ruta_reporte_md.read_text(encoding="utf-8")
+    assert "## Comparativa de desempeño" in contenido_md
+    assert "## Auditoría de confianza objetiva" in contenido_md
+
 
 def test_cli_main_con_proveedor_simulado_retorna_codigo_cero(tmp_path: Path) -> None:
     """Verifica que el punto de entrada CLI ejecute el pipeline y retorne código 0."""

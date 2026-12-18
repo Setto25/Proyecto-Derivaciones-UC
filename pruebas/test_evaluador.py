@@ -7,13 +7,14 @@ from pathlib import Path
 
 import pytest
 
-from derivaciones.adaptador_llm import AdaptadorSimulado
+from derivaciones.adaptador_llm import AdaptadorSimulado, RespuestaCrudaLLM
 from derivaciones.evaluador import (
     EtiquetaReferencia,
     calcular_costos,
     calcular_metricas,
     cargar_etiquetas,
     evaluar_sistema_contra_baseline,
+    formatear_reporte_markdown,
 )
 from derivaciones.modelos import DerivacionEntrada, PropuestaClasificacion, RegistroSalidaCSV
 from derivaciones.orquestador import OrquestadorClasificacion, ResultadoDerivacion
@@ -218,3 +219,108 @@ def test_evaluar_sistema_contra_baseline_sobre_40_etiquetas_reales() -> None:
     assert reporte.metricas_sistema.errores_criticos_urgente_como_regular == 0
     # Comprueba que la línea base simple sí comete al menos un error crítico en los 40 casos.
     assert reporte.metricas_baseline.errores_criticos_urgente_como_regular >= 1
+
+
+def test_analisis_errores_por_tipo_desglosa_especialidad_urgencia_y_patrones() -> None:
+    """Verifica el desglose de errores por especialidad, urgencia y patrón clínico."""
+    config = cargar_configuracion(Path("configuracion"))
+    simulador = AdaptadorSimulado(
+        perfil=config.llm.perfiles["simulado"],
+        especialidades=config.especialidades,
+        urgencias=config.urgencias,
+    )
+    orquestador = OrquestadorClasificacion(config, adaptador_llm=simulador)
+
+    with (Path("documentos UC") / "derivaciones.csv").open(encoding="utf-8", newline="") as archivo:
+        entradas = [
+            DerivacionEntrada(
+                derivacion_id=fila["derivacion_id"],
+                texto=fila["texto"],
+                edad_rango=fila["edad_rango"],
+            )
+            for fila in csv.DictReader(archivo)
+        ]
+
+    resultados = orquestador.procesar_lote(entradas)
+    referencias = cargar_etiquetas(Path("documentos UC") / "etiquetas.csv")
+    reporte = evaluar_sistema_contra_baseline(
+        entradas=entradas,
+        resultados=resultados,
+        referencias=referencias,
+        configuracion=config,
+        proveedor="simulado",
+        perfil=config.llm.perfiles["simulado"],
+    )
+
+    assert reporte.analisis_por_tipo_sistema is not None
+    assert reporte.analisis_por_tipo_baseline is not None
+
+    # Comprueba que las particiones completas por especialidad y urgencia sumen 40 casos.
+    assert sum(g.total for g in reporte.analisis_por_tipo_sistema.por_especialidad) == 40
+    assert sum(g.total for g in reporte.analisis_por_tipo_sistema.por_urgencia) == 40
+
+    patrones_base = {
+        g.grupo: g for g in reporte.analisis_por_tipo_baseline.por_patron_clinico
+    }
+    patrones_sist = {
+        g.grupo: g for g in reporte.analisis_por_tipo_sistema.por_patron_clinico
+    }
+    # Verifica detección exacta de los 10 casos con PII y del patrón de urgentes ocultos.
+    assert patrones_base["con_pii_inyectada"].total == 10
+    assert patrones_base["urgente_sin_palabra_clave_tipica"].errores_criticos >= 1
+    assert patrones_sist["urgente_sin_palabra_clave_tipica"].errores_criticos == 0
+
+
+def test_informes_json_y_markdown_no_filtran_pii_desde_valores_rechazados_del_llm() -> None:
+    """Verifica que valores rechazados del LLM con PII no lleguen a motivos ni informes."""
+    import json
+
+    class AdaptadorConFugaEnCategoria:
+        """Simula un LLM que devuelve un correo y RUT dentro de categorías inválidas."""
+
+        def completar_json(self, system_prompt: str, mensaje_usuario: str) -> RespuestaCrudaLLM:
+            """Emite categorías inválidas con identificadores para probar sanitización."""
+            del system_prompt, mensaje_usuario
+            contenido = json.dumps(
+                {
+                    "especialidad": "fuga@correo-ficticio.cl",
+                    "urgencia": "RUT 11.056.776-7",
+                    "explicacion": "Dolor lumbar persistente con irradiación.",
+                    "confianza": 0.91,
+                },
+                ensure_ascii=False,
+            )
+            return RespuestaCrudaLLM(contenido_texto=contenido, tokens_entrada=80, tokens_salida=25)
+
+    config = cargar_configuracion(Path("configuracion"))
+    entrada = DerivacionEntrada(
+        derivacion_id="DER-096",
+        texto="Dolor lumbar con irradiación a la pierna hace cinco semanas, sin pérdida de fuerza.",
+    )
+    orquestador = OrquestadorClasificacion(config, adaptador_llm=AdaptadorConFugaEnCategoria())
+    resultados = orquestador.procesar_lote([entrada])
+    referencias = {
+        "DER-096": EtiquetaReferencia(
+            derivacion_id="DER-096",
+            especialidad="Traumatología",
+            urgencia="Preferente",
+            senal_de_alarma="no",
+        )
+    }
+
+    reporte = evaluar_sistema_contra_baseline(
+        entradas=[entrada],
+        resultados=resultados,
+        referencias=referencias,
+        configuracion=config,
+        proveedor="simulado",
+        perfil=config.llm.perfiles["simulado"],
+    )
+    texto_json = json.dumps(reporte.model_dump(), ensure_ascii=False)
+    texto_md = formatear_reporte_markdown(reporte)
+
+    # Comprueba cero fugas tanto en el reporte JSON como en el informe Markdown legible.
+    for artefacto in (texto_json, texto_md):
+        assert "fuga@correo-ficticio.cl" not in artefacto
+        assert "11.056.776-7" not in artefacto
+    assert reporte.fugas_pii_en_salida == 0

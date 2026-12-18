@@ -2,12 +2,12 @@
 
 **Última actualización:** 2026-12-18
 **Zona horaria:** America/Santiago
-**Estado general:** En desarrollo — Pipeline completo (Pasos 1–7) y mejora de generalización verificados
-**Fase activa:** Fase 2 — Validación multi-modelo con nuevo `especialidades.yaml` y cierre final (Paso 8)
+**Estado general:** MVP completado y verificado — Entregable final (`README.md`, `salidas/salida.csv`, 80 pruebas y 3 bonus) cerrado
+**Fase activa:** Entrega final completada (Pasos 1–8 cerrados)
 
 ## 1. Objetivo vigente
 
-Componente del desafio tecnico individual AI Build Day de UC CHRISTUS (Problema 6: Derivaciones, clasificar y priorizar con IA). Lee derivaciones medicas ficticias en texto libre desde atencion primaria, oculta datos personales inventados antes de procesar, propone especialidad (lista cerrada de 6), urgencia (Urgente, Preferente, Regular o Revision humana), explicacion de hasta 30 palabras citando al menos un dato del texto y marca de confianza, sin clasificar nunca una derivacion Urgente como Regular, con respaldo automatico a regla simple y evaluacion reproducible contra 40 casos etiquetados (y exportacion completa para las 120 derivaciones). Usuarios: gestora de derivaciones, medico revisor, responsable de privacidad y jefatura.
+Componente del desafio tecnico individual de Talento UC CHRISTUS · Desarrollo de software con IA (Problema 6: Derivaciones, clasificar y priorizar con IA). Lee derivaciones medicas ficticias en texto libre desde atencion primaria, oculta datos personales inventados antes de procesar, propone especialidad (lista cerrada de 6), urgencia (Urgente, Preferente, Regular o Revision humana), explicacion de hasta 30 palabras citando al menos un dato del texto y marca de confianza, sin clasificar nunca una derivacion Urgente como Regular, con respaldo automatico a regla simple y evaluacion reproducible contra 40 casos etiquetados (y exportacion completa para las 120 derivaciones). Usuarios: gestora de derivaciones, medico revisor, responsable de privacidad y jefatura.
 
 ## 2. Alcance priorizado
 
@@ -34,16 +34,17 @@ Componente del desafio tecnico individual AI Build Day de UC CHRISTUS (Problema 
 
 - Entorno local Windows con Python `3.13.7` y gestor de paquetes `uv 0.13.1` (`pyproject.toml` + `uv.lock`).
 - Archivos oficiales de UC CHRISTUS en `documentos UC/` (`derivaciones.csv`, `etiquetas.csv`, `guia_urgencia.md`, `formato_salida.md`, `LEEME.txt`).
-- Proveedor activo por defecto en `configuracion/llm.yaml`: `gemini` (`gemini-3.1-flash-lite`) mediante protocolo OpenAI-compatible, junto a perfiles `openai`, `deepseek`, `ollama` y `simulado` (credenciales en `.env` fuera de Git).
+- Proveedor activo por defecto en `configuracion/llm.yaml`: `deepseek` (`deepseek-chat`) mediante protocolo OpenAI-compatible, junto a perfiles `gemini` (`gemini-4-hydrogen`, tarifa oficial `$0.75 / $3.75`), `openai`, `ollama` (`qwen3:4b-instruct-2507-q4_K_M`) y `simulado` (credenciales en `.env` fuera de Git).
 
 ## 4. Decisiones vigentes
 
 1. Tomar los 5 archivos de UC CHRISTUS en `documentos UC/` como fuente primaria de requerimientos y mantener `configuracion/urgencias.yaml` fiel a `guia_urgencia.md` (sin inflar diccionarios a medida).
 2. Usar 4 archivos YAML externos (`privacidad.yaml`, `especialidades.yaml`, `urgencias.yaml`, `llm.yaml`) como única fuente de la verdad compartida para anonimización, línea base, LLM (inyectando dinámicamente catálogos sin fijarlos en `SYSTEM_PROMPT_GENERICO` y sin exponer `privacidad.yaml`), validación y capa de seguridad.
 3. **EDA y generalización de `especialidades.yaml` (2026-12-18):** ante la ausencia de un diccionario oficial de signos/síntomas por especialidad en los insumos de UC, se realizó un EDA completo comparando los 40 casos etiquetados contra los 80 sin etiqueta (40 plantillas únicas en los 40; `63/80` copias exactas y `17/80` variaciones menores de tiempo/lateralidad; `0/80` cuadros inéditos). Para evitar sobreajuste y mejorar la generalización fuera del desafío, se rediseñó `especialidades.yaml` separando `descripcion` clínica general por sistema/órgano, `examenes_asociados` y `reglas_red_asistencial`, retirando reglas frágiles (`170/100`, `posoperatorio` genérico) y dejando síntomas ambiguos compartidos al razonamiento del LLM.
-4. **Prompt v2 con defensa contra *prompt injection*:** `SYSTEM_PROMPT_GENERICO` trata `TEXTO_DERIVACION` exclusivamente como datos, evalúa urgencia jerárquicamente de mayor a menor prioridad, conserva negaciones en la cita literal y deriva a `Revisión humana` ante falta de evidencia o duda.
-5. **Observabilidad CLI sin PII:** `orquestador.py` y `cli.py` reportan avance por derivación en consola (`[  1/120]`) sin imprimir textos clínicos ni identificadores personales (desactivable con `--sin-progreso`).
-6. **Diferido para evolución futura:** calibración objetiva de confianza (compuesta o por auto-consistencia) y normalización semántica mediante embeddings/RAG clínico, documentados como mejoras futuras en `README.md`.
+4. **Prompt final (`SYSTEM_PROMPT`) con defensa contra *prompt injection* y descarte progresivo:** trata `TEXTO_DERIVACION` exclusivamente como datos, evalúa criterios y exclusiones jerárquicamente, distingue negación como descarte solo del nivel superior y evita saltar de *"sin señales de alarma"* directo a `Regular` sin evaluar síntomas progresivos o limitación funcional.
+5. **Criterios de descarte (`exclusiones`) en `urgencias.yaml` y confianza objetiva unificada (3 dimensiones):** `ValidadorRespuesta.calcular_confianza_objetiva(...)` evalúa con la misma fórmula determinista (0.25 suficiencia clínica + 0.40 pertinencia de especialidad en YAML + 0.35 coherencia clínica de urgencia) tanto al LLM como al baseline/respaldo, registrando la nota en `salida.csv` y la razón detallada (`auditoria_confianza` + `motivos_revision`) en `salidas/reporte_evaluacion.json`.
+6. **Observabilidad CLI sin PII y reportes de auditoría:** `orquestador.py` y `cli.py` reportan avance por derivación en consola (`[  1/120]`) sin imprimir textos clínicos ni identificadores personales (`--sin-progreso`), mientras `salidas/reporte_evaluacion.json` centraliza métricas, desglose de errores por tipo de derivación, auditoría de confianza y costos sin añadir columnas al CSV oficial.
+7. **Diferido para evolución futura:** embeddings clínicos o calibración supervisada sobre corpus real autorizado y escalado a modelos locales de 7B–14B, documentados en la sección de límites de `README.md`.
 
 ## 5. Artefactos de documentación
 
@@ -55,23 +56,25 @@ Componente del desafio tecnico individual AI Build Day de UC CHRISTUS (Problema 
 ## 6. Implementado hasta ahora
 
 - **Pipeline completo (`src/derivaciones/`):**
-  - `modelos.py`: contratos Pydantic estrictos e inmutables (incluyendo `examenes_asociados` y `reglas_red_asistencial` en `DefinicionEspecialidad`).
+  - `modelos.py`: contratos Pydantic estrictos e inmutables (`examenes_asociados`, `reglas_red_asistencial`, `exclusiones`, `detalle_confianza` y soporte de textos vacíos delegados a compuerta).
   - `validador_configuracion.py`: carga y validación *fail-fast* de los 4 YAML.
   - `anonimizador.py`: reemplazo PII configurable, compuerta de entrada (`longitud_minima_util` + `patrones_auditoria_residual`) y control de privacidad de salida (`verificar_fila_salida`).
   - `clasificador_reglas.py`: línea base por palabras clave desde YAML y modo respaldo `[Respaldo]`.
   - `adaptador_llm.py`: cliente único OpenAI-compatible (`/chat/completions` con reintentos) y `AdaptadorSimulado`.
-  - `clasificador_ia.py`: `SYSTEM_PROMPT_GENERICO` v2, inyección dinámica desde YAML y barrera anti-PII saliente.
-  - `validador_respuesta.py`: valida categorías YAML, límite de 30 palabras y cita textual significativa.
-  - `capa_seguridad.py`: bloqueos deterministas (`Urgente -> Regular = 0`, respeto de negaciones por cláusula, umbral `0.70`, validación fallida).
-  - `orquestador.py`: flujo integral de tu diagrama con `callback_progreso` opcional sin PII.
-  - `evaluador.py` y `cli.py`: métricas (exactitud, macro-F1, recall exacto/seguro, `Urg->Reg`, tasa revisión), comparación contra baseline, costos USD y exportación de `salidas/salida.csv` (120 filas) + `reporte_evaluacion.json`.
-- **Suite TDD (`pruebas/`):** 12 archivos con **74 casos** (`test_modelos.py`, `test_validador_configuracion.py`, `test_anonimizador.py`, `test_clasificador_reglas.py`, `test_adaptador_llm.py`, `test_clasificador_ia.py`, `test_validador_respuesta.py`, `test_capa_seguridad.py`, `test_orquestador.py`, `test_evaluador.py`, `test_cli.py`).
+  - `clasificador_ia.py`: `SYSTEM_PROMPT` sin categorías fijas, inyección dinámica desde YAML (incluyendo exámenes, reglas de red y exclusiones) y barrera anti-PII saliente.
+  - `validador_respuesta.py`: valida categorías YAML, límite de 30 palabras, cita textual significativa y calcula la confianza objetiva unificada (`calcular_confianza_objetiva`) con razón auditable.
+  - `capa_seguridad.py`: bloqueos deterministas (`Urgente -> Regular = 0`, respeto de negaciones por cláusula, umbral `0.70` con motivo detallado, validación fallida).
+  - `orquestador.py`: flujo integral con calificación objetiva unificada y `callback_progreso` opcional sin PII.
+  - `evaluador.py` y `cli.py`: métricas, desglose automático de errores por tipo de derivación (`analisis_por_tipo_*`), `auditoria_confianza`, costos USD y exportación de `salidas/salida.csv` (120 filas, 5 columnas oficiales) junto a reportes duales `salidas/reporte_evaluacion.json` y `salidas/reporte_evaluacion.md` (legible para revisión humana).
+- **Entregable y pruebas (`README.md`, `pruebas/`):**
+  - `README.md`: entregable completo y desacoplado de `agent-framework` con decisiones, arquitectura, privacidad, instalación/ejecución reproducible (nube, Ollama local y simulado), resultados multi-modelo, análisis por tipo de derivación, 5 ejemplos reales de errores, prueba de textos ambiguos/vacíos, costos oficiales y límites honestos.
+  - Suite TDD (`pruebas/`): 12 módulos de prueba con **83 casos** más conjunto reproducible `pruebas/casos_ambiguos_vacios.csv` y `pruebas/etiquetas_ambiguos_vacios.csv`.
 - **Verificación comprobada (en `D:\PROYECTOS\Challenge UC\Proyecto-Derivaciones`):**
-  - `uv run pytest -v` → código `0` (**74 passed**, 0 failed, 0 skipped en `2.50s`).
+  - `uv run pytest -v` → código `0` (**83 passed**, 0 failed, 0 skipped en `2.927s`).
   - `uv run ruff check src pruebas` → código `0` (`All checks passed!`).
-  - `uv run mypy src pruebas` → código `0` (`Success: no issues found in 24 source files`).
+  - `uv run mypy src pruebas` → código `0` (`Success: no issues found in 25 source files`).
   - `uv run python scripts/validar_cierre_tarea.py . --solo-verificaciones --salida-evidencia documentacion/EVIDENCIA_CIERRE.json` → código `0` (`Prevalidacion aprobada.`).
-  - **Corridas externas documentadas:** `gemini-3.1-flash-lite` (v1 y v2: `100 %` especialidad y urgencia en 40, `0 Urg->Reg`, `0` fugas PII), `gemini-4-hydrogen` (estrés `93/120` fallbacks con `0 Urg->Reg`, pago v1 `97,5 %` urgencia y pago v2 `40/40` arquetipos consistentes en las 120 filas).
+  - **Corridas finales verificadas:** `deepseek/deepseek-chat` (`100 %` esp / `100 %` urg en 40, consistencia 3× en 120, `0 Urg->Reg`, `0` fugas PII, `US$ 0.000086`/deriv con caché), `gemini/gemini-4-hydrogen` (`100 %` / `100 %`, `0 Urg->Reg`, `US$ 0.001620`/deriv), `gemini/gemini-3.1-flash-lite` (`100 %` esp / `97,5 %` urg, 1 rev. humana por 31 palabras), `ollama/qwen3:4b-instruct-2507-q4_K_M` (`90 %` esp / `85 %` urg, `0 Urg->Reg`, `6/6` en ambiguos/vacíos, `US$ 0.00`), `simulado` (`100 %` esp / `75 %` urg, `0 Urg->Reg`, `US$ 0.00`), y caída total 126/126 (`Baseline + CapaSeguridad`, `0 Urg->Reg`).
 
 ## 7. Tecnologías decididas
 
@@ -81,7 +84,7 @@ Componente del desafio tecnico individual AI Build Day de UC CHRISTUS (Problema 
 
 ## 8. Siguiente paso lógico
 
-Re-ejecutar opcionalmente el CLI con Gemini (y/o DeepSeek) sobre el nuevo `configuracion/especialidades.yaml`, generar el `salidas/salida.csv` definitivo, redactar el `README.md` entregable (decisiones, análisis EDA, comparativa de modelos, 3+ errores explicados, resguardos de privacidad, costos y límites) y realizar el cierre final del MVP (Paso 8).
+MVP completo y cerrado. Listo para revisión final del repositorio y entrega del proceso Talento UC CHRISTUS · Desarrollo de software con IA (Problema 6).
 
 ## 9. Protocolo obligatorio de actualización
 
@@ -89,4 +92,4 @@ Después de completar cada módulo se actualiza este archivo con: qué se implem
 
 ## 10. Bloqueos y datos pendientes
 
-- Pendiente únicamente completar `DEEPSEEK_API_KEY` en `.env` si se desea incluir corrida real de DeepSeek antes del `README.md` final; sin bloqueos técnicos para el cierre del MVP.
+- Sin bloqueos ni pendientes abiertos para el MVP.

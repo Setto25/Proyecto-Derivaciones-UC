@@ -88,6 +88,10 @@ class OrquestadorClasificacion:
                 origen="compuerta_privacidad",
                 es_respaldo=False,
                 motivo_revision=resultado_anon.motivo_bloqueo,
+                detalle_confianza=(
+                    resultado_anon.motivo_bloqueo
+                    or "Bloqueada por compuerta de privacidad de entrada (0.00)."
+                ),
             )
         else:
             # Intenta clasificar con IA; ante cualquier fallo conmuta al baseline marcado.
@@ -109,8 +113,23 @@ class OrquestadorClasificacion:
                 propuesta_cruda,
                 resultado_anon.texto_anonimizado,
             )
-            propuesta_final = self._capa_seguridad.aplicar(
+            # Aplica la misma escala objetiva de pertinencia clínica a LLM y respaldo.
+            senales_criticas = self._capa_seguridad.detectar_senales_criticas_no_negadas(
+                resultado_anon.texto_anonimizado
+            )
+            confianza_objetiva = self._validador_respuesta.calcular_confianza_objetiva(
                 propuesta_cruda,
+                resultado_anon.texto_anonimizado,
+                hay_senal_critica_no_negada=bool(senales_criticas),
+            )
+            propuesta_calificada = propuesta_cruda.model_copy(
+                update={
+                    "confianza": confianza_objetiva.puntaje,
+                    "detalle_confianza": confianza_objetiva.razon,
+                }
+            )
+            propuesta_final = self._capa_seguridad.aplicar(
+                propuesta_calificada,
                 resultado_anon.texto_anonimizado,
                 validacion,
             )
@@ -139,6 +158,7 @@ class OrquestadorClasificacion:
                 motivo_revision=(
                     f"Bloqueada fuga en salida ({', '.join(tipos_fuga)}) antes de exportar."
                 ),
+                detalle_confianza="Bloqueada por control de privacidad de salida (0.00).",
                 tokens_entrada=propuesta_final.tokens_entrada,
                 tokens_salida=propuesta_final.tokens_salida,
             )

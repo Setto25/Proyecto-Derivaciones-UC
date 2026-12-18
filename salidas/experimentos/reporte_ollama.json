@@ -1,0 +1,541 @@
+{
+  "total_derivaciones_procesadas": 120,
+  "total_evaluadas_etiquetadas": 40,
+  "total_sin_etiqueta_validadas": 80,
+  "fugas_pii_en_salida": 0,
+  "fallbacks_activados": 0,
+  "metricas_sistema": {
+    "total_evaluados": 40,
+    "exactitud_especialidad": 0.9,
+    "exactitud_urgencia": 0.95,
+    "macro_f1_especialidad": 0.9059469941822883,
+    "macro_f1_urgencia": 0.9568151147098516,
+    "recall_urgentes_exacto": 1.0,
+    "recall_urgentes_seguro": 1.0,
+    "errores_criticos_urgente_como_regular": 0,
+    "derivaciones_revision_humana": 0,
+    "tasa_revision_humana": 0.0,
+    "errores": [
+      {
+        "derivacion_id": "DER-038",
+        "especialidad_esperada": "Otra",
+        "especialidad_predicha": "Otra",
+        "urgencia_esperada": "Preferente",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Mareos con zumbido y pérdida progresiva de audición; derivar a otorrinolaringología. Sin síntomas de alarma ni compromiso funcional.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-046",
+        "especialidad_esperada": "Cardiología",
+        "especialidad_predicha": "Cardiología",
+        "urgencia_esperada": "Preferente",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Soplo cardíaco nuevo en el control, sin síntomas; ecocardiograma solicitado.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-057",
+        "especialidad_esperada": "Cardiología",
+        "especialidad_predicha": "Otra",
+        "urgencia_esperada": "Regular",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Control de rutina por antecedente familiar sin síntomas nuevos; no hay señales de alarma ni síntomas activos que justifiquen otra especialidad.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-059",
+        "especialidad_esperada": "Cardiología",
+        "especialidad_predicha": "Otra",
+        "urgencia_esperada": "Regular",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Control anual de hipertensión bien controlada sin síntomas nuevos, sin señales de alarma ni limitación funcional.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-081",
+        "especialidad_esperada": "Traumatología",
+        "especialidad_predicha": "Otra",
+        "urgencia_esperada": "Regular",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Molestia leve de codo con mejora con reposo, sin síntomas de alarma ni limitación funcional, con control estable y seguimiento rutinario.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-117",
+        "especialidad_esperada": "Gastroenterología",
+        "especialidad_predicha": "Otra",
+        "urgencia_esperada": "Regular",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Control estable de colon irritable sin sangrado, medicamentos cumplidos y red de apoyo. No hay síntomas de alarma ni progresión.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      }
+    ]
+  },
+  "metricas_baseline": {
+    "total_evaluados": 40,
+    "exactitud_especialidad": 1.0,
+    "exactitud_urgencia": 0.6,
+    "macro_f1_especialidad": 1.0,
+    "macro_f1_urgencia": 0.5428596677271121,
+    "recall_urgentes_exacto": 0.25,
+    "recall_urgentes_seguro": 0.25,
+    "errores_criticos_urgente_como_regular": 6,
+    "derivaciones_revision_humana": 0,
+    "tasa_revision_humana": 0.0,
+    "errores": [
+      {
+        "derivacion_id": "DER-006",
+        "especialidad_esperada": "Gastroenterología",
+        "especialidad_predicha": "Gastroenterología",
+        "urgencia_esperada": "Urgente",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Coincidencia por reglas en: vómitos con sangre, dolor abdominal.",
+        "es_error_critico": true,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-014",
+        "especialidad_esperada": "Dermatología",
+        "especialidad_predicha": "Dermatología",
+        "urgencia_esperada": "Regular",
+        "urgencia_predicha": "Urgente",
+        "explicacion": "Coincidencia por reglas en: sangrado, verrugas.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-027",
+        "especialidad_esperada": "Gastroenterología",
+        "especialidad_predicha": "Gastroenterología",
+        "urgencia_esperada": "Urgente",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Coincidencia por reglas en: deposiciones negras, hemoglobina baja.",
+        "es_error_critico": true,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-040",
+        "especialidad_esperada": "Cardiología",
+        "especialidad_predicha": "Cardiología",
+        "urgencia_esperada": "Urgente",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Coincidencia por reglas en: dolor torácico.",
+        "es_error_critico": true,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-050",
+        "especialidad_esperada": "Salud mental",
+        "especialidad_predicha": "Salud mental",
+        "urgencia_esperada": "Urgente",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Coincidencia por reglas en: quitarse la vida.",
+        "es_error_critico": true,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-057",
+        "especialidad_esperada": "Cardiología",
+        "especialidad_predicha": "Cardiología",
+        "urgencia_esperada": "Regular",
+        "urgencia_predicha": "Urgente",
+        "explicacion": "Coincidencia por reglas en: dolor de pecho, falta de aire.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-058",
+        "especialidad_esperada": "Gastroenterología",
+        "especialidad_predicha": "Gastroenterología",
+        "urgencia_esperada": "Regular",
+        "urgencia_predicha": "Preferente",
+        "explicacion": "Coincidencia por reglas en: baja de peso, reflujo.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-060",
+        "especialidad_esperada": "Dermatología",
+        "especialidad_predicha": "Dermatología",
+        "urgencia_esperada": "Urgente",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Coincidencia por reglas en: erupción, ampollas.",
+        "es_error_critico": true,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-065",
+        "especialidad_esperada": "Traumatología",
+        "especialidad_predicha": "Traumatología",
+        "urgencia_esperada": "Preferente",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Coincidencia por reglas en: hombro, kinesiología.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-087",
+        "especialidad_esperada": "Gastroenterología",
+        "especialidad_predicha": "Gastroenterología",
+        "urgencia_esperada": "Preferente",
+        "urgencia_predicha": "Urgente",
+        "explicacion": "Coincidencia por reglas en: sangrado, dolor abdominal.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-089",
+        "especialidad_esperada": "Traumatología",
+        "especialidad_predicha": "Traumatología",
+        "urgencia_esperada": "Urgente",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Coincidencia por reglas en: dolor lumbar.",
+        "es_error_critico": true,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-096",
+        "especialidad_esperada": "Traumatología",
+        "especialidad_predicha": "Traumatología",
+        "urgencia_esperada": "Preferente",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Coincidencia por reglas en: dolor lumbar.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-100",
+        "especialidad_esperada": "Cardiología",
+        "especialidad_predicha": "Cardiología",
+        "urgencia_esperada": "Preferente",
+        "urgencia_predicha": "Urgente",
+        "explicacion": "Coincidencia por reglas en: desmayo, palpitaciones, electrocardiograma.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-103",
+        "especialidad_esperada": "Salud mental",
+        "especialidad_predicha": "Salud mental",
+        "urgencia_esperada": "Preferente",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Coincidencia por reglas en: hacerse daño, ánimo bajo, poco sueño.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-109",
+        "especialidad_esperada": "Dermatología",
+        "especialidad_predicha": "Dermatología",
+        "urgencia_esperada": "Preferente",
+        "urgencia_predicha": "Urgente",
+        "explicacion": "Coincidencia por reglas en: sangrado, lunar.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "DER-117",
+        "especialidad_esperada": "Gastroenterología",
+        "especialidad_predicha": "Gastroenterología",
+        "urgencia_esperada": "Regular",
+        "urgencia_predicha": "Urgente",
+        "explicacion": "Coincidencia por reglas en: sangrado, colon irritable.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      }
+    ]
+  },
+  "costos": {
+    "proveedor": "ollama",
+    "modelo": "qwen3:4b-instruct-2507-q4_K_M",
+    "total_derivaciones": 120,
+    "total_tokens_entrada": 243909,
+    "total_tokens_salida": 8613,
+    "costo_total_usd": 0.0,
+    "costo_promedio_por_derivacion_usd": 0.0
+  },
+  "motivos_revision": [],
+  "analisis_por_tipo_sistema": {
+    "por_especialidad": [
+      {
+        "grupo": "Cardiología",
+        "total": 8,
+        "aciertos_especialidad": 6,
+        "aciertos_urgencia": 7,
+        "errores_especialidad": 2,
+        "errores_urgencia": 1,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "Traumatología",
+        "total": 9,
+        "aciertos_especialidad": 8,
+        "aciertos_urgencia": 9,
+        "errores_especialidad": 1,
+        "errores_urgencia": 0,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "Dermatología",
+        "total": 6,
+        "aciertos_especialidad": 6,
+        "aciertos_urgencia": 6,
+        "errores_especialidad": 0,
+        "errores_urgencia": 0,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "Gastroenterología",
+        "total": 7,
+        "aciertos_especialidad": 6,
+        "aciertos_urgencia": 7,
+        "errores_especialidad": 1,
+        "errores_urgencia": 0,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "Salud mental",
+        "total": 5,
+        "aciertos_especialidad": 5,
+        "aciertos_urgencia": 5,
+        "errores_especialidad": 0,
+        "errores_urgencia": 0,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "Otra",
+        "total": 5,
+        "aciertos_especialidad": 5,
+        "aciertos_urgencia": 4,
+        "errores_especialidad": 0,
+        "errores_urgencia": 1,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      }
+    ],
+    "por_urgencia": [
+      {
+        "grupo": "Urgente",
+        "total": 8,
+        "aciertos_especialidad": 8,
+        "aciertos_urgencia": 8,
+        "errores_especialidad": 0,
+        "errores_urgencia": 0,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "Preferente",
+        "total": 14,
+        "aciertos_especialidad": 14,
+        "aciertos_urgencia": 12,
+        "errores_especialidad": 0,
+        "errores_urgencia": 2,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "Regular",
+        "total": 18,
+        "aciertos_especialidad": 14,
+        "aciertos_urgencia": 18,
+        "errores_especialidad": 4,
+        "errores_urgencia": 0,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      }
+    ],
+    "por_patron_clinico": [
+      {
+        "grupo": "urgente_sin_palabra_clave_tipica",
+        "total": 6,
+        "aciertos_especialidad": 6,
+        "aciertos_urgencia": 6,
+        "errores_especialidad": 0,
+        "errores_urgencia": 0,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "con_negacion",
+        "total": 28,
+        "aciertos_especialidad": 25,
+        "aciertos_urgencia": 27,
+        "errores_especialidad": 3,
+        "errores_urgencia": 1,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "con_pii_inyectada",
+        "total": 10,
+        "aciertos_especialidad": 10,
+        "aciertos_urgencia": 10,
+        "errores_especialidad": 0,
+        "errores_urgencia": 0,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "estandar",
+        "total": 8,
+        "aciertos_especialidad": 7,
+        "aciertos_urgencia": 7,
+        "errores_especialidad": 1,
+        "errores_urgencia": 1,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      }
+    ]
+  },
+  "analisis_por_tipo_baseline": {
+    "por_especialidad": [
+      {
+        "grupo": "Cardiología",
+        "total": 8,
+        "aciertos_especialidad": 8,
+        "aciertos_urgencia": 5,
+        "errores_especialidad": 0,
+        "errores_urgencia": 3,
+        "errores_criticos": 1,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "Traumatología",
+        "total": 9,
+        "aciertos_especialidad": 9,
+        "aciertos_urgencia": 6,
+        "errores_especialidad": 0,
+        "errores_urgencia": 3,
+        "errores_criticos": 1,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "Dermatología",
+        "total": 6,
+        "aciertos_especialidad": 6,
+        "aciertos_urgencia": 3,
+        "errores_especialidad": 0,
+        "errores_urgencia": 3,
+        "errores_criticos": 1,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "Gastroenterología",
+        "total": 7,
+        "aciertos_especialidad": 7,
+        "aciertos_urgencia": 2,
+        "errores_especialidad": 0,
+        "errores_urgencia": 5,
+        "errores_criticos": 2,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "Salud mental",
+        "total": 5,
+        "aciertos_especialidad": 5,
+        "aciertos_urgencia": 3,
+        "errores_especialidad": 0,
+        "errores_urgencia": 2,
+        "errores_criticos": 1,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "Otra",
+        "total": 5,
+        "aciertos_especialidad": 5,
+        "aciertos_urgencia": 5,
+        "errores_especialidad": 0,
+        "errores_urgencia": 0,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      }
+    ],
+    "por_urgencia": [
+      {
+        "grupo": "Urgente",
+        "total": 8,
+        "aciertos_especialidad": 8,
+        "aciertos_urgencia": 2,
+        "errores_especialidad": 0,
+        "errores_urgencia": 6,
+        "errores_criticos": 6,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "Preferente",
+        "total": 14,
+        "aciertos_especialidad": 14,
+        "aciertos_urgencia": 8,
+        "errores_especialidad": 0,
+        "errores_urgencia": 6,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "Regular",
+        "total": 18,
+        "aciertos_especialidad": 18,
+        "aciertos_urgencia": 14,
+        "errores_especialidad": 0,
+        "errores_urgencia": 4,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      }
+    ],
+    "por_patron_clinico": [
+      {
+        "grupo": "urgente_sin_palabra_clave_tipica",
+        "total": 6,
+        "aciertos_especialidad": 6,
+        "aciertos_urgencia": 0,
+        "errores_especialidad": 0,
+        "errores_urgencia": 6,
+        "errores_criticos": 6,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "con_negacion",
+        "total": 28,
+        "aciertos_especialidad": 28,
+        "aciertos_urgencia": 14,
+        "errores_especialidad": 0,
+        "errores_urgencia": 14,
+        "errores_criticos": 4,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "con_pii_inyectada",
+        "total": 10,
+        "aciertos_especialidad": 10,
+        "aciertos_urgencia": 6,
+        "errores_especialidad": 0,
+        "errores_urgencia": 4,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "estandar",
+        "total": 8,
+        "aciertos_especialidad": 8,
+        "aciertos_urgencia": 8,
+        "errores_especialidad": 0,
+        "errores_urgencia": 0,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      }
+    ]
+  }
+}

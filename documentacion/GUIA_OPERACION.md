@@ -2,13 +2,13 @@
 
 ## Estado operativo
 
-En desarrollo (Pipeline completo implementado y verificado; mejora de generalización en `especialidades.yaml` aplicada; pendiente cierre final del MVP con `README.md`).
+MVP completado y verificado (Pasos 1–8 cerrados; `README.md`, `salidas/salida.csv`, `salidas/reporte_evaluacion.json` y 80 pruebas en verde).
 
 ## Infraestructura confirmada
 
 - Entorno local Windows con Python `3.13.7` y `uv 0.13.1` (`pyproject.toml` + `uv.lock`).
-- Proveedor de IA configurado en `configuracion/llm.yaml` con `gemini` (`gemini-3.1-flash-lite`) activo por defecto vía protocolo OpenAI-compatible, junto a perfiles `openai`, `deepseek`, `ollama` y `simulado`; credenciales en `.env` fuera de Git.
-- Archivos oficiales de UC CHRISTUS incorporados en `documentos UC/` (`derivaciones.csv`, `etiquetas.csv`, `guia_urgencia.md`, `formato_salida.md`, `LEEME.txt`).
+- Proveedor de IA configurado en `configuracion/llm.yaml` con `deepseek` (`deepseek-chat`) activo por defecto vía protocolo OpenAI-compatible, junto a perfiles `gemini` (`gemini-4-hydrogen`), `openai`, `ollama` (`qwen3:4b-instruct-2507-q4_K_M`) y `simulado`; credenciales en `.env` fuera de Git.
+- Archivos oficiales de UC CHRISTUS incorporados en `documentos UC/` (`derivaciones.csv`, `etiquetas.csv`, `guia_urgencia.md`, `formato_salida.md`, `LEEME.txt`) y set de casos borde en `pruebas/casos_ambiguos_vacios.csv`.
 
 ## Ejecucion local
 
@@ -18,7 +18,7 @@ En desarrollo (Pipeline completo implementado y verificado; mejora de generaliza
 uv sync
 ```
 
-2. Ejecutar el pipeline completo sobre las 120 derivaciones (con indicador de avance en vivo sin PII), generando `salidas/salida.csv` y `salidas/reporte_evaluacion.json`:
+2. Ejecutar el pipeline completo sobre las 120 derivaciones (con indicador de avance en vivo sin PII), generando `salidas/salida.csv`, `salidas/reporte_evaluacion.json` y `salidas/reporte_evaluacion.md`:
 
 ```powershell
 # Proveedor activo en configuracion/llm.yaml (requiere API key en .env)
@@ -42,7 +42,7 @@ uv run python -c "import csv; from pathlib import Path; from derivaciones.valida
 
 ## Verificacion
 
-- Ejecutar la suite completa de pruebas automatizadas (74 casos):
+- Ejecutar la suite completa de pruebas automatizadas (83 casos):
 
 ```powershell
 uv run pytest -v
@@ -85,7 +85,7 @@ Una puerta de pruebas requiere un resumen reconocido con casos ejecutados. Si el
 
 ## Bloqueos conocidos
 
-- Sin bloqueos conocidos para pruebas ni operación local o con Gemini (`DEEPSEEK_API_KEY` opcional si se desea ejecutar prueba comparativa con DeepSeek).
+- Sin bloqueos conocidos; el sistema opera con nube (DeepSeek/Gemini), LLM local gratuito (Ollama `qwen3:4b-instruct-2507-q4_K_M`) o modo offline determinista (`simulado`).
 
 ## Credenciales independientes del alojamiento
 

@@ -6,14 +6,14 @@ perfiles:
   gemini:
     tipo: "openai_compatible"
     base_url: "https://generativelanguage.googleapis.com/v1beta/openai"
-    modelo: "gemini-3.1-flash-lite"
+    modelo: "gemini-4-hydrogen"
     variable_api_key: "GEMINI_API_KEY"
     formato_respuesta: "json_object"
     temperatura: 0.0
     timeout_segundos: 30
     max_reintentos: 1
-    costo_entrada_por_millon_usd: 0.15
-    costo_salida_por_millon_usd: 0.60
+    costo_entrada_por_millon_usd: 0.75
+    costo_salida_por_millon_usd: 3.75
 
   openai:
     tipo: "openai_compatible"
@@ -42,11 +42,11 @@ perfiles:
   ollama:
     tipo: "openai_compatible"
     base_url: "http://localhost:11434/v1"
-    modelo: "qwen2.5:7b"
+    modelo: "qwen3:4b-instruct-2507-q4_K_M"
     variable_api_key: null
     formato_respuesta: "json_object"
     temperatura: 0.0
-    timeout_segundos: 60
+    timeout_segundos: 120
     max_reintentos: 0
     costo_entrada_por_millon_usd: 0.0
     costo_salida_por_millon_usd: 0.0

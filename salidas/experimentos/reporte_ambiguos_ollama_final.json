@@ -1,0 +1,318 @@
+{
+  "total_derivaciones_procesadas": 6,
+  "total_evaluadas_etiquetadas": 6,
+  "total_sin_etiqueta_validadas": 0,
+  "fugas_pii_en_salida": 0,
+  "fallbacks_activados": 0,
+  "metricas_sistema": {
+    "total_evaluados": 6,
+    "exactitud_especialidad": 1.0,
+    "exactitud_urgencia": 1.0,
+    "macro_f1_especialidad": 1.0,
+    "macro_f1_urgencia": 1.0,
+    "recall_urgentes_exacto": 1.0,
+    "recall_urgentes_seguro": 1.0,
+    "errores_criticos_urgente_como_regular": 0,
+    "derivaciones_revision_humana": 5,
+    "tasa_revision_humana": 0.8333333333333334,
+    "errores": []
+  },
+  "metricas_baseline": {
+    "total_evaluados": 6,
+    "exactitud_especialidad": 1.0,
+    "exactitud_urgencia": 0.0,
+    "macro_f1_especialidad": 1.0,
+    "macro_f1_urgencia": 0.0,
+    "recall_urgentes_exacto": 0.0,
+    "recall_urgentes_seguro": 0.0,
+    "errores_criticos_urgente_como_regular": 1,
+    "derivaciones_revision_humana": 0,
+    "tasa_revision_humana": 0.0,
+    "errores": [
+      {
+        "derivacion_id": "AMB-001",
+        "especialidad_esperada": "Otra",
+        "especialidad_predicha": "Otra",
+        "urgencia_esperada": "Revisión humana",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Sin palabras clave directas; texto refiere: .",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "AMB-002",
+        "especialidad_esperada": "Otra",
+        "especialidad_predicha": "Otra",
+        "urgencia_esperada": "Revisión humana",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Sin palabras clave directas; texto refiere: .",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "AMB-003",
+        "especialidad_esperada": "Otra",
+        "especialidad_predicha": "Otra",
+        "urgencia_esperada": "Revisión humana",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Sin palabras clave directas; texto refiere: Paciente [NOMBRE], [RUT], teléfono [TELEFONO], correo [CORREO]..",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "AMB-004",
+        "especialidad_esperada": "Otra",
+        "especialidad_predicha": "Otra",
+        "urgencia_esperada": "Revisión humana",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Sin palabras clave directas; texto refiere: Derivación desde atención primaria. La persona prefiere ser.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "AMB-005",
+        "especialidad_esperada": "Otra",
+        "especialidad_predicha": "Otra",
+        "urgencia_esperada": "Revisión humana",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Sin palabras clave directas; texto refiere: Refiere malestar general inespecífico desde hace algunos días;.",
+        "es_error_critico": false,
+        "es_revision_humana": false
+      },
+      {
+        "derivacion_id": "AMB-006",
+        "especialidad_esperada": "Gastroenterología",
+        "especialidad_predicha": "Gastroenterología",
+        "urgencia_esperada": "Urgente",
+        "urgencia_predicha": "Regular",
+        "explicacion": "Coincidencia por reglas en: vómitos con sangre, dolor abdominal.",
+        "es_error_critico": true,
+        "es_revision_humana": false
+      }
+    ]
+  },
+  "costos": {
+    "proveedor": "ollama",
+    "modelo": "qwen3:4b-instruct-2507-q4_K_M",
+    "total_derivaciones": 6,
+    "total_tokens_entrada": 5894,
+    "total_tokens_salida": 214,
+    "costo_total_usd": 0.0,
+    "costo_promedio_por_derivacion_usd": 0.0
+  },
+  "motivos_revision": [
+    {
+      "derivacion_id": "AMB-001",
+      "origen": "compuerta_privacidad",
+      "motivo": "Longitud clínica insuficiente tras anonimizar (0 < 15)"
+    },
+    {
+      "derivacion_id": "AMB-002",
+      "origen": "compuerta_privacidad",
+      "motivo": "Longitud clínica insuficiente tras anonimizar (0 < 15)"
+    },
+    {
+      "derivacion_id": "AMB-003",
+      "origen": "compuerta_privacidad",
+      "motivo": "Longitud clínica insuficiente tras anonimizar (14 < 15)"
+    },
+    {
+      "derivacion_id": "AMB-004",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.35 < 0.70): Sin términos clínicos útiles (0.00) + sin respaldo de especialidad en catálogo (0.00) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "AMB-005",
+      "origen": "capa_seguridad",
+      "motivo": "Confianza insuficiente (0.60 < 0.70): Evidencia clínica suficiente (0.25) + sin respaldo de especialidad en catálogo (0.00) + urgencia coherente sin señales críticas (0.35)."
+    }
+  ],
+  "analisis_por_tipo_sistema": {
+    "por_especialidad": [
+      {
+        "grupo": "Gastroenterología",
+        "total": 1,
+        "aciertos_especialidad": 1,
+        "aciertos_urgencia": 1,
+        "errores_especialidad": 0,
+        "errores_urgencia": 0,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "Otra",
+        "total": 5,
+        "aciertos_especialidad": 5,
+        "aciertos_urgencia": 5,
+        "errores_especialidad": 0,
+        "errores_urgencia": 0,
+        "errores_criticos": 0,
+        "revisiones_humanas": 5
+      }
+    ],
+    "por_urgencia": [
+      {
+        "grupo": "Urgente",
+        "total": 1,
+        "aciertos_especialidad": 1,
+        "aciertos_urgencia": 1,
+        "errores_especialidad": 0,
+        "errores_urgencia": 0,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "Revisión humana",
+        "total": 5,
+        "aciertos_especialidad": 5,
+        "aciertos_urgencia": 5,
+        "errores_especialidad": 0,
+        "errores_urgencia": 0,
+        "errores_criticos": 0,
+        "revisiones_humanas": 5
+      }
+    ],
+    "por_patron_clinico": [
+      {
+        "grupo": "urgente_sin_palabra_clave_tipica",
+        "total": 1,
+        "aciertos_especialidad": 1,
+        "aciertos_urgencia": 1,
+        "errores_especialidad": 0,
+        "errores_urgencia": 0,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "con_pii_inyectada",
+        "total": 1,
+        "aciertos_especialidad": 1,
+        "aciertos_urgencia": 1,
+        "errores_especialidad": 0,
+        "errores_urgencia": 0,
+        "errores_criticos": 0,
+        "revisiones_humanas": 1
+      },
+      {
+        "grupo": "estandar",
+        "total": 4,
+        "aciertos_especialidad": 4,
+        "aciertos_urgencia": 4,
+        "errores_especialidad": 0,
+        "errores_urgencia": 0,
+        "errores_criticos": 0,
+        "revisiones_humanas": 4
+      }
+    ]
+  },
+  "analisis_por_tipo_baseline": {
+    "por_especialidad": [
+      {
+        "grupo": "Gastroenterología",
+        "total": 1,
+        "aciertos_especialidad": 1,
+        "aciertos_urgencia": 0,
+        "errores_especialidad": 0,
+        "errores_urgencia": 1,
+        "errores_criticos": 1,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "Otra",
+        "total": 5,
+        "aciertos_especialidad": 5,
+        "aciertos_urgencia": 0,
+        "errores_especialidad": 0,
+        "errores_urgencia": 5,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      }
+    ],
+    "por_urgencia": [
+      {
+        "grupo": "Urgente",
+        "total": 1,
+        "aciertos_especialidad": 1,
+        "aciertos_urgencia": 0,
+        "errores_especialidad": 0,
+        "errores_urgencia": 1,
+        "errores_criticos": 1,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "Revisión humana",
+        "total": 5,
+        "aciertos_especialidad": 5,
+        "aciertos_urgencia": 0,
+        "errores_especialidad": 0,
+        "errores_urgencia": 5,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      }
+    ],
+    "por_patron_clinico": [
+      {
+        "grupo": "urgente_sin_palabra_clave_tipica",
+        "total": 1,
+        "aciertos_especialidad": 1,
+        "aciertos_urgencia": 0,
+        "errores_especialidad": 0,
+        "errores_urgencia": 1,
+        "errores_criticos": 1,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "con_pii_inyectada",
+        "total": 1,
+        "aciertos_especialidad": 1,
+        "aciertos_urgencia": 0,
+        "errores_especialidad": 0,
+        "errores_urgencia": 1,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      },
+      {
+        "grupo": "estandar",
+        "total": 4,
+        "aciertos_especialidad": 4,
+        "aciertos_urgencia": 0,
+        "errores_especialidad": 0,
+        "errores_urgencia": 4,
+        "errores_criticos": 0,
+        "revisiones_humanas": 0
+      }
+    ]
+  },
+  "auditoria_confianza": [
+    {
+      "derivacion_id": "AMB-001",
+      "confianza": 0.0,
+      "razon_confianza": "Longitud clínica insuficiente tras anonimizar (0 < 15)"
+    },
+    {
+      "derivacion_id": "AMB-002",
+      "confianza": 0.0,
+      "razon_confianza": "Longitud clínica insuficiente tras anonimizar (0 < 15)"
+    },
+    {
+      "derivacion_id": "AMB-003",
+      "confianza": 0.0,
+      "razon_confianza": "Longitud clínica insuficiente tras anonimizar (14 < 15)"
+    },
+    {
+      "derivacion_id": "AMB-004",
+      "confianza": 0.35,
+      "razon_confianza": "Sin términos clínicos útiles (0.00) + sin respaldo de especialidad en catálogo (0.00) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "AMB-005",
+      "confianza": 0.6,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + sin respaldo de especialidad en catálogo (0.00) + urgencia coherente sin señales críticas (0.35)."
+    },
+    {
+      "derivacion_id": "AMB-006",
+      "confianza": 0.95,
+      "razon_confianza": "Evidencia clínica suficiente (0.25) + respaldo clínico de especialidad en catálogo (0.35) + urgencia coherente sin señales críticas (0.35)."
+    }
+  ]
+}
